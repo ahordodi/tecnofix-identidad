@@ -1,0 +1,127 @@
+# TECNOFIX · Servicio técnico
+
+Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivos editables y herramientas para crear nuevas piezas.
+
+![Perfil de TECNOFIX](TECNOFIX_R05/02_Perfiles/TECNOFIX_R05_avatar_instagram_azul_320px.png)
+
+## Abrir el proyecto en tu PC
+
+1. Iniciá sesión en GitHub con la cuenta que tiene acceso a este repositorio.
+2. Arriba de esta página, elegí **Code → Download ZIP**.
+3. Descomprimí el archivo completo.
+4. Dentro de `TECNOFIX_R05`, abrí:
+   - **`VER_APLICACIONES.html`** para ver la galería de la marca.
+   - **`TECNOFIX_Firmas_sobre_fotos.html`** para poner la firma sobre tus fotos y exportarlas.
+   - Los PDF para consultar las guías y aplicaciones.
+
+La galería y la herramienta de fotos funcionan en tu navegador y sin conexión. No necesitás instalar Python para usar el kit.
+
+También podés abrir la carpeta completa con VS Code, editar los SVG en Inkscape y consultar los PNG o PDF con tus aplicaciones habituales.
+
+## Documentos principales
+
+- [Manual de marca y contenidos en Markdown](TECNOFIX_R05/TECNOFIX_Manual_de_marca_y_contenidos.md): identidad, formatos, textos base, calendario y prompts reutilizables.
+- [Guía de identidad](TECNOFIX_R05/TECNOFIX_R05_Guia_de_identidad.pdf).
+- [Aplicaciones de la marca](TECNOFIX_R05/TECNOFIX_R05_Aplicaciones.pdf).
+- [Archivo de perfil de Instagram](TECNOFIX_R05/02_Perfiles/TECNOFIX_R05_avatar_instagram_azul.png).
+- [Logo principal editable](TECNOFIX_R05/01_Logos/TECNOFIX_R05_horizontal_color.svg).
+- [Etiqueta de servicio corregida](TECNOFIX_R05/05_Plantillas/TECNOFIX_R05_etiqueta_servicio_70x40.svg).
+
+## Carpetas
+
+| Carpeta | Contenido |
+|---|---|
+| `00_Guia_y_fuentes` | Space Grotesk, licencia y paletas |
+| `01_Logos` | Logos horizontales, verticales, símbolos y variantes monocromáticas |
+| `02_Perfiles` | Foto de perfil adaptada y variantes |
+| `03_Firmas_para_fotos` | Firmas transparentes y placas de contraste |
+| `04_Recursos` | Patrón de marca |
+| `05_Plantillas` | Tarjetas, etiqueta, presupuesto, cartelería y piezas editables |
+| `06_Instagram` | Publicaciones e historia listas para usar |
+| `07_Eventos_y_merch` | Banderas y estampas |
+| `08_Mockups` | Vistas ilustrativas de la identidad en uso |
+| `herramientas` | Código fuente portable para regenerar los recursos |
+
+Las carpetas numeradas están dentro de `TECNOFIX_R05`.
+
+## Estado de esta versión
+
+- R05 es la identidad definitiva, con los dos ojos en el visor.
+- La foto de perfil usa un encuadre de cabeza y cuello.
+- La antena es hueca en las variantes blanca y negra.
+- La etiqueta de servicio también incorpora la antena corregida.
+- Los sellos circulares se retiraron de la identidad.
+- Los datos comerciales entre corchetes quedan para completar con información real.
+
+## Usarlo con Git o GitHub Desktop
+
+En GitHub Desktop, elegí **File → Clone repository → URL** e ingresá:
+
+```text
+https://github.com/ahordodi/tecnofix-identidad.git
+```
+
+Con Git desde una terminal:
+
+```bash
+git clone https://github.com/ahordodi/tecnofix-identidad.git
+cd tecnofix-identidad
+```
+
+Para traer futuras actualizaciones, usá **Fetch/Pull** en GitHub Desktop o `git pull` en la carpeta del repositorio.
+
+## Regenerar archivos desde el código — opcional
+
+Se necesita **Python 3.11 o posterior** e **Inkscape** instalado y disponible como `inkscape` en la terminal. En Windows, agregá la carpeta `bin` de Inkscape al PATH e instalá las fuentes entregadas en `00_Guia_y_fuentes` para conservar los textos de las plantillas.
+
+Desde la raíz del proyecto:
+
+```bash
+python -m venv .venv
+```
+
+Activación en Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Activación en Linux o macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+Después:
+
+```bash
+python -m pip install -r requirements.txt
+python herramientas/verificar.py
+```
+
+Para regenerar una parte del proyecto:
+
+```bash
+python herramientas/reconstruir.py logos
+python herramientas/reconstruir.py perfil
+python herramientas/reconstruir.py piezas
+python herramientas/reconstruir.py fotos
+python herramientas/reconstruir.py guia
+python herramientas/reconstruir.py presentacion
+```
+
+Para reconstruir todas esas salidas, en orden:
+
+```bash
+python herramientas/reconstruir.py todo
+```
+
+La reconstrucción reemplaza las salidas generadas de cada grupo. Antes de regenerar una plantilla que hayas modificado manualmente, guardá tu cambio en Git o en una copia.
+
+Los mockups se conservan como imágenes de referencia; los generadores producen los archivos de marca y las composiciones a partir de las fuentes vectoriales. El verificador detecta copias desactualizadas del logo dentro de las plantillas.
+
+## Colores y tipografía
+
+Azul tinta `#142C3A` · Naranja `#F08A25` · Marfil `#F7F4ED` · Gris `#5B6B73`.
+
+**Space Grotesk:** 700 para títulos, 500 para descriptor y 400 para textos. La licencia de las fuentes está incluida junto a los archivos TTF.

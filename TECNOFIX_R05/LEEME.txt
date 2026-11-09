@@ -1,0 +1,58 @@
+TECNOFIX · SERVICIO TÉCNICO
+IDENTIDAD DEFINITIVA / R05
+
+EMPEZÁ POR ACÁ
+MANUAL PARA CREAR NUEVAS PIEZAS
+TECNOFIX_Manual_de_marca_y_contenidos.md: identidad, archivos, tono, formatos,
+calendario, textos base y prompts para publicaciones y otras aplicaciones.
+
+TECNOFIX_R05_Guia_de_identidad.pdf: colores, tipografía, composiciones y usos.
+TECNOFIX_R05_Aplicaciones.pdf: perfil de Instagram, publicaciones, merchandising,
+banderas y firmas sobre fotos. Las escenas y el usuario de Instagram son ilustrativos.
+VER_APLICACIONES.html: galería para abrir después de descomprimir todo el kit.
+
+FOTO DE PERFIL DE INSTAGRAM
+Usá 02_Perfiles/TECNOFIX_R05_avatar_instagram_azul.png (1080 x 1080 px).
+Es el retrato de cabeza y cuello de R05 con dos ojos verticales redondeados.
+Conserva margen para el recorte circular y evita texto pequeño.
+También se entrega en SVG, versión clara y PNG de 320 y 180 px.
+Los avatares de busto completo quedan como variantes secundarias.
+
+LOGOS Y FORMATOS
+01_Logos: horizontal, vertical, símbolo completo, símbolo reducido y nombre.
+color: tinta, marfil y naranja para fondos claros.
+oscuro: adaptación para fondos oscuros.
+negro / blanco: una sola tinta con ojos abiertos como espacios transparentes.
+La antena monocromática conserva el contorno y tiene su interior transparente.
+Este criterio también se aplica al logo incrustado en la etiqueta de servicio.
+Los SVG son vectores editables reales; la tipografía del logo está en curvas.
+Los PNG de logos y firmas tienen transparencia. Perfiles y placas incluyen fondo.
+El PDF horizontal de 01_Logos es vectorial para proveedores.
+
+FOTOS
+Abrí TECNOFIX_Firmas_sobre_fotos.html en un navegador actualizado.
+Cargá tu imagen, ajustá formato, tamaño, posición y opacidad; descargá PNG o JPG.
+Funciona sin conexión, conserva las dimensiones y procesa la foto localmente.
+También podés usar directamente los PNG de 03_Firmas_para_fotos.
+
+PIEZAS PARA USAR Y EDITAR
+05_Plantillas: tarjetas, presupuesto A4, etiqueta, post, historia, portada y cartel.
+06_Instagram: tres publicaciones 1080 x 1350 y una historia 1080 x 1920.
+07_Eventos_y_merch: bandera horizontal 200 x 100 cm, base vertical 80 x 240 cm,
+y estampas de pecho, espalda y gorra. La base vertical es rectangular:
+el fabricante debe adaptarla al molde específico de la bandera elegida.
+08_Mockups: vistas realistas de la marca para comparar y planificar aplicaciones.
+
+ANTES DE IMPRIMIR
+Las tarjetas son de 90 x 50 mm terminadas, con 3 mm de sangrado por lado.
+Mantené los datos importantes a 4 mm del corte. Etiquetas: 70 x 40 mm.
+Completá los campos entre corchetes con contacto, zona y datos reales.
+El recuadro de QR es un lugar reservado; debe reemplazarse por tu QR.
+Los SVG de plantillas conservan textos editables: instalá Space Grotesk.
+Para cartelería y estampas enviá SVG; pedí prueba con el perfil del proveedor.
+Los CMYK son orientativos y deben ajustarse al papel y al equipo de impresión.
+
+PALETA Y TIPOGRAFÍA
+Tinta #142C3A · Naranja #F08A25 · Marfil #F7F4ED · Gris #5B6B73.
+Space Grotesk: 700 para marca y títulos; 500 para descriptor; 400 para textos.
+00_Guia_y_fuentes incluye las fuentes, licencia SIL OFL 1.1 y paletas JSON/GPL.

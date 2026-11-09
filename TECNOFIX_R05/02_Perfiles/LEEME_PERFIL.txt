@@ -1,0 +1,6 @@
+PERFIL DE INSTAGRAM
+Usá TECNOFIX_R05_avatar_instagram_azul.png (1080 x 1080).
+Es un encuadre de cabeza y cuello del robot R05, con mayor presencia del visor y la aleta.
+No lleva texto pequeño: el nombre de la marca aparece en el perfil.
+La versión clara es una alternativa para otras interfaces.
+Los archivos avatar_claro y avatar_oscuro conservan el busto completo como variante secundaria.

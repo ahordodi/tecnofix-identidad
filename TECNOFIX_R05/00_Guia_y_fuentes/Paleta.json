@@ -1,0 +1,72 @@
+{
+  "Tinta": {
+    "hex": "#142C3A",
+    "rgb": [
+      20,
+      44,
+      58
+    ],
+    "cmyk_orientativo": [
+      66,
+      24,
+      0,
+      77
+    ]
+  },
+  "Naranja": {
+    "hex": "#F08A25",
+    "rgb": [
+      240,
+      138,
+      37
+    ],
+    "cmyk_orientativo": [
+      0,
+      43,
+      85,
+      6
+    ]
+  },
+  "Marfil": {
+    "hex": "#F7F4ED",
+    "rgb": [
+      247,
+      244,
+      237
+    ],
+    "cmyk_orientativo": [
+      0,
+      1,
+      4,
+      3
+    ]
+  },
+  "Gris": {
+    "hex": "#5B6B73",
+    "rgb": [
+      91,
+      107,
+      115
+    ],
+    "cmyk_orientativo": [
+      21,
+      7,
+      0,
+      55
+    ]
+  },
+  "Blanco": {
+    "hex": "#FFFFFF",
+    "rgb": [
+      255,
+      255,
+      255
+    ],
+    "cmyk_orientativo": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
