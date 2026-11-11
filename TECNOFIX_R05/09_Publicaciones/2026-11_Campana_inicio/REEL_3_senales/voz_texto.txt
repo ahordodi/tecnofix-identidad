@@ -1,0 +1,21 @@
+CÓMO GENERAR LA VOZ EN ELEVENLABS
+1. Entra en elevenlabs.io → Text to Speech.
+2. Modelo: Eleven v4 (o Eleven v4 Turbo o Eleven v3): son los que entienden las etiquetas entre corchetes.
+3. Elige una voz en español (en Voice Library puedes filtrar por acento de España o de Latinoamérica).
+4. Pega el texto de abajo tal cual, con las etiquetas.
+5. Genera, escúchalo y, si te gusta, descarga el MP3 (o WAV) y súbelo al chat.
+   (Si una frase sale rara, vuelve a generar: cada toma sale distinta.)
+6. Al publicar el reel, márcalo como contenido hecho con IA (Instagram y TikTok lo piden si la voz es de IA).
+
+TEXTO (83 palabras, unos 28 s de voz):
+
+[curious] ¿Tu compu te está pidiendo ayuda?
+[confident] Hay 3 señales que no conviene ignorar.
+[confident] Primera: se calienta mucho y el ventilador no para.
+[confident] Segunda: tarda cada vez más en arrancar o en abrir programas.
+[impressed] Tercera: se apaga sola o se reinicia sin aviso.
+[playfully] ¿Pensás que se arregla sola? Mejor revisarla.
+[confident] Un diagnóstico ayuda a saber qué pasa antes de cambiar piezas.
+[confident] Mandanos la marca, el modelo y lo que notás.
+[excited] En TECNOFIX revisamos PC, notebooks e impresoras.
+[excited] Contanos la falla y vemos cómo seguir.

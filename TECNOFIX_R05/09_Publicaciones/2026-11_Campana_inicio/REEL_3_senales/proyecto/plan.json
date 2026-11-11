@@ -36,7 +36,8 @@
         "en": [
           "pidiendo"
         ]
-      }
+      },
+      "emocion": "[curious]"
     },
     {
       "texto": "Hay *3 señales* que no conviene *ignorar.*",
@@ -51,7 +52,8 @@
           "Hay",
           "ignorar-6"
         ]
-      }
+      },
+      "emocion": "[confident]"
     },
     {
       "texto": "*Primera:* se calienta mucho y el ventilador *no para.*",
@@ -80,7 +82,8 @@
           "calienta",
           "ventilador"
         ]
-      }
+      },
+      "emocion": "[confident]"
     },
     {
       "texto": "*Segunda:* tarda *cada vez más* en arrancar o en abrir programas.",
@@ -102,7 +105,8 @@
           "arrancar",
           "programas-6"
         ]
-      }
+      },
+      "emocion": "[confident]"
     },
     {
       "texto": "*Tercera:* se *apaga sola* o se *reinicia* sin aviso.",
@@ -115,20 +119,22 @@
         "en": [
           "reinicia"
         ]
-      }
+      },
+      "emocion": "[impressed]"
     },
     {
-      "texto": "¿Pensarás que se arregla sola? *Mejor revisarla.*",
+      "texto": "¿Pensás que se arregla sola? *Mejor revisarla.*",
       "entrada": "semitono",
       "escena": {
         "tipo": "objecion",
         "texto": "se arregla sola",
         "respuesta": "Mejor revisarla",
         "en": [
-          "Pensaras",
+          "Pensas",
           "revisarla"
         ]
-      }
+      },
+      "emocion": "[playfully]"
     },
     {
       "texto": "Un *diagnóstico* ayuda a saber *qué pasa* antes de cambiar piezas.",
@@ -153,7 +159,8 @@
           "saber",
           "cambiar"
         ]
-      }
+      },
+      "emocion": "[confident]"
     },
     {
       "texto": "Mandanos la *marca*, el *modelo* y lo que *notás.*",
@@ -179,7 +186,8 @@
           "modelo",
           "notas"
         ]
-      }
+      },
+      "emocion": "[confident]"
     },
     {
       "texto": "En *TECNOFIX* revisamos PC, notebooks e impresoras.",
@@ -194,7 +202,8 @@
         "en": [
           "revisamos"
         ]
-      }
+      },
+      "emocion": "[excited]"
     },
     {
       "texto": "*Contanos la falla* y vemos cómo seguir.",
@@ -216,7 +225,8 @@
           "vemos",
           "seguir"
         ]
-      }
+      },
+      "emocion": "[excited]"
     }
   ],
   "portada": {
@@ -230,5 +240,8 @@
     "imagenes": [
       "imagenes/robot.png"
     ]
+  },
+  "textos": {
+    "pensaras": "¿Pensás que…"
   }
 }
