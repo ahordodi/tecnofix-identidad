@@ -1,0 +1,234 @@
+{
+  "titulo": "3 señales para pedir una revisión",
+  "idioma": "es",
+  "voz": false,
+  "estilo": {
+    "base": "noche",
+    "colores": {
+      "fondo": "#142C3A",
+      "fondo2": "#0F2230",
+      "manchas": [
+        "#1E4256",
+        "#24394A",
+        "#3A2F2A"
+      ],
+      "texto": "#F7F4ED",
+      "suave": "#B7C3C9",
+      "acento": "#F08A25",
+      "acentoTexto": "#142C3A",
+      "tarjeta": "#1C3A4C",
+      "tarjetaTexto": "#F7F4ED",
+      "linea": "#2E4D5F",
+      "oscuro": "#0B1C26",
+      "oscuroTexto": "#F7F4ED",
+      "borde": "#F7F4ED"
+    }
+  },
+  "subtitulos": "linea",
+  "frases": [
+    {
+      "texto": "¿Tu compu te está *pidiendo ayuda?*",
+      "sinSubtitulos": true,
+      "escena": {
+        "tipo": "titular",
+        "texto": "¿Tu compu / te está pidiendo / *ayuda?*",
+        "icono": "laptop",
+        "en": [
+          "pidiendo"
+        ]
+      }
+    },
+    {
+      "texto": "Hay *3 señales* que no conviene *ignorar.*",
+      "entrada": "semitono",
+      "escena": {
+        "tipo": "contador",
+        "valor": 3,
+        "desde": 0,
+        "etiqueta": "señales para no ignorar",
+        "icono": "triangle-alert",
+        "en": [
+          "Hay",
+          "ignorar-6"
+        ]
+      }
+    },
+    {
+      "texto": "*Primera:* se calienta mucho y el ventilador *no para.*",
+      "escena": {
+        "tipo": "ficha",
+        "titulo": "Señal 1",
+        "icono": "thermometer",
+        "etiqueta": "CALOR",
+        "filas": [
+          [
+            "temperatura",
+            "muy alta",
+            true
+          ],
+          [
+            "ventilador",
+            "no para"
+          ],
+          [
+            "ruido",
+            "más fuerte"
+          ]
+        ],
+        "en": [
+          "Primera",
+          "calienta",
+          "ventilador"
+        ]
+      }
+    },
+    {
+      "texto": "*Segunda:* tarda *cada vez más* en arrancar o en abrir programas.",
+      "escena": {
+        "tipo": "comparacion",
+        "izquierda": {
+          "titulo": "Antes",
+          "texto": "Arrancaba enseguida",
+          "icono": "zap"
+        },
+        "derecha": {
+          "titulo": "Ahora",
+          "texto": "Tarda cada vez más",
+          "icono": "hourglass"
+        },
+        "ganador": "izquierda",
+        "en": [
+          "Segunda",
+          "arrancar",
+          "programas-6"
+        ]
+      }
+    },
+    {
+      "texto": "*Tercera:* se *apaga sola* o se *reinicia* sin aviso.",
+      "sinSubtitulos": true,
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "SEÑAL 3",
+        "texto": "Se *apaga sola* / o se *reinicia* / sin aviso",
+        "icono": "power-off",
+        "en": [
+          "reinicia"
+        ]
+      }
+    },
+    {
+      "texto": "¿Pensarás que se arregla sola? *Mejor revisarla.*",
+      "entrada": "semitono",
+      "escena": {
+        "tipo": "objecion",
+        "texto": "se arregla sola",
+        "respuesta": "Mejor revisarla",
+        "en": [
+          "Pensaras",
+          "revisarla"
+        ]
+      }
+    },
+    {
+      "texto": "Un *diagnóstico* ayuda a saber *qué pasa* antes de cambiar piezas.",
+      "escena": {
+        "tipo": "pasos",
+        "pasos": [
+          {
+            "texto": "Nos contás la falla",
+            "icono": "message-circle"
+          },
+          {
+            "texto": "Revisamos el equipo",
+            "icono": "search"
+          },
+          {
+            "texto": "Te explicamos las opciones",
+            "icono": "list-checks"
+          }
+        ],
+        "en": [
+          "diagnostico",
+          "saber",
+          "cambiar"
+        ]
+      }
+    },
+    {
+      "texto": "Mandanos la *marca*, el *modelo* y lo que *notás.*",
+      "escena": {
+        "tipo": "lista",
+        "titulo": "Para consultar",
+        "items": [
+          {
+            "texto": "Marca",
+            "icono": "tag"
+          },
+          {
+            "texto": "Modelo",
+            "icono": "laptop"
+          },
+          {
+            "texto": "Qué notás",
+            "icono": "message-square"
+          }
+        ],
+        "en": [
+          "marca",
+          "modelo",
+          "notas"
+        ]
+      }
+    },
+    {
+      "texto": "En *TECNOFIX* revisamos PC, notebooks e impresoras.",
+      "sinSubtitulos": true,
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "SERVICIO TÉCNICO",
+        "texto": "TECNOFIX / PC, notebooks / e impresoras",
+        "imagenes": [
+          "imagenes/robot.png"
+        ],
+        "en": [
+          "revisamos"
+        ]
+      }
+    },
+    {
+      "texto": "*Contanos la falla* y vemos cómo seguir.",
+      "sinSubtitulos": true,
+      "escena": {
+        "tipo": "cta",
+        "verbo": "Contanos",
+        "palabra": "LA FALLA",
+        "texto": "y vemos / cómo seguir",
+        "iconos": [
+          "message-circle",
+          "laptop",
+          "printer",
+          "wrench",
+          "check"
+        ],
+        "en": [
+          "Contanos",
+          "vemos",
+          "seguir"
+        ]
+      }
+    }
+  ],
+  "portada": {
+    "etiqueta": "CONSEJO",
+    "lineas": [
+      "3 SEÑALES",
+      "*DE ALERTA*",
+      "EN TU COMPU"
+    ],
+    "pegatina": "Guardalo",
+    "imagenes": [
+      "imagenes/robot.png"
+    ]
+  }
+}
