@@ -1,7 +1,6 @@
 {
   "titulo": "3 señales para pedir una revisión",
   "idioma": "es",
-  "voz": false,
   "estilo": {
     "base": "noche",
     "colores": {
@@ -34,14 +33,14 @@
         "texto": "¿Tu compu / te está pidiendo / *ayuda?*",
         "icono": "laptop",
         "en": [
-          "pidiendo"
+          "ayuda+6"
         ]
       },
       "emocion": "[curious]"
     },
     {
       "texto": "Hay *3 señales* que no conviene *ignorar.*",
-      "entrada": "semitono",
+      "entrada": "corte",
       "escena": {
         "tipo": "contador",
         "valor": 3,
@@ -114,17 +113,17 @@
       "escena": {
         "tipo": "titular",
         "etiqueta": "SEÑAL 3",
-        "texto": "Se *apaga sola* / o se *reinicia* / sin aviso",
+        "texto": "Se *apaga sola* / o se *reinicia*",
         "icono": "power-off",
         "en": [
-          "reinicia"
+          "sin"
         ]
       },
       "emocion": "[impressed]"
     },
     {
       "texto": "¿Pensás que se arregla sola? *Mejor revisarla.*",
-      "entrada": "semitono",
+      "entrada": "corte",
       "escena": {
         "tipo": "objecion",
         "texto": "se arregla sola",
