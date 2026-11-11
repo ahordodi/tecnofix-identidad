@@ -199,7 +199,7 @@ Copiá y pegá. Usá 3 a 5 hashtags, no más.
 |---|---|---|
 | 1 | Recorrido breve por el espacio de trabajo | 3–4 tomas de la mesa y herramientas en uso; cierre con la firma y “Escribinos y contanos la falla”. |
 | 2 | “Así se ve un mantenimiento” | Usá el guion de la sección 11 del manual (0–20 s), solo con tareas realmente hechas. |
-| 3 | “3 señales de que tu compu necesita una revisión” | **Listo:** [REEL_3_senales](REEL_3_senales/LEEME.md) (con voz masculina y música, 35 s). |
+| 3 | “3 señales de que tu compu necesita una revisión” | **Listo:** [REEL_3_senales](REEL_3_senales/LEEME.md) (voz de ElevenLabs y música, 33 s). |
 | 4 | Resumen de trabajos del mes | Fotos reales de equipos (sin datos de clientes a la vista) y cierre con la firma. |
 
 ## Antes de cada publicación
