@@ -40,6 +40,7 @@ También podés abrir la carpeta completa con VS Code, editar los SVG en Inkscap
 | `06_Instagram` | Publicaciones e historia listas para usar |
 | `07_Eventos_y_merch` | Banderas y estampas |
 | `08_Mockups` | Vistas ilustrativas de la identidad en uso |
+| `09_Publicaciones` | Campañas de Instagram planificadas, con piezas y textos ([plan de inicio](TECNOFIX_R05/09_Publicaciones/2026-11_Campana_inicio/PLAN_publicaciones.md)) |
 | `herramientas` | Código fuente portable para regenerar los recursos |
 
 Las carpetas numeradas están dentro de `TECNOFIX_R05`.
