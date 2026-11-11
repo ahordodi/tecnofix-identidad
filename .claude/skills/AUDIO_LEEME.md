@@ -13,8 +13,15 @@ pip install --no-deps -e ~/.tools/earshot
 earshot sfx list        # banco de 252 efectos hechos con código (no necesita modelos)
 ```
 
-  Para «escuchar» (describe, match, critique) hacen falta además `torch`, `transformers` y ~1,1 GB de
-  modelos de Hugging Face (`earshot doctor --fetch`).
+  Para «escuchar» (describe, match, critique) hacen falta además torch, transformers y ~1,1 GB de modelos:
+
+```bash
+pip install --no-cache-dir "torch>=2.6" "transformers>=4.40"   # ~3 GB desde PyPI
+HF_HUB_DISABLE_XET=1 earshot doctor --fetch                     # modelos CLAP y AST
+```
+
+  La red del entorno tiene que permitir `huggingface.co` y `us.aws.cdn.hf.co` (ya agregados al entorno «Predeterminado»).
+  Prueba: `earshot critique VIDEO.mp4` compara el sonido con 7 videos profesionales de lanzamiento.
 
 ## Fuentes de sonidos
 
