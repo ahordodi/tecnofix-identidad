@@ -1,0 +1,19 @@
+{
+ "_referencia": "normal",
+ "_colorCabeza": "#EF8925",
+ "_ajustes": {
+  "normal": {
+   "cabeza": 0.5,
+   "anchoCabeza": 1043.0,
+   "peloArriba": 175.0
+  }
+ },
+ "normal": {
+  "src": "personaje/normal.png",
+  "ancho": 1480,
+  "alto": 1459,
+  "cabeza": 0.5,
+  "anchoCabeza": 1043.0,
+  "peloArriba": 175.0
+ }
+}
