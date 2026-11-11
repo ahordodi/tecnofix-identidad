@@ -102,7 +102,7 @@
         "en": [
           "Segunda",
           "arrancar",
-          "programas-6"
+          "programas+2"
         ]
       },
       "emocion": "[confident]"
@@ -113,10 +113,10 @@
       "escena": {
         "tipo": "titular",
         "etiqueta": "SEÑAL 3",
-        "texto": "Se *apaga sola* / o se *reinicia*",
+        "texto": "Se *apaga sola* / o se *reinicia* / sin aviso",
         "icono": "power-off",
         "en": [
-          "sin"
+          "reinicia+4"
         ]
       },
       "emocion": "[impressed]"
