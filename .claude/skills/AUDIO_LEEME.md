@@ -1,0 +1,23 @@
+# Skills de sonido
+
+- `becario-reels/`: reels animados (escenas, subtítulos, voz, efectos propios).
+- `real-sfx/`: diseño de sonido con grabaciones reales. Trae 936 sonidos de interfaz CC0 (uisfx).
+  Para sumar una biblioteca propia: `python scripts/setup.py add-library NOMBRE CARPETA --tier main --index`.
+- `earshot/` y `real-sound/`: skills del proyecto [earshot](https://github.com/Leonxlnx/earshot) (MIT).
+  Necesitan el paquete instalado en la sesión:
+
+```bash
+git clone --depth 1 https://github.com/Leonxlnx/earshot ~/.tools/earshot
+pip install numpy scipy soundfile soxr librosa pyloudnorm scikit-learn pillow matplotlib
+pip install --no-deps -e ~/.tools/earshot
+earshot sfx list        # banco de 252 efectos hechos con código (no necesita modelos)
+```
+
+  Para «escuchar» (describe, match, critique) hacen falta además `torch`, `transformers` y ~1,1 GB de
+  modelos de Hugging Face (`earshot doctor --fetch`).
+
+## Fuentes de sonidos
+
+Openverse (api.openverse.org) busca sonidos con licencia abierta, pero casi todos están en Freesound,
+que no permite descargas automáticas desde servidores en la nube. Descargá los sonidos a mano
+(filtrá por licencia CC0) y subilos a `TECNOFIX_R05/10_Sonidos/`; desde ahí se cargan como biblioteca de `real-sfx`.
