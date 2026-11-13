@@ -6,6 +6,7 @@ import math
 import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime,timezone
@@ -118,7 +119,8 @@ def main():
         page.screenshot(path=str(BASE/'07_Produccion/Vista_del_visor.png'))
         page.set_viewport_size(dict(width=390,height=844))
         require(page.evaluate('document.documentElement.scrollWidth<=innerWidth'),'Desborde horizontal en móvil')
-        page.screenshot(path='/tmp/fixie_visor_mobile.png')
+        with tempfile.TemporaryDirectory(prefix='fixie-check-') as tmp:
+            page.screenshot(path=str(Path(tmp)/'visor_mobile.png'))
         require(not errors,'Errores JavaScript: '+str(errors));browser.close()
     checks.append('Visor probado en Chromium a 1440 y 390 px; 12 expresiones, 8 poses, 4 ciclos, descarga y exportación sin conexión; sin errores JS.')
     checks.append('24 muestras JS/Python coinciden en tiempos, parámetros, manos y ojos; vínculos locales comprobados.')
