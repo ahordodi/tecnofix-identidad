@@ -30,3 +30,15 @@ La PS5 trae metal líquido de fábrica: se trabaja con más cuidado.
 Escribinos con el modelo de tu consola y lo que notás.
 
 #TECNOFIX #ServicioTecnico #PS5 #PS4 #Xbox
+
+## Versión 2 (guion y escenas nuevas)
+
+- Abre con la intro animada del robot (6 s) a pantalla completa, con el gancho escrito sobre el banco.
+- Guion nuevo: qué pasa adentro (polvo y pasta seca), consecuencias, qué se hace en el taller, PS5 con metal líquido,
+  prueba final, la objeción de «soplar las rejillas», consolas que se atienden y cierre.
+- Efectos de sonido: banco de earshot (MIT, hechos con código), en `proyecto/sonidos/`. Reemplazan a los de la plantilla
+  con los mismos nombres, más cuatro nuevos (`grave`, `aire`, `salto`, `idea`).
+- `proyecto/motor_cambios/`: archivos de la plantilla de becario-reels que se modificaron (escena `IntroVideo`,
+  escenas a pantalla completa en `Reel.tsx` y la lista de sonidos en `linea.ts`). Copiarlos sobre un proyecto nuevo
+  (`src/propias/`, `src/` y `src/motor/`) junto con `sonidos/` en `public/sonidos/` y la intro en `public/video/intro.mp4`.
+- Antes de publicar: confirmar que la prueba final (encendido, ventilador y temperatura) es parte del trabajo real.

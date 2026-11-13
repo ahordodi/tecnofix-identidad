@@ -31,107 +31,107 @@
   },
   "frases": [
     {
-      "texto": "¿Tu consola suena como un *avión?*",
+      "texto": "¿Tu consola suena como un *avión* a punto de despegar? No es normal: *te está pidiendo ayuda.*",
       "emocion": "[curious]",
-      "sinSubtitulos": true,
       "escena": {
-        "tipo": "titular",
-        "texto": "¿Tu consola / suena como / un *avión?*",
-        "icono": "gamepad-2",
+        "tipo": "propia",
+        "nombre": "IntroVideo",
+        "pantallaCompleta": true,
         "en": [
-          "avion+6"
-        ]
-      }
+          "inicio",
+          48,
+          68,
+          100,
+          112,
+          126
+        ],
+        "texto1": "¿Tu consola suena / como un avión?",
+        "texto2": "Te está / pidiendo ayuda",
+        "cambio": 0.62
+      },
+      "sinSubtitulos": true
     },
     {
-      "texto": "Ojo con estas señales: *ruido fuerte,* mucho *calor* o que se *apague sola.*",
+      "texto": "Adentro pasa esto: el *polvo* tapa el disipador y la *pasta térmica* se seca.",
       "emocion": "[confident]",
       "entrada": "corte",
       "escena": {
-        "tipo": "lista",
-        "titulo": "Señales",
-        "items": [
-          {
-            "texto": "Ruido fuerte",
-            "icono": "fan"
-          },
-          {
-            "texto": "Mucho calor",
-            "icono": "thermometer"
-          },
-          {
-            "texto": "Se apaga sola",
-            "icono": "power-off"
-          }
-        ],
-        "en": [
-          "ruido",
-          "calor",
-          "apague"
-        ]
-      }
-    },
-    {
-      "texto": "Hacemos mantenimiento de *PS3, PS4, PS5* y *Xbox.*",
-      "emocion": "[confident]",
-      "sinSubtitulos": true,
-      "escena": {
-        "tipo": "titular",
-        "etiqueta": "CONSOLAS",
-        "texto": "Hacemos / mantenimiento / PS3, PS4, / PS5 y *Xbox*",
-        "icono": "gamepad-2",
-        "en": [
-          "Xbox"
-        ]
-      }
-    },
-    {
-      "texto": "*Primero:* limpiamos el ventilador, el disipador y las rejillas.",
-      "emocion": "[confident]",
-      "escena": {
         "tipo": "ficha",
-        "titulo": "Limpieza",
-        "icono": "fan",
-        "etiqueta": "PASO 1",
+        "titulo": "Qué pasa adentro",
+        "icono": "search",
+        "etiqueta": "POR DENTRO",
         "filas": [
           [
-            "ventilador",
-            "sin polvo",
+            "polvo",
+            "tapa el disipador",
             true
           ],
           [
-            "disipador",
-            "limpio"
+            "pasta térmica",
+            "se seca"
           ],
           [
-            "rejillas",
-            "libres"
+            "aire",
+            "no circula"
           ]
         ],
         "en": [
-          "ventilador",
-          "disipador",
-          "rejillas"
-        ]
-      },
-      "entrada": "corte"
-    },
-    {
-      "texto": "*Después:* cambiamos la pasta térmica *seca* por una *nueva.*",
-      "emocion": "[confident]",
-      "escena": {
-        "tipo": "tachado",
-        "antes": "Pasta térmica seca",
-        "despues": "Pasta nueva",
-        "icono": "thermometer",
-        "en": [
-          "seca",
-          "nueva"
+          "polvo",
+          "pasta",
+          "seca"
         ]
       }
     },
     {
-      "texto": "La *PS5* trae *metal líquido* de fábrica: se trabaja con *más cuidado.*",
+      "texto": "Por eso hay más *calor,* más *ruido* y hasta *apagones* en plena partida.",
+      "emocion": "[impressed]",
+      "sinSubtitulos": true,
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "RESULTADO",
+        "texto": "Más *calor,* / más *ruido* / y *apagones* / en plena partida",
+        "icono": "flame",
+        "en": [
+          "partida"
+        ]
+      },
+      "sonidos": [
+        [
+          "apagones",
+          "grave",
+          0.4
+        ]
+      ]
+    },
+    {
+      "texto": "En el taller la *abrimos,* sacamos el *polvo* a fondo y cambiamos la *pasta térmica.*",
+      "emocion": "[confident]",
+      "entrada": "semitono",
+      "escena": {
+        "tipo": "pasos",
+        "pasos": [
+          {
+            "texto": "Abrimos la consola",
+            "icono": "wrench"
+          },
+          {
+            "texto": "Limpiamos a fondo",
+            "icono": "fan"
+          },
+          {
+            "texto": "Pasta térmica nueva",
+            "icono": "thermometer"
+          }
+        ],
+        "en": [
+          "abrimos",
+          "polvo",
+          "pasta"
+        ]
+      }
+    },
+    {
+      "texto": "La *PS5* trae *metal líquido:* ahí se trabaja con *más cuidado.*",
       "emocion": "[impressed]",
       "escena": {
         "tipo": "comparacion",
@@ -147,9 +147,36 @@
         },
         "ganador": "ninguno",
         "en": [
-          "trae",
+          "PS5",
           "liquido",
           "cuidado"
+        ]
+      }
+    },
+    {
+      "texto": "Antes de devolverla, la *probamos:* encendido, ventilador y *temperatura.*",
+      "emocion": "[confident]",
+      "escena": {
+        "tipo": "lista",
+        "titulo": "Prueba final",
+        "items": [
+          {
+            "texto": "Encendido",
+            "icono": "power"
+          },
+          {
+            "texto": "Ventilador",
+            "icono": "fan"
+          },
+          {
+            "texto": "Temperatura",
+            "icono": "thermometer"
+          }
+        ],
+        "en": [
+          "devolverla",
+          "encendido+6",
+          "temperatura"
         ]
       }
     },
@@ -168,55 +195,28 @@
       }
     },
     {
-      "texto": "Mandanos el *modelo,* *lo que notás* y una *foto* si podés.",
-      "emocion": "[confident]",
-      "escena": {
-        "tipo": "lista",
-        "titulo": "Para consultar",
-        "items": [
-          {
-            "texto": "Modelo de consola",
-            "icono": "gamepad-2"
-          },
-          {
-            "texto": "Qué notás",
-            "icono": "message-square"
-          },
-          {
-            "texto": "Una foto, si podés",
-            "icono": "camera"
-          }
-        ],
-        "en": [
-          "modelo",
-          "notas",
-          "foto"
-        ]
-      }
-    },
-    {
-      "texto": "En *TECNOFIX* cuidamos *tu consola.*",
+      "texto": "Lo hacemos en *PS3, PS4, PS5* y *Xbox.*",
       "emocion": "[excited]",
       "sinSubtitulos": true,
       "escena": {
         "tipo": "titular",
         "etiqueta": "SERVICIO TÉCNICO",
-        "texto": "TECNOFIX / cuidamos / tu *consola*",
-        "icono": "wrench",
+        "texto": "PS3, PS4, / PS5 y *Xbox*",
+        "icono": "gamepad-2",
         "en": [
-          "consola+2"
+          "Xbox"
         ]
       }
     },
     {
-      "texto": "*Escribinos* por *tu consola* y vemos cómo seguir.",
+      "texto": "*Escribinos* por *tu consola* y contanos qué notás.",
       "emocion": "[excited]",
       "sinSubtitulos": true,
       "escena": {
         "tipo": "cta",
         "verbo": "Escribinos",
         "palabra": "TU CONSOLA",
-        "texto": "y vemos / cómo seguir",
+        "texto": "y contanos / qué notás",
         "iconos": [
           "message-circle",
           "gamepad-2",
@@ -226,10 +226,11 @@
         ],
         "en": [
           "Escribinos",
-          "vemos",
-          "seguir"
+          "contanos",
+          "notas"
         ]
-      }
+      },
+      "entrada": "corte"
     }
   ],
   "portada": {
