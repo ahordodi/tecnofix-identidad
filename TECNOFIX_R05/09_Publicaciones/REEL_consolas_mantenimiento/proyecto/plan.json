@@ -1,7 +1,6 @@
 {
   "titulo": "Mantenimiento de consolas",
   "idioma": "es",
-  "voz": false,
   "personaje": true,
   "estilo": {
     "base": "noche",
@@ -92,7 +91,7 @@
         "texto": "Más *calor,* / más *ruido* / y *apagones* / en plena partida",
         "icono": "flame",
         "en": [
-          "partida"
+          "ruido"
         ]
       },
       "sonidos": [
@@ -106,7 +105,7 @@
     {
       "texto": "En el taller la *abrimos,* sacamos el *polvo* a fondo y cambiamos la *pasta térmica.*",
       "emocion": "[confident]",
-      "entrada": "semitono",
+      "entrada": "corte",
       "escena": {
         "tipo": "pasos",
         "pasos": [
@@ -199,12 +198,31 @@
       "emocion": "[excited]",
       "sinSubtitulos": true,
       "escena": {
-        "tipo": "titular",
-        "etiqueta": "SERVICIO TÉCNICO",
-        "texto": "PS3, PS4, / PS5 y *Xbox*",
-        "icono": "gamepad-2",
+        "tipo": "lista",
+        "titulo": "Lo hacemos en",
+        "items": [
+          {
+            "texto": "PS3",
+            "icono": "gamepad-2"
+          },
+          {
+            "texto": "PS4",
+            "icono": "gamepad-2"
+          },
+          {
+            "texto": "PS5",
+            "icono": "gamepad-2"
+          },
+          {
+            "texto": "Xbox",
+            "icono": "gamepad-2"
+          }
+        ],
         "en": [
-          "Xbox"
+          "PS3",
+          "PS4",
+          "PS5",
+          "Xbox-5"
         ]
       }
     },

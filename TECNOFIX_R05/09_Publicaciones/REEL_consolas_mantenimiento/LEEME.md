@@ -1,8 +1,8 @@
 # Reel: mantenimiento de consolas (PS3, PS4, PS5 y Xbox)
 
-Reel vertical de unos 38 s con el robot R05 como personaje (abajo a la izquierda, durante todo el video).
+Reel vertical de 41,5 s con el robot R05 como personaje (abajo a la izquierda, durante todo el video).
 
-- `TECNOFIX_REEL_consolas_BORRADOR_sin_voz_1080x1920.mp4`: borrador con escenas, efectos y música, **todavía sin voz**.
+- `TECNOFIX_REEL_consolas_1080x1920.mp4`: reel final (41,5 s) con voz de ElevenLabs (Vihan A), subtítulos, efectos y música. Al publicar, activar la etiqueta de contenido generado con IA; el uso comercial de la voz requiere un plan pago de ElevenLabs.
 - `TECNOFIX_REEL_consolas_portada.png`: portada (se lee bien en el recorte 3:4 del perfil).
 - `voz_texto.txt`: texto para generar la voz en ElevenLabs (misma voz que el reel «3 señales»).
 - `proyecto/`: plan, personaje (`personaje/normal.png` + `poses.json`) para terminarlo o rehacerlo con `becario-reels`.
