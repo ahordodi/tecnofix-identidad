@@ -28,3 +28,10 @@ HF_HUB_DISABLE_XET=1 earshot doctor --fetch                     # modelos CLAP y
 Openverse (api.openverse.org) busca sonidos con licencia abierta, pero casi todos están en Freesound,
 que no permite descargas automáticas desde servidores en la nube. Descargá los sonidos a mano
 (filtrá por licencia CC0) y subilos a `TECNOFIX_R05/10_Sonidos/`; desde ahí se cargan como biblioteca de `real-sfx`.
+
+## motionmaxxing
+
+`motionmaxxing/`: skill de dirección y animación de piezas tipo lanzamiento o promo (Apache-2.0,
+[Tejashmakwana/motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing)). Renderiza HTML + GSAP con Chrome y ffmpeg
+y revisa su propio resultado con `scripts/look.py` y `scripts/lint.mjs`. En la nube, usar `CHROME_PATH=/opt/pw-browsers/chromium`.
+Se copió sin la carpeta `docs/` (videos de ejemplo). Voz y música propias requieren `ELEVENLABS_API_KEY`; sin clave, hace piezas sin voz.
