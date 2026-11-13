@@ -42,3 +42,4 @@ Escribinos con el modelo de tu consola y lo que notás.
   escenas a pantalla completa en `Reel.tsx` y la lista de sonidos en `linea.ts`). Copiarlos sobre un proyecto nuevo
   (`src/propias/`, `src/` y `src/motor/`) junto con `sonidos/` en `public/sonidos/` y la intro en `public/video/intro.mp4`.
 - Antes de publicar: confirmar que la prueba final (encendido, ventilador y temperatura) es parte del trabajo real.
+- Música: pista B propia de este reel (`herramientas/componer_musica_reel_b.py`: 96 BPM, piano eléctrico con swing, intro despojada, cuerpo con batería y cierre con melodía). El reel «3 señales» usa la pista A.
