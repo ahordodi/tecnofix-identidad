@@ -41,6 +41,8 @@ También podés abrir la carpeta completa con VS Code, editar los SVG en Inkscap
 | `07_Eventos_y_merch` | Banderas y estampas |
 | `08_Mockups` | Vistas ilustrativas de la identidad en uso |
 | `09_Publicaciones` | Campañas de Instagram planificadas, con piezas y textos ([plan de inicio](TECNOFIX_R05/09_Publicaciones/2026-11_Campana_inicio/PLAN_publicaciones.md)) |
+| `11_Objetos` | Biblioteca de objetos vectoriales en la paleta de la marca |
+| `12_Texturas_y_modelos` | Texturas y modelos 3D libres (Poly Haven, CC0) |
 | `herramientas` | Código fuente portable para regenerar los recursos |
 
 Las carpetas numeradas están dentro de `TECNOFIX_R05`.
