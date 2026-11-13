@@ -1,0 +1,445 @@
+{
+  "titulo": "De disco rígido a SSD",
+  "idioma": "es",
+  "personaje": true,
+  "estilo": {
+    "base": "noche",
+    "colores": {
+      "fondo": "#142C3A",
+      "fondo2": "#0F2230",
+      "manchas": [
+        "#1E4256",
+        "#24394A",
+        "#3A2F2A"
+      ],
+      "texto": "#F7F4ED",
+      "suave": "#B7C3C9",
+      "acento": "#F08A25",
+      "acentoTexto": "#142C3A",
+      "tarjeta": "#1C3A4C",
+      "tarjetaTexto": "#F7F4ED",
+      "linea": "#2E4D5F",
+      "oscuro": "#0B1C26",
+      "oscuroTexto": "#F7F4ED",
+      "borde": "#F7F4ED"
+    }
+  },
+  "subtitulos": "linea",
+  "textos": {
+    "pensaras": "¿Pensás que…"
+  },
+  "frases": [
+    {
+      "texto": "¿Sabías que adentro de tu *notebook* puede haber un disco girando a más de *5.000 vueltas* por minuto?",
+      "emocion": "[curious]",
+      "poses": [
+        [
+          "inicio",
+          "piensa"
+        ],
+        [
+          "girando",
+          "explica"
+        ]
+      ],
+      "escena": {
+        "tipo": "propia",
+        "nombre": "DiscoRigido",
+        "modo": "gira",
+        "pildora": "5.400 a 7.200 rpm",
+        "en": [
+          "inicio",
+          "girando",
+          "vueltas"
+        ]
+      }
+    },
+    {
+      "texto": "Y un *cabezal* que lee los datos flotando a unos pocos *nanómetros...* miles de veces más fino que un *pelo.*",
+      "emocion": "[impressed]",
+      "poses": [
+        [
+          "cabezal",
+          "senala"
+        ]
+      ],
+      "escena": {
+        "tipo": "propia",
+        "nombre": "DiscoRigido",
+        "modo": "cabezal",
+        "pildora": "miles de veces más fino",
+        "en": [
+          "cabezal",
+          "miles",
+          "fino"
+        ]
+      }
+    },
+    {
+      "texto": "Por eso es *lento:* cada archivo lo tiene que ir a *buscar,* literalmente.",
+      "emocion": "[confident]",
+      "poses": [
+        [
+          "lento",
+          "reposo"
+        ]
+      ],
+      "escena": {
+        "tipo": "propia",
+        "nombre": "DiscoRigido",
+        "modo": "busca",
+        "pildora": "un viaje por archivo",
+        "extra": "≈ 12 ms cada uno",
+        "en": [
+          "lento",
+          "archivo",
+          "buscar"
+        ]
+      }
+    },
+    {
+      "texto": "Un disco sólido, un *SSD,* no tiene partes que se muevan. Encuentra un archivo hasta *100 veces más rápido.*",
+      "emocion": "[excited]",
+      "entrada": "semitono",
+      "poses": [
+        [
+          "SSD",
+          "explica"
+        ]
+      ],
+      "escena": {
+        "tipo": "comparacion",
+        "izquierda": {
+          "titulo": "Disco rígido",
+          "texto": "Un brazo busca cada dato",
+          "icono": "disc-3"
+        },
+        "derecha": {
+          "titulo": "SSD",
+          "texto": "Sin partes móviles",
+          "icono": "microchip"
+        },
+        "ganador": "derecha",
+        "en": [
+          "disco",
+          "SSD",
+          "100"
+        ]
+      }
+    },
+    {
+      "texto": "En muchas notebooks, el *encendido* puede pasar de más de *un minuto...* a menos de *20 segundos.*",
+      "emocion": "[impressed]",
+      "poses": [
+        [
+          "encendido",
+          "senala"
+        ]
+      ],
+      "escena": {
+        "tipo": "cifras",
+        "filas": [
+          {
+            "valor": 60,
+            "prefijo": "> ",
+            "sufijo": " s",
+            "etiqueta": "disco rígido",
+            "detalle": "al encender"
+          },
+          {
+            "valor": 20,
+            "prefijo": "< ",
+            "sufijo": " s",
+            "etiqueta": "con SSD",
+            "detalle": "al encender",
+            "destacar": true
+          }
+        ],
+        "en": [
+          "inicio",
+          "20"
+        ]
+      }
+    },
+    {
+      "texto": "Pero antes de cambiarlo, hay que revisar algo clave: la *salud del disco.*",
+      "emocion": "[curious]",
+      "entrada": "semitono",
+      "poses": [
+        [
+          "Pero",
+          "preocupado"
+        ]
+      ],
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "ANTES DE CAMBIARLO",
+        "texto": "La *salud* / del disco",
+        "icono": "heart-pulse",
+        "en": [
+          "salud"
+        ]
+      }
+    },
+    {
+      "texto": "El disco lleva su propio *registro,* el *SMART,* que avisa si tiene sectores *dañados* o a punto de fallar.",
+      "emocion": "[confident]",
+      "poses": [
+        [
+          "registro",
+          "piensa"
+        ]
+      ],
+      "escena": {
+        "tipo": "ficha",
+        "titulo": "Registro SMART",
+        "icono": "activity",
+        "etiqueta": "SALUD",
+        "filas": [
+          [
+            "sectores reasignados",
+            "05"
+          ],
+          [
+            "sectores pendientes",
+            "C5",
+            true
+          ],
+          [
+            "sectores ilegibles",
+            "C6"
+          ]
+        ],
+        "en": [
+          "registro",
+          "SMART",
+          "danados"
+        ]
+      }
+    },
+    {
+      "texto": "Si aparecen, primero *rescatamos tus archivos:* un disco con fallas puede no copiarse completo.",
+      "emocion": "[confident]",
+      "poses": [
+        [
+          "aparecen",
+          "preocupado"
+        ],
+        [
+          "rescatamos",
+          "explica"
+        ]
+      ],
+      "escena": {
+        "tipo": "pasos",
+        "pasos": [
+          {
+            "texto": "Aparecen sectores con fallas",
+            "icono": "triangle-alert"
+          },
+          {
+            "texto": "Rescatamos tus archivos",
+            "icono": "folder-up"
+          },
+          {
+            "texto": "Recién ahí, clonamos",
+            "icono": "copy"
+          }
+        ],
+        "en": [
+          "aparecen",
+          "rescatamos",
+          "fallas"
+        ]
+      }
+    },
+    {
+      "texto": "Después elegimos el *SSD* que entra en tu equipo. No todos son *compatibles.*",
+      "emocion": "[confident]",
+      "poses": [
+        [
+          "elegimos",
+          "senala"
+        ]
+      ],
+      "escena": {
+        "tipo": "lista",
+        "titulo": "¿Cuál entra?",
+        "items": [
+          {
+            "texto": "2,5 pulgadas SATA",
+            "icono": "hard-drive"
+          },
+          {
+            "texto": "M.2 SATA",
+            "icono": "memory-stick"
+          },
+          {
+            "texto": "M.2 NVMe",
+            "icono": "zap"
+          }
+        ],
+        "en": [
+          "SSD",
+          "equipo",
+          "compatibles"
+        ]
+      }
+    },
+    {
+      "texto": "Clonamos el disco: *Windows,* tus programas y tus archivos quedan *igual que antes.*",
+      "emocion": "[confident]",
+      "poses": [
+        [
+          "Clonamos",
+          "explica"
+        ],
+        [
+          "quedan",
+          "celebra"
+        ]
+      ],
+      "escena": {
+        "tipo": "ficha",
+        "titulo": "Clonado",
+        "icono": "copy",
+        "etiqueta": "QUEDA IGUAL",
+        "filas": [
+          [
+            "Windows",
+            "igual"
+          ],
+          [
+            "programas",
+            "igual"
+          ],
+          [
+            "archivos",
+            "igual"
+          ],
+          [
+            "todo",
+            "como antes",
+            true
+          ]
+        ],
+        "en": [
+          "Windows",
+          "programas",
+          "archivos",
+          "igual"
+        ]
+      }
+    },
+    {
+      "texto": "¿Y el disco *viejo?* No se tira: puede quedar como *respaldo.*",
+      "emocion": "[playfully]",
+      "sinSubtitulos": true,
+      "poses": [
+        [
+          "inicio",
+          "piensa"
+        ],
+        [
+          "tira",
+          "explica"
+        ]
+      ],
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "EL DISCO VIEJO",
+        "texto": "No se tira: / puede quedar / como *respaldo*",
+        "icono": "archive",
+        "en": [
+          "viejo"
+        ]
+      }
+    },
+    {
+      "texto": "Ah... un dato: en un *SSD,* un archivo borrado es mucho más *difícil de recuperar.*",
+      "emocion": "[whispers]",
+      "sinSubtitulos": true,
+      "entrada": "corte",
+      "poses": [
+        [
+          "dato",
+          "piensa"
+        ],
+        [
+          "archivo",
+          "preocupado"
+        ]
+      ],
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "UN DATO",
+        "texto": "En un SSD, un / archivo borrado / es mucho más / *difícil de recuperar*",
+        "icono": "file-x",
+        "en": [
+          "dato"
+        ]
+      }
+    },
+    {
+      "texto": "¿Por qué? Te lo cuento en el *próximo video.*",
+      "emocion": "[curious]",
+      "sinSubtitulos": true,
+      "poses": [
+        [
+          "Por",
+          "explica"
+        ]
+      ],
+      "escena": {
+        "tipo": "titular",
+        "etiqueta": "PRÓXIMO VIDEO",
+        "texto": "¿Por qué? / Te lo cuento / en el próximo / *video*",
+        "icono": "circle-play",
+        "en": [
+          "video"
+        ]
+      }
+    },
+    {
+      "texto": "Mientras tanto, *mandanos el modelo* de tu notebook y te decimos qué disco le va.",
+      "emocion": "[excited]",
+      "sinSubtitulos": true,
+      "poses": [
+        [
+          "mandanos",
+          "saludo"
+        ]
+      ],
+      "escena": {
+        "tipo": "cta",
+        "verbo": "Mandanos",
+        "palabra": "TU MODELO",
+        "texto": "y te decimos / qué disco le va",
+        "iconos": [
+          "laptop",
+          "hard-drive",
+          "message-circle",
+          "zap",
+          "check"
+        ],
+        "en": [
+          "mandanos",
+          "decimos",
+          "disco"
+        ]
+      },
+      "entrada": "corte"
+    }
+  ],
+  "portada": {
+    "etiqueta": "NOTEBOOK",
+    "lineas": [
+      "DE HDD",
+      "*A SSD*",
+      "Y LA SALUD",
+      "DEL DISCO"
+    ],
+    "icono": "hard-drive",
+    "pose": "senala"
+  }
+}

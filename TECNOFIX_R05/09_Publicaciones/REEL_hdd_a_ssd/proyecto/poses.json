@@ -1,0 +1,69 @@
+{
+ "_referencia": "normal",
+ "_colorCabeza": "#F7F4ED",
+ "_ajustes": {},
+ "normal": {
+  "src": "personaje/normal.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "saludo": {
+  "src": "personaje/saludo.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "explica": {
+  "src": "personaje/explica.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "senala": {
+  "src": "personaje/senala.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "piensa": {
+  "src": "personaje/piensa.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "celebra": {
+  "src": "personaje/celebra.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "preocupado": {
+  "src": "personaje/preocupado.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ },
+ "reposo": {
+  "src": "personaje/reposo.png",
+  "ancho": 1160,
+  "alto": 950,
+  "cabeza": 0.4655,
+  "anchoCabeza": 365.0,
+  "peloArriba": 114.0
+ }
+}
