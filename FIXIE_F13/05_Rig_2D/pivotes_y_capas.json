@@ -1,0 +1,478 @@
+{
+  "version": "1.0.0",
+  "character": "Fixie",
+  "model": "F13",
+  "date": "2026-11-13",
+  "canvas": [
+    1280,
+    1600
+  ],
+  "units": "SVG user units",
+  "sides": "L/R anatómicos del personaje; R se ve a la izquierda en frente",
+  "root_origin": [
+    97,
+    75
+  ],
+  "nodes": [
+    {
+      "id": "fixie_root",
+      "parent": null,
+      "local_pivot": [
+        97.0,
+        75.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "leg_R",
+      "parent": "fixie_root",
+      "local_pivot": [
+        438.0,
+        829.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "shin_R",
+      "parent": "leg_R",
+      "local_pivot": [
+        -24.0,
+        180.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "foot_R",
+      "parent": "shin_R",
+      "local_pivot": [
+        -12.0,
+        235.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "leg_L",
+      "parent": "fixie_root",
+      "local_pivot": [
+        648.0,
+        829.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": -1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "shin_L",
+      "parent": "leg_L",
+      "local_pivot": [
+        -24.0,
+        180.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "foot_L",
+      "parent": "shin_L",
+      "local_pivot": [
+        -12.0,
+        235.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "torso",
+      "parent": "fixie_root",
+      "local_pivot": [
+        543.0,
+        758.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "arm_R",
+      "parent": "torso",
+      "local_pivot": [
+        -216.0,
+        -218.0
+      ],
+      "rest_angle": 26.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "forearm_R",
+      "parent": "arm_R",
+      "local_pivot": [
+        0.0,
+        167.0
+      ],
+      "rest_angle": -16.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "hand_R",
+      "parent": "forearm_R",
+      "local_pivot": [
+        0.0,
+        185.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "arm_L",
+      "parent": "torso",
+      "local_pivot": [
+        215.0,
+        -218.0
+      ],
+      "rest_angle": -26.0,
+      "reflection_x": -1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "forearm_L",
+      "parent": "arm_L",
+      "local_pivot": [
+        0.0,
+        167.0
+      ],
+      "rest_angle": -16.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "hand_L",
+      "parent": "forearm_L",
+      "local_pivot": [
+        0.0,
+        185.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    },
+    {
+      "id": "head",
+      "parent": "torso",
+      "local_pivot": [
+        0.0,
+        -334.0
+      ],
+      "rest_angle": 0.0,
+      "reflection_x": 1,
+      "transform_order": "translate rotate scale"
+    }
+  ],
+  "pieces": [
+    {
+      "id": "pelvis",
+      "svg": "piezas/pelvis.svg",
+      "png": "piezas/pelvis.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "torso_shell",
+      "svg": "piezas/torso_shell.svg",
+      "png": "piezas/torso_shell.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "neck",
+      "svg": "piezas/neck.svg",
+      "png": "piezas/neck.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "head_fin",
+      "svg": "piezas/head_fin.svg",
+      "png": "piezas/head_fin.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "head_ear_R",
+      "svg": "piezas/head_ear_R.svg",
+      "png": "piezas/head_ear_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "head_ear_L",
+      "svg": "piezas/head_ear_L.svg",
+      "png": "piezas/head_ear_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "head_shell",
+      "svg": "piezas/head_shell.svg",
+      "png": "piezas/head_shell.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "visor",
+      "svg": "piezas/visor.svg",
+      "png": "piezas/visor.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "eyes",
+      "svg": "piezas/eyes.svg",
+      "png": "piezas/eyes.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "shoulder_shell_R",
+      "svg": "piezas/shoulder_shell_R.svg",
+      "png": "piezas/shoulder_shell_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "shoulder_shell_L",
+      "svg": "piezas/shoulder_shell_L.svg",
+      "png": "piezas/shoulder_shell_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "arm_R",
+      "svg": "piezas/arm_R.svg",
+      "png": "piezas/arm_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "arm_L",
+      "svg": "piezas/arm_L.svg",
+      "png": "piezas/arm_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "forearm_R",
+      "svg": "piezas/forearm_R.svg",
+      "png": "piezas/forearm_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "forearm_L",
+      "svg": "piezas/forearm_L.svg",
+      "png": "piezas/forearm_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "hand_R",
+      "svg": "piezas/hand_R.svg",
+      "png": "piezas/hand_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "hand_L",
+      "svg": "piezas/hand_L.svg",
+      "png": "piezas/hand_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "leg_R",
+      "svg": "piezas/leg_R.svg",
+      "png": "piezas/leg_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "leg_L",
+      "svg": "piezas/leg_L.svg",
+      "png": "piezas/leg_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "shin_R",
+      "svg": "piezas/shin_R.svg",
+      "png": "piezas/shin_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "shin_L",
+      "svg": "piezas/shin_L.svg",
+      "png": "piezas/shin_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "foot_R",
+      "svg": "piezas/foot_R.svg",
+      "png": "piezas/foot_R.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    },
+    {
+      "id": "foot_L",
+      "svg": "piezas/foot_L.svg",
+      "png": "piezas/foot_L.png",
+      "canvas": [
+        1280,
+        1600
+      ],
+      "same_canvas": true
+    }
+  ],
+  "stage_pivots_rest": {
+    "fixie_root": [
+      97.0,
+      75.0
+    ],
+    "leg_R": [
+      535.0,
+      904.0
+    ],
+    "shin_R": [
+      511.0,
+      1084.0
+    ],
+    "foot_R": [
+      499.0,
+      1319.0
+    ],
+    "leg_L": [
+      745.0,
+      904.0
+    ],
+    "shin_L": [
+      769.0,
+      1084.0
+    ],
+    "foot_L": [
+      781.0,
+      1319.0
+    ],
+    "torso": [
+      640.0,
+      833.0
+    ],
+    "arm_R": [
+      424.0,
+      615.0
+    ],
+    "forearm_R": [
+      350.792,
+      765.099
+    ],
+    "hand_R": [
+      318.667,
+      947.288
+    ],
+    "arm_L": [
+      855.0,
+      615.0
+    ],
+    "forearm_L": [
+      928.208,
+      765.099
+    ],
+    "hand_L": [
+      960.333,
+      947.288
+    ],
+    "head": [
+      640.0,
+      499.0
+    ]
+  },
+  "draw_order": "Piernas R/L → pelvis → torso → brazos R/L → cuello → cabeza; ojos sobre visor."
+}

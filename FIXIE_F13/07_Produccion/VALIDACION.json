@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "date_utc": "2026-11-13T16:53:17.738499+00:00",
+  "model": "F13",
+  "checks": [
+    "53 SVG válidos, sin imágenes incrustadas, con IDs y recortes resueltos.",
+    "Las 8 poses conservan la geometría de las 18 carcasas y segmentos rígidos revisados; no se recortan.",
+    "23 piezas transparentes y alineadas en 1280 × 1600; 15 nodos y pivotes documentados.",
+    "4 MP4 H.264: 1080 × 1350, 96 cuadros y 4 s; 4 WebM con alfa decodificado y 4 ZIP de 96 PNG íntegros.",
+    "Visor probado en Chromium a 1440 y 390 px; 12 expresiones, 8 poses, 4 ciclos, descarga y exportación sin conexión; sin errores JS.",
+    "24 muestras JS/Python coinciden en tiempos, parámetros, manos y ojos; vínculos locales comprobados."
+  ],
+  "errors": [],
+  "scope": "Rig 2D frontal y archivos entregados. Las vistas ilustradas no son malla ni rig 3D."
+}

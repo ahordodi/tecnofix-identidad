@@ -4,6 +4,17 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ![Perfil de TECNOFIX](TECNOFIX_R05/02_Perfiles/TECNOFIX_R05_avatar_instagram_azul_320px.png)
 
+## Fixie · Personaje F13 para animación
+
+El modelo elegido para el personaje es **F13 · Robusto**. Su desarrollo está en [FIXIE_F13](FIXIE_F13/README.md): manual de 24 páginas, vistas, 12 expresiones, 8 poses, maestro SVG, 23 piezas separadas y cuatro ciclos de animación con versiones transparentes.
+
+- [Manual de personaje PDF](FIXIE_F13/MANUAL_FIXIE_F13.pdf) y [Markdown editable](FIXIE_F13/MANUAL_FIXIE_F13.md).
+- Para probar ojos, poses y movimiento en tu PC, abrí **`FIXIE_F13/ABRIR_FIXIE.html`** después de descargar el proyecto. Funciona sin conexión.
+- [Animaciones MP4, WebM y secuencias PNG](FIXIE_F13/06_Animacion).
+- [Poses ilustradas de Fixie](FIXIE_F13/04_Poses/FIXIE_F13_poses_ilustradas.png).
+
+El kit incluye un rig frontal 2D; las vistas ilustradas acompañan el desarrollo de otros ángulos y de un futuro modelo 3D.
+
 ## Abrir el proyecto en tu PC
 
 1. Iniciá sesión en GitHub con la cuenta que tiene acceso a este repositorio.

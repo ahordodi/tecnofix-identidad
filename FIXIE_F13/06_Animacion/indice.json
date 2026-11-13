@@ -1,0 +1,58 @@
+[
+  {
+    "code": "A01",
+    "name": "Espera",
+    "seconds": 4,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A01_espera.mp4",
+    "webm": "A01_espera.webm",
+    "png_sequence": "A01_espera_PNG.zip",
+    "audio": false,
+    "alpha": "WebM VP9 y secuencia PNG; MP4 con fondo marfil"
+  },
+  {
+    "code": "A02",
+    "name": "Saludo",
+    "seconds": 4,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A02_saludo.mp4",
+    "webm": "A02_saludo.webm",
+    "png_sequence": "A02_saludo_PNG.zip",
+    "audio": false,
+    "alpha": "WebM VP9 y secuencia PNG; MP4 con fondo marfil"
+  },
+  {
+    "code": "A03",
+    "name": "Explica",
+    "seconds": 4,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A03_explica.mp4",
+    "webm": "A03_explica.webm",
+    "png_sequence": "A03_explica_PNG.zip",
+    "audio": false,
+    "alpha": "WebM VP9 y secuencia PNG; MP4 con fondo marfil"
+  },
+  {
+    "code": "A04",
+    "name": "Celebra",
+    "seconds": 4,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A04_celebra.mp4",
+    "webm": "A04_celebra.webm",
+    "png_sequence": "A04_celebra_PNG.zip",
+    "audio": false,
+    "alpha": "WebM VP9 y secuencia PNG; MP4 con fondo marfil"
+  }
+]
