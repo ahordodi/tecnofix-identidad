@@ -1,0 +1,63 @@
+{
+  "$schema": "../clip.schema.json",
+  "name": "Consejo técnico · 12 segundos",
+  "seconds": 12,
+  "fps": 30,
+  "stateMode": "hold",
+  "ease": "smoothstep",
+  "frames": [
+    {
+      "t": 0,
+      "pose": "P01"
+    },
+    {
+      "t": 1,
+      "pose": "P09"
+    },
+    {
+      "t": 2.3,
+      "pose": "P05"
+    },
+    {
+      "t": 4.5,
+      "pose": "P05",
+      "params": {
+        "head": 3
+      }
+    },
+    {
+      "t": 5.3,
+      "pose": "P13"
+    },
+    {
+      "t": 7.5,
+      "pose": "P13"
+    },
+    {
+      "t": 8.2,
+      "pose": "P16"
+    },
+    {
+      "t": 10.5,
+      "pose": "P20"
+    },
+    {
+      "t": 12,
+      "pose": "P01"
+    }
+  ],
+  "blinks": [
+    [
+      0.8,
+      1
+    ],
+    [
+      5.1,
+      5.4
+    ],
+    [
+      10.3,
+      10.6
+    ]
+  ]
+}

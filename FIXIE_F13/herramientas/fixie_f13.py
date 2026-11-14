@@ -10,6 +10,7 @@ import copy
 import json
 import math
 import xml.etree.ElementTree as ET
+from movimiento import CONTROLS, normalize_clip, sample_normalized
 
 BASE = Path(__file__).resolve().parents[1]
 INK, PAPER, ORANGE, GRAY = '#142C3A', '#F7F4ED', '#F08A25', '#5B6B73'
@@ -147,6 +148,18 @@ POSES = {
     'P06': dict(name='Celebra', expression='E03', params=dict(shoulder_R=48, elbow_R=119, shoulder_L=-48, elbow_L=119, head=-2), hands={'R':'open','L':'open'}),
     'P07': dict(name='Preocupado', expression='E07', params=dict(shoulder_R=20, elbow_R=-8, shoulder_L=-20, elbow_L=-8, head=5, body=-1), hands={'R':'open','L':'open'}),
     'P08': dict(name='Reposo', expression='E12', params=dict(head=4, shoulder_R=23, shoulder_L=-23), hands={'R':'relaxed','L':'relaxed'}),
+    'P09': dict(name='Escucha', expression='E02', params=dict(head=-6,gaze_x=-.7,elbow_R=-10,elbow_L=-10),hands={'R':'relaxed','L':'relaxed'}),
+    'P10': dict(name='Asiente', expression='E08', params=dict(head=6),hands={'R':'relaxed','L':'relaxed'}),
+    'P11': dict(name='Presenta a izquierda', expression='E02',params=dict(shoulder_R=13,elbow_R=95,wrist_R=-5,head=-3,gaze_x=-1),hands={'R':'open','L':'relaxed'}),
+    'P12': dict(name='Presenta con ambas', expression='E02',params=dict(shoulder_R=15,elbow_R=95,wrist_R=-6,shoulder_L=-15,elbow_L=95,wrist_L=6),hands={'R':'open','L':'open'}),
+    'P13': dict(name='Señala a izquierda', expression='E02',params=dict(shoulder_R=30,elbow_R=105,wrist_R=-3,head=-5,gaze_x=-1.6),hands={'R':'point','L':'relaxed'}),
+    'P14': dict(name='Señala abajo', expression='E02',params=dict(shoulder_R=40,elbow_R=-20,wrist_R=-12,head=4,gaze_x=-.4,gaze_y=.5),hands={'R':'point','L':'relaxed'}),
+    'P15': dict(name='Observa arriba', expression='E04',params=dict(gaze_y=-.7),hands={'R':'relaxed','L':'relaxed'}),
+    'P16': dict(name='Acompaña', expression='E08',params=dict(shoulder_R=20,shoulder_L=-20,elbow_R=-2,elbow_L=-2,body=.8,head=3),hands={'R':'open','L':'open'}),
+    'P17': dict(name='Listo para trabajar', expression='E09',params=dict(elbow_R=-12,elbow_L=-12,head=-2,body=-1),hands={'R':'fist','L':'fist'}),
+    'P18': dict(name='Pregunta', expression='E05',params=dict(shoulder_R=10,elbow_R=110,wrist_R=3,head=-8),hands={'R':'open','L':'relaxed'}),
+    'P19': dict(name='Mira a derecha', expression='E02',params=dict(head=8,gaze_x=1.6),hands={'R':'relaxed','L':'relaxed'}),
+    'P20': dict(name='Despedida', expression='E03',params=dict(shoulder_L=-20,elbow_L=115,wrist_L=10,head=5),hands={'R':'relaxed','L':'open'}),
 }
 
 
@@ -244,20 +257,23 @@ ANIMATIONS={
  'A04':dict(name='Celebra',seconds=4,fps=24,frames=[frame(0),frame(.6,dict(shoulder_R=5,elbow_R=-30,shoulder_L=-5,elbow_L=30,head=3),'E09'),frame(1.3,POSES['P06']['params'],'E03',POSES['P06']['hands']),frame(1.8,{**POSES['P06']['params'],'head':2},'E03',POSES['P06']['hands']),frame(2.35,POSES['P06']['params'],'E03',POSES['P06']['hands']),frame(3.5),frame(4)],blinks=[[3.6,3.78]]),
 }
 
+ANIMATIONS.update({
+ 'A05':dict(name='Piensa',seconds=4,fps=24,stateMode='hold',frames=[frame(0),frame(.85,POSES['P05']['params'],'E05',POSES['P05']['hands']),frame(2.2,{**POSES['P05']['params'],'head':4},'E05',POSES['P05']['hands']),frame(3.4),frame(4)],blinks=[[.75,.94],[3.2,3.38]]),
+ 'A06':dict(name='Presenta',seconds=4,fps=24,stateMode='hold',frames=[frame(0),frame(.9,POSES['P12']['params'],'E02',POSES['P12']['hands']),frame(2.3,{**POSES['P12']['params'],'head':-3},'E02',POSES['P12']['hands']),frame(3.5),frame(4)],blinks=[[.8,.98],[2.6,2.78]]),
+ 'A07':dict(name='Asiente',seconds=4,fps=24,stateMode='hold',frames=[frame(0),frame(.7,POSES['P09']['params'],'E02'),frame(1.1,POSES['P10']['params'],'E08'),frame(1.5,dict(head=-3),'E08'),frame(1.85,POSES['P10']['params'],'E08'),frame(2.3,dict(head=0),'E08'),frame(3.4),frame(4)],blinks=[[.58,.76],[2.6,2.79]]),
+ 'A08':dict(name='Despedida',seconds=4,fps=24,stateMode='hold',frames=[frame(0),frame(.7,POSES['P20']['params'],'E03',POSES['P20']['hands']),frame(1.2,{**POSES['P20']['params'],'wrist_L':-12},'E03',POSES['P20']['hands']),frame(1.65,{**POSES['P20']['params'],'wrist_L':12},'E03',POSES['P20']['hands']),frame(2.2,POSES['P20']['params'],'E03',POSES['P20']['hands']),frame(3.4),frame(4)],blinks=[[.6,.79],[3.3,3.49]]),
+})
+
+
+def animation_data():
+    return dict(version='1.1.0',canvas=[1280,1600],root_origin=[97,75],controls=CONTROLS,default=DEFAULT,
+                expressions=EXPRESSIONS,poses=POSES,animations=ANIMATIONS,
+                hands={k:hand_art(k) for k in ['relaxed','open','point','fist']})
+
 
 def sample(code,t):
-    a=ANIMATIONS[code]; t=max(0,min(t,a['seconds'])); keys=a['frames']
-    lo,hi=keys[0],keys[-1]
-    for left,right in zip(keys,keys[1:]):
-        if left['t']<=t<=right['t']:
-            lo,hi=left,right; break
-    v=(t-lo['t'])/max(.0001,hi['t']-lo['t']); v=v*v*(3-2*v)
-    p={k:lo['params'][k]+(hi['params'][k]-lo['params'][k])*v for k in DEFAULT}
-    for start,end in a['blinks']:
-        if start<=t<=end:
-            p['blink']=math.sin(math.pi*(t-start)/(end-start))**2
-    categorical=hi if v>=.5 else lo
-    return dict(params=p,expression=categorical['expression'],hands=categorical['hands'])
+    data=animation_data()
+    return sample_normalized(normalize_clip(ANIMATIONS[code],data),t,DEFAULT)
 
 
 def text(s,x,y,size=24,fill=INK,weight=500):
@@ -286,11 +302,20 @@ def sheets():
     (BASE/'03_Expresiones/FIXIE_F13_expresiones.svg').write_text(svg(out,1600,1190,defs=False),encoding='utf-8')
     out=rr(0,0,1700,1270,0,PAPER,None,0)+text('FIXIE F13 · Poses de comunicación',50,60,40,weight=700)
     out+=text('L / R pertenecen al personaje. La aleta queda del lado izquierdo de Fixie.',50,98,20,GRAY)
-    for n,(code,spec) in enumerate(POSES.items()):
+    for n,(code,spec) in enumerate(list(POSES.items())[:8]):
         x=12+(n%4)*420; y=120+(n//4)*565
         out+=f'<g transform="translate({x} {y}) scale(.29)">{inner(pose(code),code+"_")}</g>'
         out+=text(code+' · '+spec['name'],x+55,y+510,23,weight=700)
     (BASE/'04_Poses/FIXIE_F13_poses.svg').write_text(svg(out,1700,1270,defs=False),encoding='utf-8')
+    for codes,name,title in [(list(POSES)[8:],'FIXIE_F13_poses_adicionales','12 poses nuevas'),(list(POSES),'FIXIE_F13_catalogo_20_poses','Catálogo de 20 poses')]:
+        height=140+math.ceil(len(codes)/4)*565
+        out=rr(0,0,1700,height,0,PAPER,None,0)+text('FIXIE F13 · '+title,50,60,40,weight=700)
+        out+=text('Mismas piezas rígidas y proporciones. Cambian giros, ojos y manos.',50,98,20,GRAY)
+        for n,code in enumerate(codes):
+            x=12+(n%4)*420;y=120+(n//4)*565
+            out+=f'<g transform="translate({x} {y}) scale(.29)">{inner(pose(code),code+"_")}</g>'
+            out+=text(code+' · '+POSES[code]['name'],x+18,y+510,21,weight=700)
+        (BASE/'04_Poses'/f'{name}.svg').write_text(svg(out,1700,height,defs=False),encoding='utf-8')
 
 
 def export_parts(doc):
@@ -345,10 +370,12 @@ def main():
         par=parents[e]
         while par is not root and 'data-pivot-x' not in par.attrib: par=parents[par]
         nodes.append(dict(id=e.get('id'),parent=par.get('id'),local_pivot=[float(e.get('data-pivot-x')),float(e.get('data-pivot-y'))],rest_angle=float(e.get('data-angle')),reflection_x=int(e.get('data-mirror')),transform_order='translate rotate scale'))
-    rig=dict(version='1.0.0',character='Fixie',model='F13',date='2026-11-13',canvas=[1280,1600],units='SVG user units',sides='L/R anatómicos del personaje; R se ve a la izquierda en frente',root_origin=[97,75],nodes=nodes,pieces=pieces)
+    rig=dict(version='1.1.0',character='Fixie',model='F13',date='2026-11-14',canvas=[1280,1600],units='SVG user units',sides='L/R anatómicos del personaje; R se ve a la izquierda en frente',root_origin=[97,75],nodes=nodes,pieces=pieces)
     (BASE/'05_Rig_2D/pivotes_y_capas.json').write_text(json.dumps(rig,ensure_ascii=False,indent=2),encoding='utf-8')
-    data=dict(version='1.0.0',default=DEFAULT,expressions=EXPRESSIONS,poses=POSES,animations=ANIMATIONS,hands={k:hand_art(k) for k in ['relaxed','open','point','fist']})
+    data=animation_data()
     (BASE/'07_Produccion/controles.json').write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
+    sdk=BASE/'08_Animacion_por_codigo';sdk.mkdir(parents=True,exist_ok=True)
+    (sdk/'fixie-data.js').write_text('(function(g){const data='+json.dumps(data,ensure_ascii=False)+';if(typeof module==="object"&&module.exports)module.exports=data;else g.FIXIE_DATA=data;})(typeof globalThis!=="undefined"?globalThis:this);\n',encoding='utf-8')
     print(f'Fuentes SVG y datos creados en {BASE}')
 
 

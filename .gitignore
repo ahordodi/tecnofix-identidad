@@ -9,3 +9,4 @@ build/
 Thumbs.db
 *.zip
 !FIXIE_F13/06_Animacion/*_PNG.zip
+FIXIE_F13/08_Animacion_por_codigo/salidas/

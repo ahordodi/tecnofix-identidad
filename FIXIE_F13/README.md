@@ -6,9 +6,13 @@
 
 ## Usarlo en la PC
 
-Descargá el repositorio completo, descomprimilo y abrí **[ABRIR_FIXIE.html](ABRIR_FIXIE.html)** con doble clic. El visor permite cambiar expresiones, poses, reproducir cuatro ciclos y descargar PNG transparentes. Funciona sin conexión y no necesita Python.
+Descargá el repositorio completo, descomprimilo y abrí **[ABRIR_FIXIE.html](ABRIR_FIXIE.html)** con doble clic. El visor permite cambiar expresiones, poses, reproducir ocho ciclos y descargar PNG transparentes. Funciona sin conexión y no necesita Python.
 
 GitHub muestra el código del HTML; para usarlo hay que descargarlo junto al proyecto y abrirlo localmente.
+
+## Animar por código
+
+La ampliación v1.1 suma **12 poses nuevas, 20 en total**, ocho acciones y un motor JavaScript reutilizable. Incluye [guía de código PDF](08_Animacion_por_codigo/GUIA_ANIMACION_POR_CODIGO.pdf), [Markdown](08_Animacion_por_codigo/GUIA_ANIMACION_POR_CODIGO.md), [ejemplos ejecutables](08_Animacion_por_codigo/README.md) y un editor de keyframes JSON.
 
 ## Documentos y archivos
 
@@ -16,11 +20,13 @@ GitHub muestra el código del HTML; para usarlo hay que descargarlo junto al pro
 - [Manual editable en Markdown](MANUAL_FIXIE_F13.md).
 - [Referencia frontal ilustrada](01_Referencia/FIXIE_F13_referencia_frontal.png) y [vistas del personaje](01_Referencia/FIXIE_F13_vistas.png).
 - [Maestro vectorial frontal](02_Vector/FIXIE_F13_master.svg): geometría SVG nativa, con grupos nombrados.
-- [Doce expresiones](03_Expresiones/FIXIE_F13_expresiones.png) y [ocho poses del rig](04_Poses/FIXIE_F13_poses.png).
+- [Doce expresiones](03_Expresiones/FIXIE_F13_expresiones.png) y [20 poses del rig](04_Poses/FIXIE_F13_catalogo_20_poses.png).
 - [Pivotes y jerarquía](05_Rig_2D/pivotes_y_capas.json) y [23 piezas SVG/PNG](05_Rig_2D/piezas).
-- [Cuatro ciclos de animación](06_Animacion): espera, saludo, explica y celebra; 4 segundos cada uno, a 24 fps y 1080 × 1350.
+- [Ocho ciclos de animación](06_Animacion): espera, saludo, explica, celebra, piensa, presenta, asiente y despedida; 4 segundos cada uno, a 24 fps y 1080 × 1350.
 - [Prompts y continuidad para Higgsfield y otras herramientas](07_Produccion/PROMPTS_Y_GUIA_IA.md).
 - [Resultado de las comprobaciones técnicas](07_Produccion/VALIDACION.json).
+
+A01 a A04 incluyen secuencias PNG ZIP; para los nuevos ciclos se pueden generar desde el código.
 
 Los **MP4** tienen fondo marfil. Los **WebM VP9 y las secuencias PNG ZIP** conservan transparencia para componer sobre fotos y videos. Las secuencias contienen 96 cuadros numerados; hay que extraerlas e importarlas a 24 fps.
 
@@ -40,6 +46,7 @@ Desde la raíz del repositorio:
 python FIXIE_F13/herramientas/fixie_f13.py --build
 python FIXIE_F13/herramientas/crear_laminas.py
 python FIXIE_F13/herramientas/crear_visor.py
+python FIXIE_F13/herramientas/crear_ejemplos_codigo.py
 python FIXIE_F13/herramientas/exportar.py --assets --videos
 python FIXIE_F13/herramientas/crear_manual.py
 python FIXIE_F13/herramientas/validar.py

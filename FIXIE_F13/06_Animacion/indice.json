@@ -54,5 +54,61 @@
     "png_sequence": "A04_celebra_PNG.zip",
     "audio": false,
     "alpha": "WebM VP9 y secuencia PNG; MP4 con fondo marfil"
+  },
+  {
+    "code": "A05",
+    "name": "Piensa",
+    "seconds": 4.0,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A05_piensa.mp4",
+    "webm": "A05_piensa.webm",
+    "png_sequence": null,
+    "audio": false,
+    "alpha": "WebM VP9 y PNG conservan alfa; MP4 con fondo marfil"
+  },
+  {
+    "code": "A06",
+    "name": "Presenta",
+    "seconds": 4.0,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A06_presenta.mp4",
+    "webm": "A06_presenta.webm",
+    "png_sequence": null,
+    "audio": false,
+    "alpha": "WebM VP9 y PNG conservan alfa; MP4 con fondo marfil"
+  },
+  {
+    "code": "A07",
+    "name": "Asiente",
+    "seconds": 4.0,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A07_asiente.mp4",
+    "webm": "A07_asiente.webm",
+    "png_sequence": null,
+    "audio": false,
+    "alpha": "WebM VP9 y PNG conservan alfa; MP4 con fondo marfil"
+  },
+  {
+    "code": "A08",
+    "name": "Despedida",
+    "seconds": 4.0,
+    "fps": 24,
+    "frames": 96,
+    "width": 1080,
+    "height": 1350,
+    "mp4": "A08_despedida.mp4",
+    "webm": "A08_despedida.webm",
+    "png_sequence": null,
+    "audio": false,
+    "alpha": "WebM VP9 y PNG conservan alfa; MP4 con fondo marfil"
   }
 ]

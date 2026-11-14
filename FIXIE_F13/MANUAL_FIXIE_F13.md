@@ -1,16 +1,18 @@
 # Fixie F13 · Manual de personaje y animación
 
-**TECNOFIX · Servicio técnico · Versión 1.0 · 13 de noviembre de 2026**
+**TECNOFIX · Servicio técnico · Versión 1.1 · 14 de noviembre de 2026**
 
 Fixie es el personaje masculino de TECNOFIX. Su modelo elegido es **F13 · Robusto**. Este manual define su aspecto, su personalidad, cómo expresa emociones y cómo preparar sus animaciones sin cambiarle las proporciones.
 
-El paquete incluye referencias ilustradas, un maestro vectorial frontal, piezas separadas, controles de ojos y articulaciones, poses y cuatro ciclos de animación 2D. El visor funciona sin conexión. Las vistas de perfil y espalda son referencias ilustradas para desarrollar otros ángulos; no constituyen un modelo 3D terminado.
+La guía específica para programar la actuación está en `08_Animacion_por_codigo/GUIA_ANIMACION_POR_CODIGO.md` y su PDF.
+
+El paquete incluye referencias ilustradas, un maestro vectorial frontal, piezas separadas, controles de ojos y articulaciones, poses y ocho ciclos de animación 2D. El visor funciona sin conexión. Las vistas de perfil y espalda son referencias ilustradas para desarrollar otros ángulos; no constituyen un modelo 3D terminado.
 
 ## 01 · Empezar a usarlo
 
 1. Descargá el repositorio completo y descomprimilo. Conservá la estructura de carpetas.
 2. Abrí `FIXIE_F13/ABRIR_FIXIE.html` en Chrome, Edge o Firefox. No hace falta instalar Python para usar el visor.
-3. Elegí una pose y una expresión. Para ver movimiento, elegí uno de los cuatro ciclos y tocá Reproducir.
+3. Elegí una pose y una expresión. Para ver movimiento, elegí uno de los ocho ciclos y tocá Reproducir.
 4. Podés detener un cuadro y descargarlo como PNG transparente o con fondo marfil.
 5. Para editar un video directamente, usá los archivos de `06_Animacion`. Para componer sobre una foto, usá un PNG transparente.
 
@@ -168,6 +170,18 @@ La preocupación se combina con una solución o una explicación. La celebració
 | P06 | Celebra | Reparación terminada o resultado positivo. |
 | P07 | Preocupado | Presentar un síntoma o una dificultad de forma moderada. |
 | P08 | Reposo | Pausa y final de una secuencia tranquila. |
+| P09 | Escucha | Recibir una consulta. |
+| P10 | Asiente | Acompañar una afirmación. |
+| P11 | Presenta a izquierda | Presentar un contenido a la izquierda de la imagen. |
+| P12 | Presenta con ambas | Abrir una explicación con ambas manos. |
+| P13 | Señala a izquierda | Indicar una zona superior izquierda. |
+| P14 | Señala abajo | Acompañar un contenido inferior. |
+| P15 | Observa arriba | Dirigir los sensores hacia arriba. |
+| P16 | Acompaña | Gesto tranquilo de apoyo. |
+| P17 | Listo para trabajar | Actitud firme con las manos recogidas. |
+| P18 | Pregunta | Invitar a pensar una respuesta. |
+| P19 | Mira a derecha | Atender un contenido a la derecha. |
+| P20 | Despedida | Cierre amable. |
 
 Las poses se entregan individualmente en SVG y PNG transparente. Los SVG contienen el personaje completo con su jerarquía, de modo que se pueden ajustar sin recortar de nuevo la figura. La hoja ilustrada permite revisar el aspecto; la hoja del rig muestra la aplicación de los controles frontales.
 
@@ -175,7 +189,7 @@ Las poses se entregan individualmente en SVG y PNG transparente. Los SVG contien
 
 ## 11 · Movimiento y ritmo
 
-Fixie se mueve con intención. No flota ni rebota constantemente: las botas pesan y apoyan. En los cuatro ciclos entregados los pies permanecen en su lugar y la actuación sucede principalmente en brazos, cabeza, ojos y torso.
+Fixie se mueve con intención. No flota ni rebota constantemente: las botas pesan y apoyan. En los ocho ciclos entregados los pies permanecen en su lugar y la actuación sucede principalmente en brazos, cabeza, ojos y torso.
 
 Una acción breve tiene tres momentos: preparación, gesto y asentamiento. A 24 fps, una preparación puede ocupar 4 a 8 cuadros, un gesto 8 a 16 y un asentamiento 6 a 10. Son pautas de actuación, no una obligación para todas las acciones.
 
@@ -193,8 +207,12 @@ Un desplazamiento caminando requiere trabajar contactos, transferencia de peso y
 | A02_saludo | Levanta la mano, saluda y vuelve | 4 s | 96 | MP4, WebM, PNG ZIP |
 | A03_explica | Presenta con una mano abierta | 4 s | 96 | MP4, WebM, PNG ZIP |
 | A04_celebra | Eleva los brazos y se asienta | 4 s | 96 | MP4, WebM, PNG ZIP |
+| A05_piensa | Pausa de diagnóstico | 4 s | 96 | MP4, WebM |
+| A06_presenta | Presenta con ambas manos | 4 s | 96 | MP4, WebM |
+| A07_asiente | Escucha y asiente | 4 s | 96 | MP4, WebM |
+| A08_despedida | Cierra con un saludo | 4 s | 96 | MP4, WebM |
 
-Todos están renderizados a **1080 × 1350, 24 fps, sin audio**. Los cuatro terminan volviendo a neutral, de modo que se pueden encadenar o repetir. El último instante equivalente al estado inicial es el cuadro inicial del siguiente ciclo; no se agrega un cuadro final duplicado.
+A01 a A04 incluyen las secuencias PNG ZIP originales. Para A05 a A08 se pueden generar con el exportador. Las ocho acciones están renderizadas a **1080 × 1350, 24 fps, sin audio**. Los ocho terminan volviendo a neutral, de modo que se pueden encadenar o repetir. El último instante equivalente al estado inicial es el cuadro inicial del siguiente ciclo; no se agrega un cuadro final duplicado.
 
 **MP4:** H.264, fondo marfil, útil para vista previa y una publicación con esa composición. No conserva transparencia. **WebM:** VP9 con canal alfa, útil en editores y sistemas que admitan ese formato. Algunos reproductores muestran el área transparente en negro. **PNG ZIP:** 96 PNG RGBA numerados de `0000.png` a `0095.png`; al importarlos como secuencia, indicar 24 fps.
 
@@ -274,14 +292,15 @@ El repositorio contiene las fuentes y las salidas. Para actualizar la copia de l
 
 | Carpeta o archivo | Contenido |
 |---|---|
-| `ABRIR_FIXIE.html` | Visor autónomo de ojos, poses y cuatro ciclos; exporta PNG. |
+| `ABRIR_FIXIE.html` | Visor autónomo de ojos, poses y ocho ciclos; exporta PNG. |
 | `01_Referencia` | Frontal ilustrado, vistas y lámina donde se eligió F13. |
 | `02_Vector` | Maestro nativo SVG/PNG y hoja de construcción. |
 | `03_Expresiones` | Doce cabezas expresivas en SVG/PNG y lámina conjunta. |
-| `04_Poses` | Ocho poses del rig en SVG/PNG y poses ilustradas. |
+| `04_Poses` | 20 poses del rig en SVG/PNG y poses ilustradas. |
 | `05_Rig_2D` | Rig, 23 piezas por segmento, cuatro manos, pivotes y jerarquía. |
-| `06_Animacion` | Cuatro MP4, cuatro WebM con alfa, cuatro secuencias PNG ZIP y cuadros de muestra. |
+| `06_Animacion` | Ocho MP4, ocho WebM con alfa, cuatro secuencias PNG ZIP y cuadros de muestra. |
 | `07_Produccion` | Controles, tiempos, prompts y resultado de validación. |
+| `08_Animacion_por_codigo` | Guía, motor JavaScript, JSON de acciones, ejemplos HTML y Python. |
 | `herramientas` | Código para construir, renderizar, documentar y verificar. |
 
 Para regenerar se necesita Python 3.11 o posterior. El dibujo vectorial no necesita paquetes externos. El PDF usa ReportLab; el render usa Playwright con Chromium; los videos usan FFmpeg con los codificadores H.264 y VP9. Las dependencias Python están en `herramientas/requirements.txt`.
@@ -292,6 +311,7 @@ Desde la raíz del repositorio, después de instalar esas herramientas:
 python FIXIE_F13/herramientas/fixie_f13.py --build
 python FIXIE_F13/herramientas/crear_laminas.py
 python FIXIE_F13/herramientas/crear_visor.py
+python FIXIE_F13/herramientas/crear_ejemplos_codigo.py
 python FIXIE_F13/herramientas/exportar.py --assets --videos
 python FIXIE_F13/herramientas/crear_manual.py
 python FIXIE_F13/herramientas/validar.py

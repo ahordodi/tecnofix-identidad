@@ -1,5 +1,129 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "canvas": [
+    1280,
+    1600
+  ],
+  "root_origin": [
+    97,
+    75
+  ],
+  "controls": {
+    "root_x": {
+      "label": "Desplazamiento X",
+      "min": -2000,
+      "max": 2000,
+      "unit": "u"
+    },
+    "root_y": {
+      "label": "Desplazamiento Y",
+      "min": -2000,
+      "max": 2000,
+      "unit": "u"
+    },
+    "body": {
+      "label": "Torso",
+      "min": -5,
+      "max": 5,
+      "unit": "deg"
+    },
+    "head": {
+      "label": "Cabeza",
+      "min": -12,
+      "max": 12,
+      "unit": "deg"
+    },
+    "shoulder_R": {
+      "label": "Hombro derecho",
+      "min": -40,
+      "max": 60,
+      "unit": "deg"
+    },
+    "shoulder_L": {
+      "label": "Hombro izquierdo",
+      "min": -60,
+      "max": 40,
+      "unit": "deg"
+    },
+    "elbow_R": {
+      "label": "Codo derecho",
+      "min": -135,
+      "max": 135,
+      "unit": "deg"
+    },
+    "elbow_L": {
+      "label": "Codo izquierdo",
+      "min": -135,
+      "max": 135,
+      "unit": "deg"
+    },
+    "wrist_R": {
+      "label": "Muñeca derecha",
+      "min": -35,
+      "max": 35,
+      "unit": "deg"
+    },
+    "wrist_L": {
+      "label": "Muñeca izquierda",
+      "min": -35,
+      "max": 35,
+      "unit": "deg"
+    },
+    "hip_R": {
+      "label": "Cadera derecha",
+      "min": -15,
+      "max": 15,
+      "unit": "deg"
+    },
+    "hip_L": {
+      "label": "Cadera izquierda",
+      "min": -15,
+      "max": 15,
+      "unit": "deg"
+    },
+    "knee_R": {
+      "label": "Rodilla derecha",
+      "min": -35,
+      "max": 35,
+      "unit": "deg"
+    },
+    "knee_L": {
+      "label": "Rodilla izquierda",
+      "min": -35,
+      "max": 35,
+      "unit": "deg"
+    },
+    "ankle_R": {
+      "label": "Tobillo derecho",
+      "min": -20,
+      "max": 20,
+      "unit": "deg"
+    },
+    "ankle_L": {
+      "label": "Tobillo izquierdo",
+      "min": -20,
+      "max": 20,
+      "unit": "deg"
+    },
+    "gaze_x": {
+      "label": "Mirada X",
+      "min": -1.8,
+      "max": 1.8,
+      "unit": "head_u"
+    },
+    "gaze_y": {
+      "label": "Mirada Y",
+      "min": -0.8,
+      "max": 0.8,
+      "unit": "head_u"
+    },
+    "blink": {
+      "label": "Parpadeo",
+      "min": 0,
+      "max": 1,
+      "unit": "ratio"
+    }
+  },
   "default": {
     "root_x": 0,
     "root_y": 0,
@@ -397,6 +521,174 @@
       "hands": {
         "R": "relaxed",
         "L": "relaxed"
+      }
+    },
+    "P09": {
+      "name": "Escucha",
+      "expression": "E02",
+      "params": {
+        "head": -6,
+        "gaze_x": -0.7,
+        "elbow_R": -10,
+        "elbow_L": -10
+      },
+      "hands": {
+        "R": "relaxed",
+        "L": "relaxed"
+      }
+    },
+    "P10": {
+      "name": "Asiente",
+      "expression": "E08",
+      "params": {
+        "head": 6
+      },
+      "hands": {
+        "R": "relaxed",
+        "L": "relaxed"
+      }
+    },
+    "P11": {
+      "name": "Presenta a izquierda",
+      "expression": "E02",
+      "params": {
+        "shoulder_R": 13,
+        "elbow_R": 95,
+        "wrist_R": -5,
+        "head": -3,
+        "gaze_x": -1
+      },
+      "hands": {
+        "R": "open",
+        "L": "relaxed"
+      }
+    },
+    "P12": {
+      "name": "Presenta con ambas",
+      "expression": "E02",
+      "params": {
+        "shoulder_R": 15,
+        "elbow_R": 95,
+        "wrist_R": -6,
+        "shoulder_L": -15,
+        "elbow_L": 95,
+        "wrist_L": 6
+      },
+      "hands": {
+        "R": "open",
+        "L": "open"
+      }
+    },
+    "P13": {
+      "name": "Señala a izquierda",
+      "expression": "E02",
+      "params": {
+        "shoulder_R": 30,
+        "elbow_R": 105,
+        "wrist_R": -3,
+        "head": -5,
+        "gaze_x": -1.6
+      },
+      "hands": {
+        "R": "point",
+        "L": "relaxed"
+      }
+    },
+    "P14": {
+      "name": "Señala abajo",
+      "expression": "E02",
+      "params": {
+        "shoulder_R": 40,
+        "elbow_R": -20,
+        "wrist_R": -12,
+        "head": 4,
+        "gaze_x": -0.4,
+        "gaze_y": 0.5
+      },
+      "hands": {
+        "R": "point",
+        "L": "relaxed"
+      }
+    },
+    "P15": {
+      "name": "Observa arriba",
+      "expression": "E04",
+      "params": {
+        "gaze_y": -0.7
+      },
+      "hands": {
+        "R": "relaxed",
+        "L": "relaxed"
+      }
+    },
+    "P16": {
+      "name": "Acompaña",
+      "expression": "E08",
+      "params": {
+        "shoulder_R": 20,
+        "shoulder_L": -20,
+        "elbow_R": -2,
+        "elbow_L": -2,
+        "body": 0.8,
+        "head": 3
+      },
+      "hands": {
+        "R": "open",
+        "L": "open"
+      }
+    },
+    "P17": {
+      "name": "Listo para trabajar",
+      "expression": "E09",
+      "params": {
+        "elbow_R": -12,
+        "elbow_L": -12,
+        "head": -2,
+        "body": -1
+      },
+      "hands": {
+        "R": "fist",
+        "L": "fist"
+      }
+    },
+    "P18": {
+      "name": "Pregunta",
+      "expression": "E05",
+      "params": {
+        "shoulder_R": 10,
+        "elbow_R": 110,
+        "wrist_R": 3,
+        "head": -8
+      },
+      "hands": {
+        "R": "open",
+        "L": "relaxed"
+      }
+    },
+    "P19": {
+      "name": "Mira a derecha",
+      "expression": "E02",
+      "params": {
+        "head": 8,
+        "gaze_x": 1.6
+      },
+      "hands": {
+        "R": "relaxed",
+        "L": "relaxed"
+      }
+    },
+    "P20": {
+      "name": "Despedida",
+      "expression": "E03",
+      "params": {
+        "shoulder_L": -20,
+        "elbow_L": 115,
+        "wrist_L": 10,
+        "head": 5
+      },
+      "hands": {
+        "R": "relaxed",
+        "L": "open"
       }
     }
   },
@@ -1237,6 +1529,803 @@
         [
           3.6,
           3.78
+        ]
+      ]
+    },
+    "A05": {
+      "name": "Piensa",
+      "seconds": 4,
+      "fps": 24,
+      "stateMode": "hold",
+      "frames": [
+        {
+          "t": 0,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 0.85,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 7,
+            "shoulder_R": -35,
+            "elbow_R": -125,
+            "wrist_R": -10,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E05",
+          "hands": {
+            "R": "fist",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 2.2,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 4,
+            "shoulder_R": -35,
+            "elbow_R": -125,
+            "wrist_R": -10,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E05",
+          "hands": {
+            "R": "fist",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 3.4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        }
+      ],
+      "blinks": [
+        [
+          0.75,
+          0.94
+        ],
+        [
+          3.2,
+          3.38
+        ]
+      ]
+    },
+    "A06": {
+      "name": "Presenta",
+      "seconds": 4,
+      "fps": 24,
+      "stateMode": "hold",
+      "frames": [
+        {
+          "t": 0,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 0.9,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 15,
+            "elbow_R": 95,
+            "wrist_R": -6,
+            "shoulder_L": -15,
+            "elbow_L": 95,
+            "wrist_L": 6,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E02",
+          "hands": {
+            "R": "open",
+            "L": "open"
+          }
+        },
+        {
+          "t": 2.3,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": -3,
+            "shoulder_R": 15,
+            "elbow_R": 95,
+            "wrist_R": -6,
+            "shoulder_L": -15,
+            "elbow_L": 95,
+            "wrist_L": 6,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E02",
+          "hands": {
+            "R": "open",
+            "L": "open"
+          }
+        },
+        {
+          "t": 3.5,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        }
+      ],
+      "blinks": [
+        [
+          0.8,
+          0.98
+        ],
+        [
+          2.6,
+          2.78
+        ]
+      ]
+    },
+    "A07": {
+      "name": "Asiente",
+      "seconds": 4,
+      "fps": 24,
+      "stateMode": "hold",
+      "frames": [
+        {
+          "t": 0,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 0.7,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": -6,
+            "shoulder_R": 26,
+            "elbow_R": -10,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -10,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": -0.7,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E02",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 1.1,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 6,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E08",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 1.5,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": -3,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E08",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 1.85,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 6,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E08",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 2.3,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E08",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 3.4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        }
+      ],
+      "blinks": [
+        [
+          0.58,
+          0.76
+        ],
+        [
+          2.6,
+          2.79
+        ]
+      ]
+    },
+    "A08": {
+      "name": "Despedida",
+      "seconds": 4,
+      "fps": 24,
+      "stateMode": "hold",
+      "frames": [
+        {
+          "t": 0,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 0.7,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 5,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -20,
+            "elbow_L": 115,
+            "wrist_L": 10,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E03",
+          "hands": {
+            "R": "relaxed",
+            "L": "open"
+          }
+        },
+        {
+          "t": 1.2,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 5,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -20,
+            "elbow_L": 115,
+            "wrist_L": -12,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E03",
+          "hands": {
+            "R": "relaxed",
+            "L": "open"
+          }
+        },
+        {
+          "t": 1.65,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 5,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -20,
+            "elbow_L": 115,
+            "wrist_L": 12,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E03",
+          "hands": {
+            "R": "relaxed",
+            "L": "open"
+          }
+        },
+        {
+          "t": 2.2,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 5,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -20,
+            "elbow_L": 115,
+            "wrist_L": 10,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E03",
+          "hands": {
+            "R": "relaxed",
+            "L": "open"
+          }
+        },
+        {
+          "t": 3.4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        },
+        {
+          "t": 4,
+          "params": {
+            "root_x": 0,
+            "root_y": 0,
+            "body": 0,
+            "head": 0,
+            "shoulder_R": 26,
+            "elbow_R": -16,
+            "wrist_R": 0,
+            "shoulder_L": -26,
+            "elbow_L": -16,
+            "wrist_L": 0,
+            "hip_R": 0,
+            "knee_R": 0,
+            "ankle_R": 0,
+            "hip_L": 0,
+            "knee_L": 0,
+            "ankle_L": 0,
+            "gaze_x": 0,
+            "gaze_y": 0,
+            "blink": 0
+          },
+          "expression": "E01",
+          "hands": {
+            "R": "relaxed",
+            "L": "relaxed"
+          }
+        }
+      ],
+      "blinks": [
+        [
+          0.6,
+          0.79
+        ],
+        [
+          3.3,
+          3.49
         ]
       ]
     }

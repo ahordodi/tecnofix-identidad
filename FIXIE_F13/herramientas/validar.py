@@ -55,7 +55,7 @@ def main():
         require(im.size==(1280,1600) and im.mode=='RGBA',f'Lienzo de pose incorrecto: {code}')
         box=im.getchannel('A').getbbox();require(box is not None,f'Pose vacía: {code}')
         require(min(box[0],box[1],1280-box[2],1600-box[3])>=12,f'Pose recortada: {code}, {box}')
-    checks.append('Las 8 poses conservan la geometría de las 18 carcasas y segmentos rígidos revisados; no se recortan.')
+    checks.append(f'Las {len(POSES)} poses conservan la geometría de las 18 carcasas y segmentos rígidos revisados; no se recortan.')
     rig=json.loads((BASE/'05_Rig_2D/pivotes_y_capas.json').read_text(encoding='utf-8'))
     require(len(rig['nodes'])==15 and len(rig['pieces'])==23,'Cantidad de nodos o piezas incorrecta')
     for piece in rig['pieces']:
@@ -64,7 +64,8 @@ def main():
         require(im.getchannel('A').getextrema()==(0,255),f'Alfa incompleto en {piece["id"]}')
     checks.append('23 piezas transparentes y alineadas en 1280 × 1600; 15 nodos y pivotes documentados.')
     videos=json.loads((BASE/'06_Animacion/indice.json').read_text(encoding='utf-8'))
-    require(len(videos)==4,'Faltan ciclos')
+    require(len(videos)==len(ANIMATIONS),'Faltan ciclos')
+    sequences=0
     for video in videos:
         mp4=BASE/'06_Animacion'/video['mp4'];webm=BASE/'06_Animacion'/video['webm']
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(mp4)]))
@@ -74,14 +75,16 @@ def main():
         require(abs(float(probe['format']['duration'])-4)<.02,'Duración incorrecta')
         alpha=subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-c:v','libvpx-vp9','-i',str(webm),'-vf','alphaextract','-frames:v','1','-pix_fmt','gray','-f','rawvideo','pipe:1'],capture_output=True,check=True).stdout
         require(len(alpha)==1080*1350 and min(alpha)==0 and max(alpha)==255,f'WebM sin alfa real: {webm.name}')
-        with zipfile.ZipFile(BASE/'06_Animacion'/video['png_sequence']) as z:
-            require(z.testzip() is None,'ZIP de cuadros dañado')
-            names=[n for n in z.namelist() if n.endswith('.png')]
-            require(names==[f'{i:04d}.png' for i in range(96)],'Orden o cantidad de cuadros incorrecto')
-            im=Image.open(io.BytesIO(z.read(names[0])));require(im.mode=='RGBA' and im.size==(1080,1350),'Cuadro sin RGBA o dimensiones correctas')
+        if video.get('png_sequence'):
+            sequences+=1
+            with zipfile.ZipFile(BASE/'06_Animacion'/video['png_sequence']) as z:
+                require(z.testzip() is None,'ZIP de cuadros dañado')
+                names=[n for n in z.namelist() if n.endswith('.png')]
+                require(names==[f'{i:04d}.png' for i in range(96)],'Orden o cantidad de cuadros incorrecto')
+                im=Image.open(io.BytesIO(z.read(names[0])));require(im.mode=='RGBA' and im.size==(1080,1350),'Cuadro sin RGBA o dimensiones correctas')
         begin,end=sample(video['code'],0),sample(video['code'],4)
         require(begin==end,f'Ciclo sin cierre de parámetros: {video["code"]}')
-    checks.append('4 MP4 H.264: 1080 × 1350, 96 cuadros y 4 s; 4 WebM con alfa decodificado y 4 ZIP de 96 PNG íntegros.')
+    checks.append(f'{len(videos)} MP4 H.264: 1080 × 1350, 96 cuadros y 4 s; {len(videos)} WebM con alfa decodificado y {sequences} ZIP de 96 PNG íntegros.')
     errors=[];downloads=[]
     with sync_playwright() as play, local_server() as address:
         launch=dict(headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
@@ -96,7 +99,7 @@ def main():
             require(page.evaluate('FIXIE.getState().expression')==POSES[code]['expression'],'Pose UI incorrecta')
         for code in EXPRESSIONS:
             page.evaluate('(c)=>FIXIE.setExpression(c)',code)
-            require(page.evaluate("document.querySelectorAll('#eye_R,#eye_L').length")==2,'Cantidad de sensores incorrecta')
+            require(page.evaluate('document.querySelectorAll(\'[data-fixie-id="eye_R"],[data-fixie-id="eye_L"]\').length')==2,'Cantidad de sensores incorrecta')
         for code in ANIMATIONS:
             for t in [0,.7,1.4,2.6,3.99,4]:
                 got=page.evaluate('o=>FIXIE.sample(o.code,o.t)',dict(code=code,t=t));want=sample(code,t)
@@ -122,8 +125,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix='fixie-check-') as tmp:
             page.screenshot(path=str(Path(tmp)/'visor_mobile.png'))
         require(not errors,'Errores JavaScript: '+str(errors));browser.close()
-    checks.append('Visor probado en Chromium a 1440 y 390 px; 12 expresiones, 8 poses, 4 ciclos, descarga y exportación sin conexión; sin errores JS.')
-    checks.append('24 muestras JS/Python coinciden en tiempos, parámetros, manos y ojos; vínculos locales comprobados.')
+    checks.append(f'Visor probado en Chromium a 1440 y 390 px; 12 expresiones, {len(POSES)} poses, {len(ANIMATIONS)} ciclos, descarga y exportación sin conexión; sin errores JS.')
+    checks.append(f'{6*len(ANIMATIONS)} muestras JS/Python coinciden en tiempos, parámetros, manos y ojos; vínculos locales comprobados.')
     pdf=(BASE/'MANUAL_FIXIE_F13.pdf').read_bytes();require(pdf.startswith(b'%PDF-'),'PDF no válido')
     result=dict(status='PASS',date_utc=datetime.now(timezone.utc).isoformat(),model='F13',checks=checks,errors=[],scope='Rig 2D frontal y archivos entregados. Las vistas ilustradas no son malla ni rig 3D.')
     (BASE/'07_Produccion/VALIDACION.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')

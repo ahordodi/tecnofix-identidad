@@ -6,8 +6,9 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ## Fixie · Personaje F13 para animación
 
-El modelo elegido para el personaje es **F13 · Robusto**. Su desarrollo está en [FIXIE_F13](FIXIE_F13/README.md): manual de 24 páginas, vistas, 12 expresiones, 8 poses, maestro SVG, 23 piezas separadas y cuatro ciclos de animación con versiones transparentes.
+El modelo elegido para el personaje es **F13 · Robusto**. Su desarrollo está en [FIXIE_F13](FIXIE_F13/README.md): manual, vistas, 12 expresiones, 20 poses, maestro SVG, 23 piezas separadas y ocho ciclos de animación con versiones transparentes.
 
+- [Guía para animar por código](FIXIE_F13/08_Animacion_por_codigo/README.md): JavaScript, Python, editor JSON y ejemplos ejecutables.
 - [Manual de personaje PDF](FIXIE_F13/MANUAL_FIXIE_F13.pdf) y [Markdown editable](FIXIE_F13/MANUAL_FIXIE_F13.md).
 - Para probar ojos, poses y movimiento en tu PC, abrí **`FIXIE_F13/ABRIR_FIXIE.html`** después de descargar el proyecto. Funciona sin conexión.
 - [Animaciones MP4, WebM y secuencias PNG](FIXIE_F13/06_Animacion).

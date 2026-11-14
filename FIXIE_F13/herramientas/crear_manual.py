@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import re
+import argparse
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
@@ -32,6 +33,9 @@ class ManualDoc(BaseDocTemplate):
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--source',type=Path,default=BASE/'MANUAL_FIXIE_F13.md');parser.add_argument('--output',type=Path,default=BASE/'MANUAL_FIXIE_F13.pdf');parser.add_argument('--guide',action='store_true');args=parser.parse_args()
+    version='1.1';date='14.11.2026'
+    document_title='Guía de animación por código' if args.guide else 'Manual de personaje y animación'
     pdfmetrics.registerFont(TTFont('Fixie',str(FONT_DIR/'SpaceGrotesk-400.ttf')))
     pdfmetrics.registerFont(TTFont('FixieBold',str(FONT_DIR/'SpaceGrotesk-700.ttf')))
     pdfmetrics.registerFontFamily('Fixie',normal='Fixie',bold='FixieBold',italic='Fixie',boldItalic='FixieBold')
@@ -41,21 +45,22 @@ def main():
     caption=ParagraphStyle('Caption',parent=body,fontSize=8.5,leading=12,textColor=GRAY,alignment=TA_CENTER,spaceAfter=15)
     code=ParagraphStyle('Code',fontName='Courier',fontSize=7.4,leading=11,textColor=INK,backColor=colors.HexColor('#E9E6DF'),borderPadding=10,spaceAfter=15)
     bullet=ParagraphStyle('Bullet',parent=body,leftIndent=12,firstLineIndent=-9,spaceAfter=6)
-    doc=ManualDoc(str(BASE/'MANUAL_FIXIE_F13.pdf'),pagesize=A4,leftMargin=43,rightMargin=43,topMargin=62,bottomMargin=49,title='Fixie F13 · Manual de personaje y animación',author='TECNOFIX',subject='Modelo F13, expresiones, poses, rig frontal y producción de animación')
+    doc=ManualDoc(str(args.output),pagesize=A4,leftMargin=43,rightMargin=43,topMargin=62,bottomMargin=49,title='Fixie F13 · '+document_title,author='TECNOFIX',subject='Modelo F13, expresiones, poses, rig frontal y producción de animación')
     frame=Frame(doc.leftMargin,doc.bottomMargin,doc.width,doc.height,id='normal',leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)
     def page_design(c,d):
         w,h=A4;c.saveState();c.setFillColor(PAPER);c.rect(0,0,w,h,fill=1,stroke=0)
         c.setFillColor(INK);c.setFont('FixieBold',9);c.drawString(43,h-32,'TECNOFIX / FIXIE F13')
         c.setFillColor(ORANGE);c.rect(w-92,h-35,49,4,fill=1,stroke=0)
         c.setStrokeColor(colors.HexColor('#D5D6D1'));c.line(43,35,w-43,35)
-        c.setFont('Fixie',8);c.setFillColor(GRAY);c.drawString(43,22,'Manual de personaje y animación · v1.0 · 13.11.2026');c.drawRightString(w-43,22,str(d.page));c.restoreState()
+        c.setFont('Fixie',8);c.setFillColor(GRAY);c.drawString(43,22,f'{document_title} · v{version} · {date}');c.drawRightString(w-43,22,str(d.page));c.restoreState()
     doc.addPageTemplates(PageTemplate(id='normal',frames=[frame],onPage=page_design))
     cover_title=ParagraphStyle('CoverTitle',parent=chapter,fontSize=48,leading=52,spaceAfter=12)
     cover_sub=ParagraphStyle('CoverSub',parent=body,fontSize=21,leading=27,spaceAfter=18)
-    story=[Spacer(1,17),Paragraph('FIXIE F13',cover_title),Paragraph('Manual de personaje<br/>y animación',cover_sub)]
+    story=[Spacer(1,17),Paragraph('FIXIE F13',cover_title),Paragraph('Guía de animación<br/>por código' if args.guide else 'Manual de personaje<br/>y animación',cover_sub)]
     image=Image(str(BASE/'01_Referencia/FIXIE_F13_referencia_frontal.png'));k=min(330/image.imageHeight,310/image.imageWidth);image.drawWidth=image.imageWidth*k;image.drawHeight=image.imageHeight*k;image.hAlign='CENTER';story.append(image)
-    story.extend([Spacer(1,20),Paragraph('El compañero técnico de TECNOFIX',ParagraphStyle('CoverClaim',parent=body,fontName='FixieBold',fontSize=16,leading=21)),Paragraph('Identidad, proporciones, expresiones con ojos y cuerpo, poses, rig frontal, ciclos y guía de producción.',body),Paragraph('Modelo elegido: F13 · Robusto<br/>Paquete de animación 2D · Versión 1.0',body),PageBreak()])
-    lines=(BASE/'MANUAL_FIXIE_F13.md').read_text(encoding='utf-8').splitlines()
+    description='JavaScript, Python, poses, controles, keyframes, curvas, secuencias y exportación de video.' if args.guide else 'Identidad, proporciones, expresiones con ojos y cuerpo, poses, rig frontal, ciclos y guía de producción.'
+    story.extend([Spacer(1,20),Paragraph('El compañero técnico de TECNOFIX',ParagraphStyle('CoverClaim',parent=body,fontName='FixieBold',fontSize=16,leading=21)),Paragraph(description,body),Paragraph(f'Modelo elegido: F13 · Robusto<br/>Paquete de animación 2D · Versión {version}',body),PageBreak()])
+    lines=args.source.read_text(encoding='utf-8').splitlines()
     start=next(i for i,line in enumerate(lines) if line.startswith('## '));i=start;first=True
     while i<len(lines):
         line=lines[i].strip()
@@ -66,7 +71,7 @@ def main():
         if line.startswith('!['):
             m=re.match(r'!\[(.*?)\]\((.*?)\)',line)
             if m:
-                image=Image(str(BASE/m.group(2)));k=min(doc.width/image.imageWidth,380/image.imageHeight);image.drawWidth=image.imageWidth*k;image.drawHeight=image.imageHeight*k;image.hAlign='CENTER';story.extend([Spacer(1,8),image,Spacer(1,6),Paragraph(inline(m.group(1)),caption)])
+                image=Image(str(args.source.parent/m.group(2)));k=min(doc.width/image.imageWidth,480/image.imageHeight);image.drawWidth=image.imageWidth*k;image.drawHeight=image.imageHeight*k;image.hAlign='CENTER';story.extend([Spacer(1,8),image,Spacer(1,6),Paragraph(inline(m.group(1)),caption)])
             i+=1;continue
         if line.startswith('```'):
             i+=1;block=[]
@@ -93,7 +98,7 @@ def main():
         while i<len(lines) and lines[i].strip() and not lines[i].startswith(('## ','![','|','```','- ')) and not re.match(r'^\d+\. ',lines[i]):paragraph.append(lines[i].strip());i+=1
         story.append(Paragraph(inline(' '.join(paragraph)),body))
     doc.build(story)
-    print('PDF creado:',BASE/'MANUAL_FIXIE_F13.pdf')
+    print('PDF creado:',args.output)
 
 
 if __name__=='__main__':main()
