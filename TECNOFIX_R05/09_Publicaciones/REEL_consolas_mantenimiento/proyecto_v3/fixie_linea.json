@@ -1,9 +1,123 @@
 {
-  "intro": {"escala": 0.8, "lienzo": [1080, 1920], "origen": [285, 747], "recorte_y": 1442, "sube": [0.55, 1.0],
-            "linea": [[0, "atento_izq"], [1.3, "sorprendido"], [3.55, "preocupado"], [5.1, "senala_izq"]]},
-  "cuerpo": {"escala": 0.5, "lienzo": [640, 780], "origen": [0, 13], "desde": 6.4, "posicion_en_reel": [10, 1150],
-             "linea": [[0, "atento"], [8.0, "senala"], [10.8, "preocupado"], [12.35, "sorprendido"], [14.0, "cansado"],
-                       [16.6, "explica"], [17.7, "concentrado"], [19.4, "orgulloso"], [20.5, "piensa"], [23.7, "senala"],
-                       [25.9, "explica"], [26.7, "asiente"], [29.2, "piensa"], [31.9, "niega"], [33.3, "orgulloso"],
-                       [36.55, "celebra"], [37.35, "saludo"]]}
+ "intro": {
+  "escala": 0.8,
+  "lienzo": [
+   1080,
+   1920
+  ],
+  "origen": [
+   285,
+   747
+  ],
+  "recorte_y": 1442,
+  "sube": [
+   0.55,
+   1.0
+  ],
+  "linea": [
+   [
+    0,
+    "escucha"
+   ],
+   [
+    1.3,
+    "sorprendido"
+   ],
+   [
+    3.55,
+    "preocupado"
+   ],
+   [
+    5.1,
+    "senala_izq"
+   ]
+  ]
+ },
+ "cuerpo": {
+  "escala": 0.5,
+  "lienzo": [
+   640,
+   780
+  ],
+  "origen": [
+   0,
+   13
+  ],
+  "desde": 6.4,
+  "posicion_en_reel": [
+   10,
+   1150
+  ],
+  "linea": [
+   [
+    0,
+    "mira_derecha"
+   ],
+   [
+    8.0,
+    "senala"
+   ],
+   [
+    10.8,
+    "preocupado"
+   ],
+   [
+    12.35,
+    "sorprendido"
+   ],
+   [
+    14.0,
+    "cansado"
+   ],
+   [
+    16.6,
+    "listo"
+   ],
+   [
+    17.7,
+    "concentrado"
+   ],
+   [
+    19.4,
+    "orgulloso"
+   ],
+   [
+    20.5,
+    "piensa"
+   ],
+   [
+    23.7,
+    "senala"
+   ],
+   [
+    25.9,
+    "presenta"
+   ],
+   [
+    26.7,
+    "asiente"
+   ],
+   [
+    29.2,
+    "pregunta"
+   ],
+   [
+    31.9,
+    "niega"
+   ],
+   [
+    33.3,
+    "presenta"
+   ],
+   [
+    36.55,
+    "celebra"
+   ],
+   [
+    37.35,
+    "despedida"
+   ]
+  ]
+ },
+ "version_rig": "1.1 (20 poses oficiales)"
 }

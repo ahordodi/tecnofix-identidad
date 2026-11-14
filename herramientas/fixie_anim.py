@@ -1,4 +1,4 @@
-"""Anima a Fixie F13 por código a partir de su rig 2D y exporta una secuencia PNG con transparencia.
+"""Anima a Fixie F13 por código a partir de su rig 2D (versión 1.1) y exporta una secuencia PNG con transparencia.
 
 Usa el rig del paquete FIXIE_F13 (rama main): `FIXIE_F13/herramientas/fixie_f13.py`.
 El personaje no se redibuja ni se deforma: sólo se mueven sus articulaciones, ojos y manos,
@@ -16,6 +16,7 @@ from pathlib import Path
 RIG = Path(os.environ.get('FIXIE_RIG', Path(__file__).resolve().parents[1] / 'FIXIE_F13' / 'herramientas'))
 sys.path.insert(0, str(RIG))
 from fixie_f13 import build, DEFAULT, POSES  # noqa: E402
+from movimiento import CONTROLS  # noqa: E402  (límites oficiales de cada control)
 import cairosvg  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -24,32 +25,36 @@ def _p(code):
     s = POSES[code]; return dict(params=s['params'], expression=s['expression'], hands=s['hands'])
 
 
-# Gestos. Las versiones «_izq» usan el brazo R (que se ve a la izquierda) para señalar o presentar hacia la izquierda
-# sin espejar el personaje (manual, sección 05).
-ACCIONES = {
-    'neutral': dict(params={}, expression='E01', hands=dict(R='relaxed', L='relaxed')),
+# Gestos: las 20 poses oficiales del manual (P01…P20, también por nombre) más algunos estados de actuación
+# armados con los mismos controles y dentro de sus límites. Para señalar o presentar hacia la izquierda se usan
+# P13 y P11 (brazo R), sin espejar el personaje (manual, sección 05).
+ACCIONES = {code: _p(code) for code in POSES}
+ALIAS = {'neutral': 'P01', 'saludo': 'P02', 'explica': 'P03', 'senala': 'P04', 'piensa': 'P05', 'celebra': 'P06',
+         'preocupado': 'P07', 'reposo': 'P08', 'escucha': 'P09', 'asiente_pose': 'P10', 'explica_izq': 'P11',
+         'presenta': 'P12', 'senala_izq': 'P13', 'senala_abajo': 'P14', 'observa_arriba': 'P15', 'acompana': 'P16',
+         'listo': 'P17', 'pregunta': 'P18', 'mira_derecha': 'P19', 'despedida': 'P20'}
+ACCIONES.update({k: ACCIONES[v] for k, v in ALIAS.items()})
+ACCIONES.update({
     'atento': dict(params={'head': 3, 'gaze_x': 1.0}, expression='E02', hands=dict(R='relaxed', L='relaxed')),
-    'atento_izq': dict(params={'head': -4, 'gaze_x': -1.4, 'body': -.5}, expression='E02', hands=dict(R='relaxed', L='relaxed')),
-    'explica': _p('P03'),
-    'explica_izq': dict(params={'shoulder_R': 13, 'elbow_R': 95, 'wrist_R': -5, 'head': -3, 'gaze_x': -1}, expression='E02', hands=dict(R='open', L='relaxed')),
-    'senala': _p('P04'),
-    'senala_izq': dict(params={'shoulder_R': 30, 'elbow_R': 105, 'wrist_R': -3, 'head': -5, 'gaze_x': -1.6}, expression='E02', hands=dict(R='point', L='relaxed')),
-    'piensa': _p('P05'),
-    'celebra': _p('P06'),
-    'preocupado': _p('P07'),
-    'reposo': _p('P08'),
     'sorprendido': dict(params={'head': -4, 'body': -1.5, 'shoulder_R': 34, 'elbow_R': -22, 'shoulder_L': -34, 'elbow_L': -22}, expression='E04', hands=dict(R='open', L='open')),
     'concentrado': dict(params={'head': 6, 'gaze_y': .7, 'shoulder_R': 10, 'elbow_R': -40, 'shoulder_L': -10, 'elbow_L': -40}, expression='E06', hands=dict(R='relaxed', L='relaxed')),
     'orgulloso': dict(params={'head': -3, 'body': .8}, expression='E09', hands=dict(R='relaxed', L='relaxed')),
     'cansado': dict(params={'head': 7, 'shoulder_R': 22, 'shoulder_L': -22, 'elbow_R': -10, 'elbow_L': -10}, expression='E10', hands=dict(R='relaxed', L='relaxed')),
-    'saludo': _p('P02'),
     'guino': dict(params={'head': -4}, expression='E11', hands=dict(R='relaxed', L='relaxed')),
-}
+    'niega': dict(params={'head': 0}, expression='E07', hands=dict(R='relaxed', L='relaxed')),
+    'asiente': dict(params={'head': 4}, expression='E08', hands=dict(R='relaxed', L='relaxed')),
+})
 # movimientos que se repiten mientras dura el gesto: (control, amplitud, frecuencia en Hz)
-OSCILA = {'saludo': [('wrist_L', 15, 2.4)], 'celebra': [('head', 2, 1.6)], 'niega': [('head', 7, 2.2)],
-          'asiente': [('head', 3, 2.0)]}
-ACCIONES['niega'] = dict(params={'head': 0}, expression='E07', hands=dict(R='relaxed', L='relaxed'))
-ACCIONES['asiente'] = dict(params={'head': 4}, expression='E02', hands=dict(R='relaxed', L='relaxed'))
+OSCILA = {'saludo': [('wrist_L', 15, 2.4)], 'P02': [('wrist_L', 15, 2.4)], 'despedida': [('wrist_L', 12, 2.2)], 'P20': [('wrist_L', 12, 2.2)],
+          'celebra': [('head', 2, 1.6)], 'P06': [('head', 2, 1.6)], 'niega': [('head', 7, 2.2)], 'asiente': [('head', 3.5, 2.0)]}
+
+
+def _limitar(p):
+    for c, lim in CONTROLS.items():
+        if c in p: p[c] = max(lim['min'], min(lim['max'], p[c]))
+    return p
+
+
 TRANS = .32          # segundos de transición entre gestos (preparación + gesto)
 
 
@@ -89,7 +94,7 @@ def estado(linea, t, parpadeos=None, extra=None):
     if exp in ('E03', 'E10', 'E11', 'E12'): b_ = 0.
     p['blink'] = b_
     if extra: p.update(extra(t))
-    return dict(params=p, expression=exp, hands=hands)
+    return dict(params=_limitar(p), expression=exp, hands=hands)
 
 
 def _clave(s):
