@@ -14,3 +14,8 @@ Seguinos para consejos sobre cómo cuidar tus equipos 💡 y escribinos por What
 #VillaÁngela #Chaco #ServicioTécnico #ReparaciónDePC #Notebooks #Consolas #TECNOFIX
 
 Al publicar: activar la etiqueta de contenido generado con IA (voz sintética).
+
+## Versiones por estilo (prueba A/B)
+`versiones_estilos/`: el mismo reel en los estilos `plano`, `taller`, `circuito`, `naranja` y `marfil`, con portada cada uno.
+En estas versiones Fixie aparece solo en momentos clave (saludo, «¿un avión?», «¡muchas cosas más!», consejos y cierre).
+Proyecto: `proyecto/Reel_versiones.tsx` y `proyecto/plan_versiones.json` (cambiar `"estilo"` para cada versión).
