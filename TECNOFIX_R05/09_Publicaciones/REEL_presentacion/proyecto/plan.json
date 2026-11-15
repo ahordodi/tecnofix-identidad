@@ -1,0 +1,185 @@
+{
+ "titulo": "Presentación TECNOFIX",
+ "idioma": "es",
+ "personaje": true,
+ "estilo": {
+  "base": "noche",
+  "colores": {
+   "fondo": "#142C3A",
+   "fondo2": "#0F2230",
+   "manchas": [
+    "#1E4256",
+    "#24394A",
+    "#3A2F2A"
+   ],
+   "texto": "#F7F4ED",
+   "suave": "#B7C3C9",
+   "acento": "#F08A25",
+   "acentoTexto": "#142C3A",
+   "tarjeta": "#1C3A4C",
+   "tarjetaTexto": "#F7F4ED",
+   "linea": "#2E4D5F",
+   "oscuro": "#0B1C26",
+   "oscuroTexto": "#F7F4ED",
+   "borde": "#F7F4ED"
+  }
+ },
+ "subtitulos": "linea",
+ "textos": {
+  "pensaras": "¿Pensás que…"
+ },
+ "portada": {
+  "etiqueta": "VILLA ÁNGELA",
+  "lineas": [
+   "HOLA,",
+   "*SOY*",
+   "*FIXIE*"
+  ],
+  "pegatina": "TECNOFIX",
+  "fixie": "fixie/0040.png"
+ },
+ "frases": [
+  {
+   "texto": "¡Hola! Soy *Fixie* y este es mi taller: *TECNOFIX,* acá en *Villa Ángela.*",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "¡HOLA!",
+    "texto": "Soy *Fixie* / *TECNOFIX* / *Villa Ángela*",
+    "en": [
+     "Villa"
+    ]
+   }
+  },
+  {
+   "texto": "¿Tu compu anda *lenta?* ¿La impresora *no imprime?* ¿La consola suena como un *avión?*",
+   "emocion": "[curious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "ficha",
+    "titulo": "¿Te pasa esto?",
+    "icono": "circle-help",
+    "etiqueta": "PROBLEMAS",
+    "filas": [
+     [
+      "compu",
+      "anda lenta"
+     ],
+     [
+      "impresora",
+      "no imprime"
+     ],
+     [
+      "consola",
+      "¡un avión!",
+      true
+     ]
+    ],
+    "en": [
+     "compu",
+     "impresora",
+     "consola"
+    ]
+   }
+  },
+  {
+   "texto": "Acá revisamos *PC, notebooks, consolas...* ¡y muchas cosas más!",
+   "emocion": "[confident]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "lista",
+    "titulo": "Revisamos",
+    "items": [
+     {
+      "texto": "PC",
+      "icono": "monitor"
+     },
+     {
+      "texto": "Notebooks",
+      "icono": "laptop"
+     },
+     {
+      "texto": "Consolas",
+      "icono": "gamepad-2"
+     },
+     {
+      "texto": "¡Y muchas cosas más!",
+      "icono": "wrench"
+     }
+    ],
+    "en": [
+     "PC",
+     "notebooks",
+     "consolas",
+     "muchas"
+    ]
+   }
+  },
+  {
+   "texto": "Primero *escuchamos* qué le pasa a tu equipo. Después lo *revisamos* y te *explicamos* qué tiene, con palabras simples.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "pasos",
+    "pasos": [
+     {
+      "texto": "Escuchamos qué le pasa",
+      "icono": "ear"
+     },
+     {
+      "texto": "Lo revisamos",
+      "icono": "search"
+     },
+     {
+      "texto": "Te explicamos qué tiene",
+      "icono": "message-circle"
+     }
+    ],
+    "en": [
+     "escuchamos",
+     "revisamos",
+     "explicamos"
+    ]
+   }
+  },
+  {
+   "texto": "En esta cuenta vas a encontrar *consejos* para cuidar tus equipos y cómo trabajamos *en el taller.*",
+   "emocion": "[confident]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "EN ESTA CUENTA",
+    "texto": "*consejos* / para cuidar / tus equipos / en el taller",
+    "icono": "lightbulb",
+    "en": [
+     "cuidar"
+    ]
+   }
+  },
+  {
+   "texto": "*Seguinos* y si estás en Villa Ángela y tu equipo te está dando problemas, *escribinos* por *WhatsApp.*",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "entrada": "corte",
+   "escena": {
+    "tipo": "cta",
+    "verbo": "Seguinos",
+    "palabra": "@tecno_fixva",
+    "texto": "en Villa Ángela, / escribinos por WhatsApp",
+    "iconos": [
+     "user-plus",
+     "map-pin",
+     "message-circle",
+     "wrench",
+     "check"
+    ],
+    "en": [
+     "Seguinos",
+     "escribinos",
+     "WhatsApp"
+    ]
+   }
+  }
+ ]
+}
