@@ -33,13 +33,21 @@ export type Estilo = {
   /** Tamaño de las letras del título respecto a Poppins (las condensadas como Anton necesitan más). */
   escalaTitulo: number;
   grano: number; // opacidad de la textura de papel (0–1)
+  /** Dibujo de fondo que se mueve despacio: "plano" (cuadrícula de plano técnico), "circuito" (pistas de placa
+   *  con pulsos de luz), "perforado" (panel de herramientas), "rayas" (franjas diagonales), "puntos" (semitono)
+   *  o "ninguno". El color sale de `colores.linea`. */
+  motivo?: Motivo;
 };
+export type Motivo = "ninguno" | "plano" | "circuito" | "perforado" | "rayas" | "puntos";
 
 const MONO: Fuente[] = [
   { archivo: "fuentes/jetbrains-mono-latin-400-normal.woff2", peso: 400 },
   { archivo: "fuentes/jetbrains-mono-latin-700-normal.woff2", peso: 700 },
 ];
 const MANO: Fuente = { archivo: "fuentes/caveat-latin-700-normal.woff2", peso: 700 };
+const fu = (n: string, p: number): Fuente => ({ archivo: `fuentes/${n}-latin-${p}-normal.woff2`, peso: p });
+// Colores de TECNOFIX (manual R05): tinta, marfil y naranja.
+const TX = { tinta: "#142C3A", tinta2: "#0F2230", marfil: "#F7F4ED", naranja: "#F08A25", acero: "#B7C3C9" };
 
 export const ESTILOS: Record<string, Estilo> = {
   nube: {
@@ -202,6 +210,92 @@ export const ESTILOS: Record<string, Estilo> = {
     escalaTitulo: 0.95,
     grano: 0.5,
   },
+
+  // ---- Estilos TECNOFIX: misma paleta de marca con acabados distintos, para alternar entre reels ----
+  plano: {
+    nombre: "plano",
+    familia: "marcado",
+    colores: {
+      fondo: "#1D4F73", fondo2: "#17425F", manchas: ["#2A6390", "#1A4867"],
+      texto: TX.marfil, suave: "#C6D8E4", acento: TX.naranja, acentoTexto: TX.tinta,
+      tarjeta: "#21587F", tarjetaTexto: TX.marfil, linea: "#7FA9C7", oscuro: "#123650", oscuroTexto: TX.marfil,
+      borde: "#E8F1F7", exito: "#7DDB8F", error: "#FF7F6B",
+    },
+    fuentes: { titulo: fu("chakra-petch", 700), texto: [fu("rubik", 500), fu("rubik", 700)], mano: MANO, mono: MONO },
+    escalaTitulo: 1.02,
+    grano: 0.1,
+    motivo: "plano",
+  },
+  taller: {
+    nombre: "taller",
+    familia: "marcado",
+    colores: {
+      fondo: "#EFE9DD", fondo2: "#E6DECD", manchas: ["#F7F4ED", "#E0D6C2"],
+      texto: TX.tinta, suave: "#4E6371", acento: TX.naranja, acentoTexto: TX.tinta,
+      tarjeta: TX.marfil, tarjetaTexto: TX.tinta, linea: "#CFC4AE", oscuro: TX.tinta, oscuroTexto: TX.marfil,
+      borde: TX.tinta, exito: "#1FA971", error: "#D9442E",
+    },
+    fuentes: { titulo: fu("archivo-black", 400), texto: [fu("archivo", 600), fu("archivo", 800)], mano: MANO, mono: MONO },
+    escalaTitulo: 0.95,
+    grano: 0.5,
+    motivo: "perforado",
+  },
+  circuito: {
+    nombre: "circuito",
+    familia: "suave",
+    colores: {
+      fondo: "#0C2B2A", fondo2: "#08201F", manchas: ["#124240", "#1B3A2E", "#3A2F1E"],
+      texto: TX.marfil, suave: "#A9C5BF", acento: TX.naranja, acentoTexto: TX.tinta,
+      tarjeta: "#123634", tarjetaTexto: TX.marfil, linea: "#2E6A5F", oscuro: "#061716", oscuroTexto: TX.marfil,
+      borde: TX.marfil, exito: "#4BE3A2", error: "#FF6B6B",
+    },
+    fuentes: { titulo: fu("chakra-petch", 700), texto: [fu("inter", 600), fu("inter", 800)], mano: MANO, mono: MONO },
+    escalaTitulo: 1.02,
+    grano: 0.1,
+    motivo: "circuito",
+  },
+  naranja: {
+    nombre: "naranja",
+    familia: "marcado",
+    colores: {
+      fondo: TX.naranja, fondo2: "#E57D17", manchas: ["#F59A42", "#FFFFFF"],
+      texto: TX.tinta, suave: "#5A3510", acento: TX.tinta, acentoTexto: TX.marfil,
+      tarjeta: TX.marfil, tarjetaTexto: TX.tinta, linea: "#F7A85A", oscuro: TX.tinta, oscuroTexto: TX.marfil,
+      borde: TX.tinta, exito: "#12804A", error: "#B3261E",
+    },
+    fuentes: { titulo: fu("barlow-condensed", 800), texto: [fu("rubik", 500), fu("rubik", 700)], mano: MANO, mono: MONO },
+    escalaTitulo: 1.18,
+    grano: 0.4,
+    motivo: "rayas",
+  },
+  marfil: {
+    nombre: "marfil",
+    familia: "suave",
+    colores: {
+      fondo: TX.marfil, fondo2: "#EEE8DC", manchas: ["#FBE3C8", "#DCE7EC", "#FFFFFF"],
+      texto: TX.tinta, suave: "#56707F", acento: TX.naranja, acentoTexto: TX.tinta,
+      tarjeta: "#FFFFFF", tarjetaTexto: TX.tinta, linea: "#E3DCCD", oscuro: TX.tinta, oscuroTexto: TX.marfil,
+      borde: TX.tinta, exito: "#1FA971", error: "#D9442E",
+    },
+    fuentes: { titulo: fu("rubik", 800), texto: [fu("rubik", 500), fu("rubik", 700)], mano: MANO, mono: MONO },
+    escalaTitulo: 1,
+    grano: 0.2,
+    motivo: "puntos",
+  },
+  tinta: {
+    nombre: "tinta",
+    familia: "suave",
+    colores: {
+      fondo: TX.tinta, fondo2: TX.tinta2, manchas: ["#1E4256", "#24394A", "#3A2F2A"],
+      texto: TX.marfil, suave: TX.acero, acento: TX.naranja, acentoTexto: TX.tinta,
+      tarjeta: "#1C3A4C", tarjetaTexto: TX.marfil, linea: "#2E4D5F", oscuro: "#0B1C26", oscuroTexto: TX.marfil,
+      borde: TX.marfil, exito: "#3DDC97", error: "#FF6B6B",
+    },
+    fuentes: { titulo: fu("space-grotesk", 700), texto: [fu("inter", 600), fu("inter", 800)], mano: MANO, mono: MONO },
+    escalaTitulo: 1.02,
+    grano: 0.12,
+    motivo: "ninguno",
+  },
 };
 
 export const ESTILO_POR_DEFECTO = "nube";
@@ -216,6 +310,7 @@ export type EstiloPlan =
       fuentes?: Partial<Estilo["fuentes"]>;
       escalaTitulo?: number;
       grano?: number;
+      motivo?: Motivo;
     };
 
 export const resolverEstilo = (e: EstiloPlan | undefined): Estilo => {
@@ -235,6 +330,7 @@ export const resolverEstilo = (e: EstiloPlan | undefined): Estilo => {
     fuentes: { ...base.fuentes, ...(e.fuentes ?? {}) },
     escalaTitulo: e.escalaTitulo ?? base.escalaTitulo,
     grano: e.grano ?? base.grano,
+    motivo: e.motivo ?? base.motivo,
   };
 };
 

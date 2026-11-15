@@ -13,6 +13,20 @@ función (fondo, acento, tarjeta…) y no por su nombre.
 | `limon` | marcado, muy llamativo | amarillo | azul eléctrico | Anton (condensada) | listas, retos, humor |
 | `pizarra` | marcado, oscuro | verde pizarra | amarillo | Archivo Black | finanzas, estudios, datos |
 
+**Estilos TECNOFIX** (paleta de marca: tinta #142C3A, marfil #F7F4ED, naranja #F08A25), cada uno con un *motivo* de
+fondo que se mueve despacio. Alternarlos entre reels para que el perfil no se vea repetido:
+
+| Estilo | Aspecto | Fondo y motivo | Letra del título | Va bien para |
+|---|---|---|---|---|
+| `tinta` | suave, oscuro | azul tinta, sin motivo (el de los primeros reels) | Space Grotesk | presentación, general |
+| `plano` | marcado | azul de plano técnico con cuadrícula y cotas | Chakra Petch | explicativos técnicos, cómo funciona algo |
+| `circuito` | suave, oscuro | verde placa con pistas y pulsos naranjas | Chakra Petch | hardware, componentes, SSD, RAM |
+| `taller` | marcado, claro | panel perforado de taller | Archivo Black | cómo trabajamos, antes y después |
+| `naranja` | marcado, muy llamativo | naranja de marca con franjas diagonales | Barlow Condensed | ofertas, avisos, listas rápidas |
+| `marfil` | suave, claro | marfil con semitono naranja en los bordes | Rubik | consejos de cuidado, preguntas frecuentes |
+
+`"motivo"` también se puede cambiar en un estilo propio: `plano`, `circuito`, `perforado`, `rayas`, `puntos` o `ninguno`.
+
 Familias: **suave** entra con fundidos (`"suave"`) y **marcado** con cortes secos (`"corte"`), salvo que el plan
 diga otra cosa.
 

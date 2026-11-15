@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.3 · 15-11-2026 (TECNOFIX)
+- **Seis estilos de marca nuevos:** `tinta`, `plano`, `circuito`, `taller`, `naranja` y `marfil`, todos con los colores de TECNOFIX.
+- **Motivos de fondo animados** (`"motivo"` en el estilo): cuadrícula de plano, pistas de circuito con pulsos, panel perforado, franjas y semitono.
+- **Fuentes nuevas** (OFL, de Fontsource): Chakra Petch, Rubik y Barlow Condensed.
+
 ## 1.2 · 29-10-2026
 - **Dos finales sin rehacer el vídeo:** `"finales"` en el plan sustituye la última frase en otra versión (por ejemplo, TikTok). `alinear.py FINAL.mp3 --final tiktok` pega esa frase detrás del cuerpo de la voz, en el mismo instante y con la misma sonoridad que el final original; `node render.mjs video` hace las dos versiones, comprueba que el cuerpo sale idéntico y solo renderiza el final.
 - **Final «perfil» para TikTok:** `"modo": "perfil"` en la escena `cta`: tarjeta de perfil en la que se pulsa «Seguir» y «Mensaje», y sale el mensaje privado con la palabra. En TikTok vale también el mismo «Comenta PALABRA» de Instagram (se contesta a mano): es lo que hace la skill si no se le dice otra cosa.
