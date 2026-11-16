@@ -81,21 +81,48 @@
    }
   },
   {
-   "texto": "Es el *polvo:* tapa el ventilador y el calor no tiene por dónde salir.",
+   "texto": "Es el *polvo* y la *pelusa:* tapan el cooler, y el calor no tiene por dónde salir.",
    "emocion": "[confident]",
    "entrada": "corte",
    "sinSubtitulos": true,
    "escena": {
     "tipo": "titular",
     "etiqueta": "LA CAUSA",
-    "texto": "el *polvo* / tapa el ventilador",
+    "texto": "el *polvo* / y la *pelusa* / tapan el cooler",
     "imagenes": [
      "imagenes/soplido.png",
      "imagenes/termometro.png",
      "imagenes/fuego.png"
     ],
     "en": [
-     "calor"
+     "cooler"
+    ]
+   }
+  },
+  {
+   "texto": "En el mantenimiento sacamos toda la *suciedad* y *lubricamos el cooler,* para que quede en *óptimas condiciones.*",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "pasos",
+    "pasos": [
+     {
+      "texto": "Sacamos polvo y pelusa",
+      "icono": "brush"
+     },
+     {
+      "texto": "Lubricamos el cooler",
+      "icono": "droplet"
+     },
+     {
+      "texto": "Queda en óptimas condiciones",
+      "icono": "badge-check"
+     }
+    ],
+    "en": [
+     "mantenimiento",
+     "lubricamos",
+     "condiciones"
     ]
    }
   },

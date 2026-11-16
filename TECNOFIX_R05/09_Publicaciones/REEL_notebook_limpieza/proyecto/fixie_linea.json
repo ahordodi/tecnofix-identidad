@@ -8,14 +8,14 @@
   0,
   10
  ],
- "duracion": 27.9,
+ "duracion": 34.5,
  "linea": [
   [
    0,
    "neutral"
   ],
   [
-   2.4,
+   2.3,
    "explica"
   ],
   [
@@ -31,19 +31,19 @@
    "senala"
   ],
   [
-   21.0,
+   21.5,
    "asiente"
   ],
   [
-   22.3,
+   28.9,
    "saludo"
   ],
   [
-   24.2,
+   30.8,
    "guino"
   ],
   [
-   25.4,
+   32.0,
    "despedida"
   ]
  ]

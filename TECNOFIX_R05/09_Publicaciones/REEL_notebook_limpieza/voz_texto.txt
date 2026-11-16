@@ -3,5 +3,6 @@
 [confident] Uno: el ventilador suena fuerte... aunque solo estés navegando.
 [concerned] Dos: se calienta tanto que no la podés tener sobre las piernas.
 [confident] Y tres: se pone lenta, o se apaga sola, cuando le exigís.
-[confident] Es el polvo: tapa el ventilador y el calor no tiene por dónde salir.
+[confident] Es el polvo y la pelusa: tapan el cooler, y el calor no tiene por dónde salir.
+[confident] En el mantenimiento sacamos toda la suciedad y lubricamos el cooler, para que quede en óptimas condiciones.
 [excited] Si te pasa alguna, escribinos y la revisamos, acá en Villa Ángela.
