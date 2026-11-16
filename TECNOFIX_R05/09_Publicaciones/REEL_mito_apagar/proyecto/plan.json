@@ -1,0 +1,152 @@
+{
+ "titulo": "Mito: apagar con el botón",
+ "idioma": "es",
+ "subtitulos": "linea",
+ "textos": {
+  "pensaras": "¿Pensás que…"
+ },
+ "personaje": false,
+ "estilo": "naranja",
+ "portada": {
+  "etiqueta": "MITO",
+  "lineas": [
+   "¿APAGÁS",
+   "*CON EL*",
+   "*BOTÓN?*"
+  ],
+  "pegatina": "TECNOFIX",
+  "fixie": "fixie/0090.png"
+ },
+ "frases": [
+  {
+   "texto": "¿Apagás la compu manteniendo apretado el *botón?*",
+   "emocion": "[curious]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "¿LO HACÉS?",
+    "texto": "¿Apagás / manteniendo / el *botón?*",
+    "icono": "power",
+    "en": [
+     "apretado"
+    ]
+   }
+  },
+  {
+   "texto": "Ojo: eso no es apagarla... es *cortarle la luz* de golpe.",
+   "emocion": "[serious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "tachado",
+    "antes": "apagarla",
+    "despues": "cortarle la luz",
+    "icono": "power",
+    "en": [
+     "apagarla",
+     "luz"
+    ]
+   }
+  },
+  {
+   "texto": "Si estaba guardando algo o actualizándose, podés *perder* lo que no guardaste, o hasta *dañar archivos* del sistema.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "ficha",
+    "titulo": "Qué puede pasar",
+    "icono": "alert-triangle",
+    "etiqueta": "RIESGO",
+    "filas": [
+     [
+      "guardando",
+      "se pierde"
+     ],
+     [
+      "actualizando",
+      "puede fallar"
+     ],
+     [
+      "archivos",
+      "se dañan",
+      true
+     ]
+    ],
+    "en": [
+     "guardando",
+     "perder",
+     "dañar"
+    ]
+   }
+  },
+  {
+   "texto": "Lo correcto es: *Inicio, Apagar...* y esperar que termine sola.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "pasos",
+    "pasos": [
+     {
+      "texto": "Inicio",
+      "icono": "layout-grid"
+     },
+     {
+      "texto": "Apagar",
+      "icono": "power"
+     },
+     {
+      "texto": "Esperar que termine",
+      "icono": "clock"
+     }
+    ],
+    "en": [
+     "correcto",
+     "Apagar",
+     "esperar"
+    ]
+   }
+  },
+  {
+   "texto": "El botón apretado, solo si se *colgó* y no responde a nada.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "SOLO SI…",
+    "texto": "se *colgó* / y no responde",
+    "imagenes": [
+     "imagenes/pc_escritorio.png",
+     "imagenes/alerta.png"
+    ],
+    "en": [
+     "colgó"
+    ]
+   }
+  },
+  {
+   "texto": "*Seguinos* para más consejos, y si tu compu se cuelga seguido, *escribinos.*",
+   "emocion": "[excited]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "cta",
+    "verbo": "Seguinos",
+    "palabra": "@tecno_fixva",
+    "texto": "y si se cuelga seguido, / escribinos",
+    "iconos": [
+     "user-plus",
+     "power",
+     "message-circle",
+     "wrench",
+     "check"
+    ],
+    "en": [
+     "Seguinos",
+     "cuelga",
+     "escribinos"
+    ]
+   }
+  }
+ ]
+}

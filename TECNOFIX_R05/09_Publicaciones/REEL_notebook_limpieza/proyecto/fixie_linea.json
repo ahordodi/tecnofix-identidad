@@ -1,0 +1,50 @@
+{
+ "escala": 0.8,
+ "lienzo": [
+  1024,
+  1290
+ ],
+ "origen": [
+  0,
+  10
+ ],
+ "duracion": 27.9,
+ "linea": [
+  [
+   0,
+   "neutral"
+  ],
+  [
+   2.4,
+   "explica"
+  ],
+  [
+   4.2,
+   "asiente"
+  ],
+  [
+   17.5,
+   "preocupado"
+  ],
+  [
+   20.0,
+   "senala"
+  ],
+  [
+   21.0,
+   "asiente"
+  ],
+  [
+   22.3,
+   "saludo"
+  ],
+  [
+   24.2,
+   "guino"
+  ],
+  [
+   25.4,
+   "despedida"
+  ]
+ ]
+}

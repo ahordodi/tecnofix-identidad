@@ -1,8 +1,9 @@
 """Pista D para reels de TECNOFIX: 112 BPM, D–A–Bm–G, punteo tipo guitarra (Karplus-Strong), palmas, bajo y glockenspiel.
-Uso: python componer_musica_reel_d.py salida.wav DURACION
+Uso: python componer_musica_reel_d.py salida.wav DURACION [BPM] [TRANSPOSICION_SEMITONOS] [ORDEN]
+  ORDEN "b" usa G–D–Bm–A en vez de D–A–Bm–G; con BPM, transposición y orden se sacan variantes para no repetir música.
 Luminosa y de bienvenida (reel de presentación); distinta de las pistas A, B y C. Original, sintetizada con numpy; sin samples."""
 import numpy as np, wave, sys
-SR = 44100; BPM = 112; BEAT = 60 / BPM; BAR = 4 * BEAT
+SR = 44100; BPM = float(sys.argv[3]) if len(sys.argv) > 3 else 112; BEAT = 60 / BPM; BAR = 4 * BEAT
 dur = float(sys.argv[2]); n = int(SR * dur); L = np.zeros(n); R = np.zeros(n); rng = np.random.default_rng(7)
 f = lambda m: 440 * 2 ** ((m - 69) / 12)
 
@@ -53,6 +54,9 @@ def pad(ms, d):
 
 
 ACORDES = [(50, [62, 66, 69, 74]), (45, [61, 64, 69, 73]), (47, [62, 66, 71, 74]), (43, [62, 67, 71, 74])]  # D A Bm G
+if len(sys.argv) > 5 and sys.argv[5] == 'b': ACORDES = [ACORDES[3], ACORDES[0], ACORDES[2], ACORDES[1]]
+TR = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+ACORDES = [(r + TR, [m + TR for m in ns]) for r, ns in ACORDES]
 cache = {}
 nb = int(dur / BAR) + 1
 for b in range(nb):

@@ -1,0 +1,46 @@
+{
+ "escala": 0.8,
+ "lienzo": [
+  1024,
+  1290
+ ],
+ "origen": [
+  0,
+  10
+ ],
+ "duracion": 26.3,
+ "linea": [
+  [
+   0,
+   "neutral"
+  ],
+  [
+   2.5,
+   "sorprendido"
+  ],
+  [
+   4.4,
+   "niega"
+  ],
+  [
+   17.2,
+   "piensa"
+  ],
+  [
+   18.7,
+   "senala_izq"
+  ],
+  [
+   20.7,
+   "saludo"
+  ],
+  [
+   22.8,
+   "guino"
+  ],
+  [
+   24.0,
+   "despedida"
+  ]
+ ]
+}

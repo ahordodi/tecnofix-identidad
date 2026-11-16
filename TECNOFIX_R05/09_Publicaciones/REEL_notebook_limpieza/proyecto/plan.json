@@ -1,0 +1,127 @@
+{
+ "titulo": "3 señales: limpieza de notebook",
+ "idioma": "es",
+ "subtitulos": "linea",
+ "textos": {
+  "pensaras": "¿Pensás que…"
+ },
+ "personaje": false,
+ "estilo": "marfil",
+ "portada": {
+  "etiqueta": "NOTEBOOKS",
+  "lineas": [
+   "3 SEÑALES",
+   "*¿NECESITA*",
+   "*LIMPIEZA?*"
+  ],
+  "pegatina": "TECNOFIX",
+  "fixie": "fixie/0100.png"
+ },
+ "frases": [
+  {
+   "texto": "¿Tu notebook suena como un *secador de pelo?*",
+   "emocion": "[curious]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "¿TE PASA?",
+    "texto": "¿Suena como un / *secador* / *de pelo?*",
+    "imagenes": [
+     "imagenes/notebook.png",
+     "imagenes/soplido.png"
+    ],
+    "en": [
+     "notebook"
+    ]
+   }
+  },
+  {
+   "texto": "Estas son tres señales de que necesita una *limpieza por dentro.*",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "contador",
+    "valor": 3,
+    "desde": 0,
+    "etiqueta": "señales de limpieza",
+    "icono": "sparkles",
+    "en": [
+     "tres",
+     "limpieza"
+    ]
+   }
+  },
+  {
+   "texto": "Uno: el *ventilador* suena fuerte aunque solo estés navegando. Dos: se *calienta* tanto que no la podés tener sobre las piernas. Y tres: se pone *lenta,* o se *apaga sola,* cuando le exigís.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "lista",
+    "titulo": "3 señales",
+    "items": [
+     {
+      "texto": "El ventilador suena fuerte",
+      "icono": "fan"
+     },
+     {
+      "texto": "Quema sobre las piernas",
+      "icono": "thermometer"
+     },
+     {
+      "texto": "Se pone lenta o se apaga",
+      "icono": "power-off"
+     }
+    ],
+    "en": [
+     "ventilador",
+     "calienta",
+     "lenta"
+    ]
+   }
+  },
+  {
+   "texto": "Es el *polvo:* tapa el ventilador y el calor no tiene por dónde salir.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "LA CAUSA",
+    "texto": "el *polvo* / tapa el ventilador",
+    "imagenes": [
+     "imagenes/soplido.png",
+     "imagenes/termometro.png",
+     "imagenes/fuego.png"
+    ],
+    "en": [
+     "calor"
+    ]
+   }
+  },
+  {
+   "texto": "Si te pasa alguna, *escribinos* y la revisamos, acá en Villa Ángela.",
+   "emocion": "[excited]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "cta",
+    "verbo": "Escribinos",
+    "palabra": "TU NOTEBOOK",
+    "texto": "y la revisamos / en Villa Ángela",
+    "iconos": [
+     "message-circle",
+     "laptop",
+     "fan",
+     "wrench",
+     "check"
+    ],
+    "en": [
+     "escribinos",
+     "revisamos",
+     "Villa"
+    ]
+   }
+  }
+ ]
+}

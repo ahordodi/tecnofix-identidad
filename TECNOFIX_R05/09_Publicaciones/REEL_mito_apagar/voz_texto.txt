@@ -1,0 +1,6 @@
+[curious] ¿Apagás la compu manteniendo apretado el botón?
+[serious] Ojo: eso no es apagarla... es cortarle la luz de golpe.
+[confident] Si estaba guardando algo o actualizándose, podés perder lo que no guardaste, o hasta dañar archivos del sistema.
+[confident] Lo correcto es: Inicio, Apagar... y esperar que termine sola.
+[confident] El botón apretado, solo si se colgó y no responde a nada.
+[excited] Seguinos para más consejos, y si tu compu se cuelga seguido, escribinos.
