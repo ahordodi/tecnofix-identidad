@@ -67,8 +67,8 @@ Fixie entra y sale solo en momentos clave: `src/datos/fixie.json` (tramos) y `fi
 |---|---|
 | Presentación (estilo plano) | Publicado el 15/11 |
 | Notebook: 3 señales de limpieza (marfil) | Publicado el 16/11 a las 19:50 |
-| Mito: apagar con el botón (naranja) | **Pendiente:** programar el miércoles 18/11 a las 10:00 cuando el usuario suba el original al Drive |
-| Consolas v4 (circuito) | **Pendiente:** programar el viernes 20/11 a las 10:00 cuando el usuario suba el original al Drive |
+| Mito: apagar con el botón (naranja) | Programado en Metricool para el miércoles 18/11 a las 10:00 |
+| Consolas v4 (circuito) | Programado en Metricool para el viernes 20/11 a las 10:00 |
 
 Archivos de cada reel: `TECNOFIX_R05/09_Publicaciones/REEL_*/`.
 
