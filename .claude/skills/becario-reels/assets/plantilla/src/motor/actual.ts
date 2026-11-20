@@ -54,7 +54,7 @@ export const ZONA =
       : { x: 60, y: 250, w: 960, h: 960 };
 
 /** Centro vertical de la línea de subtítulos (modo "linea"). */
-export const SUB_Y = CON_PERSONAJE ? 1170 : 1330;
+export const SUB_Y = (PLAN as unknown as { subtitulosY?: number }).subtitulosY ?? (CON_PERSONAJE ? 1170 : 1330);
 
 /** Sombra de las tarjetas según la familia del estilo. */
 export const SOMBRA = SUAVE ? "0 26px 54px rgba(40, 30, 60, 0.18), 0 8px 16px rgba(40, 30, 60, 0.10)" : `10px 12px 0 ${C.borde}`;

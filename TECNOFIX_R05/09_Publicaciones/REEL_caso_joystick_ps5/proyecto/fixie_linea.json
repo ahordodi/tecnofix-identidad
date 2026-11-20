@@ -8,34 +8,22 @@
   0,
   10
  ],
- "duracion": 30.4,
+ "duracion": 42.7,
  "linea": [
   [
    0,
    "neutral"
   ],
   [
-   5.0,
-   "atento"
-  ],
-  [
-   7.2,
-   "sorprendido"
-  ],
-  [
-   9.6,
-   "preocupado"
-  ],
-  [
-   25.6,
+   37.2,
    "saludo"
   ],
   [
-   27.4,
+   39.0,
    "guino"
   ],
   [
-   28.4,
+   40.2,
    "despedida"
   ]
  ]

@@ -14,10 +14,6 @@
    "*JOYSTICK*",
    "*PS5*"
   ],
-  "imagenes": [
-   "imagenes/antes.jpg",
-   "imagenes/final.jpg"
-  ],
   "pegatina": "TECNOFIX"
  },
  "frases": [
@@ -25,66 +21,57 @@
    "texto": "¿Tu joystick de PS5 ya no te dura ni una *partida?*",
    "emocion": "[curious]",
    "entrada": "corte",
-   "sinSubtitulos": true,
    "escena": {
     "tipo": "propia",
-    "nombre": "Fotos",
+    "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "fotos": [
+    "titulo": "CASO DEL TALLER",
+    "pares": [
      {
-      "src": "imagenes/antes.jpg",
-      "foco": [
-       0.6,
-       0.45
-      ],
-      "zoom": [
-       1.0,
-       1.18
-      ]
+      "arriba": {
+       "src": "imagenes/antes.jpg",
+       "foco": [
+        0.6,
+        0.5
+       ]
+      }
      }
     ],
     "carteles": [
      "¿No te dura ni una partida?"
     ],
-    "etiqueta": "ASÍ LLEGÓ",
     "en": [
      "dura"
     ]
    }
   },
   {
-   "texto": "Así llegaron estos dos al taller: la *batería* les duraba poco, uno tenía los *botones trabados...* y los dos, mucha *suciedad* adentro.",
+   "texto": "Este cliente nos trajo sus *dos joysticks:* la *batería* les duraba poco, el blanco tenía los *botones trabados...* y los dos, mucha *suciedad* adentro.",
    "emocion": "[confident]",
    "entrada": "corte",
    "escena": {
     "tipo": "propia",
-    "nombre": "Fotos",
+    "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "fotos": [
+    "titulo": "ASÍ LLEGARON",
+    "pares": [
      {
-      "src": "imagenes/sucio.jpg",
-      "foco": [
-       0.6,
-       0.5
-      ]
-     },
-     {
-      "src": "imagenes/antes.jpg",
-      "foco": [
-       0.6,
-       0.75
-      ],
-      "zoom": [
-       1.3,
-       1.45
-      ]
-     },
-     {
-      "src": "imagenes/desarme_rojo.jpg",
-      "foco": [
-       0.45,
-       0.5
-      ]
+      "arriba": {
+       "src": "imagenes/antes.jpg",
+       "etiqueta": "ROJO",
+       "foco": [
+        0.6,
+        0.55
+       ]
+      },
+      "abajo": {
+       "src": "imagenes/interior_blanco.jpg",
+       "etiqueta": "BLANCO",
+       "foco": [
+        0.5,
+        0.45
+       ]
+      }
      }
     ],
     "carteles": [
@@ -92,8 +79,8 @@
      "Botones trabados",
      "Suciedad adentro"
     ],
-    "etiqueta": "EL PROBLEMA",
     "en": [
+     "joysticks",
      "batería",
      "botones",
      "suciedad"
@@ -106,68 +93,90 @@
    "entrada": "corte",
    "escena": {
     "tipo": "propia",
-    "nombre": "Fotos",
+    "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "fotos": [
+    "titulo": "DESARME Y LIMPIEZA",
+    "pares": [
      {
-      "src": "imagenes/desarme_rojo.jpg"
-     },
-     {
-      "src": "imagenes/desarme_blanco.jpg",
-      "foco": [
-       0.4,
-       0.5
-      ]
-     },
-     {
-      "src": "imagenes/limpio.jpg"
+      "arriba": {
+       "src": "imagenes/desarme_blanco1.jpg",
+       "etiqueta": "ANTES",
+       "foco": [
+        0.5,
+        0.6
+       ]
+      },
+      "abajo": {
+       "src": "imagenes/limpio.jpg",
+       "etiqueta": "DESPUÉS",
+       "foco": [
+        0.5,
+        0.55
+       ],
+       "tono": "despues"
+      }
      }
     ],
-    "carteles": [
-     "Desarme",
-     "Botones destrabados",
-     "Limpieza a fondo"
-    ],
-    "etiqueta": "EN EL TALLER",
+    "carteles": [],
     "en": [
-     "desarmamos",
-     "destrabamos",
      "limpiamos"
     ]
    }
   },
   {
-   "texto": "Después cambiamos la batería original por una de *cuatro mil miliamperios:* más del doble de capacidad.",
+   "texto": "A cada uno le sacamos la batería original... y le pusimos una de *cuatro mil miliamperios:* más del doble de capacidad.",
    "emocion": "[impressed]",
    "entrada": "corte",
    "escena": {
     "tipo": "propia",
-    "nombre": "Fotos",
+    "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "fotos": [
+    "titulo": "BATERÍA NUEVA",
+    "pares": [
      {
-      "src": "imagenes/bat_orig.jpg",
-      "foco": [
-       0.5,
-       0.35
-      ]
+      "arriba": {
+       "src": "imagenes/bat_orig.jpg",
+       "etiqueta": "ORIGINAL · ROJO",
+       "foco": [
+        0.5,
+        0.35
+       ]
+      },
+      "abajo": {
+       "src": "imagenes/bat_nueva_rojo.jpg",
+       "etiqueta": "4000 mAh · ROJO",
+       "foco": [
+        0.55,
+        0.6
+       ],
+       "tono": "despues"
+      }
      },
      {
-      "src": "imagenes/bat_nueva.jpg",
-      "foco": [
-       0.55,
-       0.6
-      ]
+      "arriba": {
+       "src": "imagenes/bat_orig_blanco.jpg",
+       "etiqueta": "ORIGINAL · BLANCO",
+       "foco": [
+        0.45,
+        0.4
+       ]
+      },
+      "abajo": {
+       "src": "imagenes/bat_nueva.jpg",
+       "etiqueta": "4000 mAh · BLANCO",
+       "foco": [
+        0.55,
+        0.62
+       ],
+       "tono": "despues"
+      }
      }
     ],
-    "carteles": [
-     "Original",
-     "Nueva: 4000 mAh"
-    ],
-    "etiqueta": "BATERÍA",
+    "carteles": [],
     "en": [
-     "batería",
-     "cuatro"
+     "pusimos",
+     "capacidad+12",
+     "capacidad+70"
     ]
    }
   },
@@ -175,30 +184,36 @@
    "texto": "¡Y así *quedaron!* Listos para seguir jugando.",
    "emocion": "[excited]",
    "entrada": "corte",
-   "sinSubtitulos": true,
    "escena": {
     "tipo": "propia",
-    "nombre": "Fotos",
+    "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "fotos": [
+    "titulo": "RESULTADO",
+    "pares": [
      {
-      "src": "imagenes/final.jpg",
-      "zoom": [
-       1.0,
-       1.08
-      ]
-     },
-     {
-      "src": "imagenes/final_atras.jpg"
+      "arriba": {
+       "src": "imagenes/antes.jpg",
+       "etiqueta": "ANTES",
+       "foco": [
+        0.6,
+        0.5
+       ]
+      },
+      "abajo": {
+       "src": "imagenes/final.jpg",
+       "etiqueta": "DESPUÉS",
+       "foco": [
+        0.5,
+        0.5
+       ],
+       "tono": "despues",
+       "completa": true
+      }
      }
     ],
-    "carteles": [
-     "¡Así quedaron!"
-    ],
-    "etiqueta": "RESULTADO",
+    "carteles": [],
     "en": [
-     "quedaron",
-     "jugando"
+     "quedaron"
     ]
    }
   },
@@ -208,23 +223,36 @@
    "entrada": "corte",
    "sinSubtitulos": true,
    "escena": {
-    "tipo": "cta",
-    "verbo": "Escribinos",
-    "palabra": "TU JOYSTICK",
-    "texto": "mantenimiento / como este",
-    "iconos": [
-     "message-circle",
-     "gamepad-2",
-     "battery-full",
-     "wrench",
-     "check"
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "TECNOFIX · VILLA ÁNGELA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/final.jpg",
+       "foco": [
+        0.5,
+        0.0
+       ],
+       "completa": true
+      },
+      "alto": 705
+     }
+    ],
+    "carteles": [
+     "¿Mantenimiento como este?",
+     "Escribinos por WhatsApp",
+     "@tecno_fixva"
     ],
     "en": [
-     "necesita",
      "mantenimiento",
-     "escribinos"
-    ]
+     "escribinos",
+     "escribinos+25"
+    ],
+    "cartelesY": 1050
    }
   }
- ]
+ ],
+ "subtitulosY": 1545
 }
