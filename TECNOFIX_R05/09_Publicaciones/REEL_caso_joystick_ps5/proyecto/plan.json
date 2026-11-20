@@ -30,10 +30,7 @@
      {
       "arriba": {
        "src": "imagenes/antes.jpg",
-       "foco": [
-        0.6,
-        0.5
-       ]
+       "aspecto": 0.75
       }
      }
     ],
@@ -58,19 +55,13 @@
      {
       "arriba": {
        "src": "imagenes/antes.jpg",
-       "etiqueta": "ROJO",
-       "foco": [
-        0.6,
-        0.55
-       ]
+       "aspecto": 0.75,
+       "etiqueta": "ROJO"
       },
       "abajo": {
-       "src": "imagenes/interior_blanco.jpg",
-       "etiqueta": "BLANCO",
-       "foco": [
-        0.5,
-        0.45
-       ]
+       "src": "imagenes/sucio.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "BLANCO"
       }
      }
     ],
@@ -99,20 +90,14 @@
     "pares": [
      {
       "arriba": {
-       "src": "imagenes/desarme_blanco1.jpg",
-       "etiqueta": "ANTES",
-       "foco": [
-        0.5,
-        0.6
-       ]
+       "src": "imagenes/desarme_blanco.jpg",
+       "aspecto": 1.3333,
+       "etiqueta": "ANTES"
       },
       "abajo": {
        "src": "imagenes/limpio.jpg",
+       "aspecto": 0.75,
        "etiqueta": "DESPUÉS",
-       "foco": [
-        0.5,
-        0.55
-       ],
        "tono": "despues"
       }
      }
@@ -136,38 +121,26 @@
      {
       "arriba": {
        "src": "imagenes/bat_orig.jpg",
-       "etiqueta": "ORIGINAL · ROJO",
-       "foco": [
-        0.5,
-        0.35
-       ]
+       "aspecto": 1.3333,
+       "etiqueta": "ORIGINAL · ROJO"
       },
       "abajo": {
        "src": "imagenes/bat_nueva_rojo.jpg",
+       "aspecto": 1.3333,
        "etiqueta": "4000 mAh · ROJO",
-       "foco": [
-        0.55,
-        0.6
-       ],
        "tono": "despues"
       }
      },
      {
       "arriba": {
        "src": "imagenes/bat_orig_blanco.jpg",
-       "etiqueta": "ORIGINAL · BLANCO",
-       "foco": [
-        0.45,
-        0.4
-       ]
+       "aspecto": 1.3333,
+       "etiqueta": "ORIGINAL · BLANCO"
       },
       "abajo": {
        "src": "imagenes/bat_nueva.jpg",
+       "aspecto": 1.3333,
        "etiqueta": "4000 mAh · BLANCO",
-       "foco": [
-        0.55,
-        0.62
-       ],
        "tono": "despues"
       }
      }
@@ -193,21 +166,14 @@
      {
       "arriba": {
        "src": "imagenes/antes.jpg",
-       "etiqueta": "ANTES",
-       "foco": [
-        0.6,
-        0.5
-       ]
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
       },
       "abajo": {
        "src": "imagenes/final.jpg",
+       "aspecto": 1.3333,
        "etiqueta": "DESPUÉS",
-       "foco": [
-        0.5,
-        0.5
-       ],
-       "tono": "despues",
-       "completa": true
+       "tono": "despues"
       }
      }
     ],
@@ -231,13 +197,8 @@
      {
       "arriba": {
        "src": "imagenes/final.jpg",
-       "foco": [
-        0.5,
-        0.0
-       ],
-       "completa": true
-      },
-      "alto": 705
+       "aspecto": 1.3333
+      }
      }
     ],
     "carteles": [
@@ -250,9 +211,9 @@
      "escribinos",
      "escribinos+25"
     ],
-    "cartelesY": 1050
+    "cartelesY": 1080
    }
   }
  ],
- "subtitulosY": 1545
+ "subtitulosY": 1590
 }
