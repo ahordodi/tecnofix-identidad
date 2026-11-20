@@ -1,0 +1,230 @@
+{
+ "titulo": "Caso del taller: joysticks PS5",
+ "idioma": "es",
+ "subtitulos": "linea",
+ "textos": {
+  "pensaras": "¿Pensás que…"
+ },
+ "personaje": false,
+ "estilo": "taller",
+ "portada": {
+  "etiqueta": "CASO DEL TALLER",
+  "lineas": [
+   "CASO:",
+   "*JOYSTICK*",
+   "*PS5*"
+  ],
+  "imagenes": [
+   "imagenes/antes.jpg",
+   "imagenes/final.jpg"
+  ],
+  "pegatina": "TECNOFIX"
+ },
+ "frases": [
+  {
+   "texto": "¿Tu joystick de PS5 ya no te dura ni una *partida?*",
+   "emocion": "[curious]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "propia",
+    "nombre": "Fotos",
+    "pantallaCompleta": true,
+    "fotos": [
+     {
+      "src": "imagenes/antes.jpg",
+      "foco": [
+       0.6,
+       0.45
+      ],
+      "zoom": [
+       1.0,
+       1.18
+      ]
+     }
+    ],
+    "carteles": [
+     "¿No te dura ni una partida?"
+    ],
+    "etiqueta": "ASÍ LLEGÓ",
+    "en": [
+     "dura"
+    ]
+   }
+  },
+  {
+   "texto": "Así llegaron estos dos al taller: la *batería* les duraba poco, uno tenía los *botones trabados...* y los dos, mucha *suciedad* adentro.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "Fotos",
+    "pantallaCompleta": true,
+    "fotos": [
+     {
+      "src": "imagenes/sucio.jpg",
+      "foco": [
+       0.6,
+       0.5
+      ]
+     },
+     {
+      "src": "imagenes/antes.jpg",
+      "foco": [
+       0.6,
+       0.75
+      ],
+      "zoom": [
+       1.3,
+       1.45
+      ]
+     },
+     {
+      "src": "imagenes/desarme_rojo.jpg",
+      "foco": [
+       0.45,
+       0.5
+      ]
+     }
+    ],
+    "carteles": [
+     "Batería que dura poco",
+     "Botones trabados",
+     "Suciedad adentro"
+    ],
+    "etiqueta": "EL PROBLEMA",
+    "en": [
+     "batería",
+     "botones",
+     "suciedad"
+    ]
+   }
+  },
+  {
+   "texto": "Los *desarmamos* pieza por pieza, *destrabamos* los botones... y *limpiamos* todo a fondo.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "Fotos",
+    "pantallaCompleta": true,
+    "fotos": [
+     {
+      "src": "imagenes/desarme_rojo.jpg"
+     },
+     {
+      "src": "imagenes/desarme_blanco.jpg",
+      "foco": [
+       0.4,
+       0.5
+      ]
+     },
+     {
+      "src": "imagenes/limpio.jpg"
+     }
+    ],
+    "carteles": [
+     "Desarme",
+     "Botones destrabados",
+     "Limpieza a fondo"
+    ],
+    "etiqueta": "EN EL TALLER",
+    "en": [
+     "desarmamos",
+     "destrabamos",
+     "limpiamos"
+    ]
+   }
+  },
+  {
+   "texto": "Después cambiamos la batería original por una de *cuatro mil miliamperios:* más del doble de capacidad.",
+   "emocion": "[impressed]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "Fotos",
+    "pantallaCompleta": true,
+    "fotos": [
+     {
+      "src": "imagenes/bat_orig.jpg",
+      "foco": [
+       0.5,
+       0.35
+      ]
+     },
+     {
+      "src": "imagenes/bat_nueva.jpg",
+      "foco": [
+       0.55,
+       0.6
+      ]
+     }
+    ],
+    "carteles": [
+     "Original",
+     "Nueva: 4000 mAh"
+    ],
+    "etiqueta": "BATERÍA",
+    "en": [
+     "batería",
+     "cuatro"
+    ]
+   }
+  },
+  {
+   "texto": "¡Y así *quedaron!* Listos para seguir jugando.",
+   "emocion": "[excited]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "propia",
+    "nombre": "Fotos",
+    "pantallaCompleta": true,
+    "fotos": [
+     {
+      "src": "imagenes/final.jpg",
+      "zoom": [
+       1.0,
+       1.08
+      ]
+     },
+     {
+      "src": "imagenes/final_atras.jpg"
+     }
+    ],
+    "carteles": [
+     "¡Así quedaron!"
+    ],
+    "etiqueta": "RESULTADO",
+    "en": [
+     "quedaron",
+     "jugando"
+    ]
+   }
+  },
+  {
+   "texto": "Si tu joystick necesita un mantenimiento como este, *escribinos.*",
+   "emocion": "[excited]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "cta",
+    "verbo": "Escribinos",
+    "palabra": "TU JOYSTICK",
+    "texto": "mantenimiento / como este",
+    "iconos": [
+     "message-circle",
+     "gamepad-2",
+     "battery-full",
+     "wrench",
+     "check"
+    ],
+    "en": [
+     "necesita",
+     "mantenimiento",
+     "escribinos"
+    ]
+   }
+  }
+ ]
+}

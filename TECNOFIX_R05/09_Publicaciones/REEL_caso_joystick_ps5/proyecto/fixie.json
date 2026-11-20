@@ -1,0 +1,21 @@
+{
+ "cuadros": 912,
+ "tramos": [
+  {
+   "desde": 150,
+   "hasta": 330,
+   "x": 660,
+   "y": 1400,
+   "esc": 0.5,
+   "lado": "der"
+  },
+  {
+   "desde": 768,
+   "hasta": 912,
+   "x": 0,
+   "y": 1260,
+   "esc": 0.55,
+   "lado": "abajo"
+  }
+ ]
+}

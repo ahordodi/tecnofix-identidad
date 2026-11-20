@@ -3,7 +3,9 @@
 //   "escena": { "tipo": "propia", "nombre": "MiEscena", "en": ["palabra", …], …props }
 import type { DefEscena } from "../tipos";
 import { ejemplo } from "./Ejemplo";
+import { fotos } from "./Fotos";
 
 export const PROPIAS: Record<string, DefEscena> = {
   Ejemplo: ejemplo,
+  Fotos: fotos,
 };
