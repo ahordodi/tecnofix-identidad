@@ -1,0 +1,263 @@
+{
+ "titulo": "Mantenimiento de consolas",
+ "idioma": "es",
+ "personaje": false,
+ "estilo": {
+  "base": "marfil",
+  "fuentes": {
+   "titulo": {
+    "archivo": "fuentes/bricolage-grotesque-latin-800-normal.woff2",
+    "peso": 800
+   },
+   "texto": [
+    {
+     "archivo": "fuentes/manrope-latin-600-normal.woff2",
+     "peso": 600
+    },
+    {
+     "archivo": "fuentes/manrope-latin-800-normal.woff2",
+     "peso": 800
+    }
+   ]
+  }
+ },
+ "subtitulos": "linea",
+ "textos": {
+  "pensaras": "¿Pensás que…"
+ },
+ "frases": [
+  {
+   "texto": "¿Tu consola suena como un *avión* a punto de despegar? No es normal: *te está pidiendo ayuda.*",
+   "emocion": "[curious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "IntroVideo",
+    "pantallaCompleta": true,
+    "en": [
+     "inicio",
+     48,
+     68,
+     100,
+     112,
+     126
+    ],
+    "texto1": "¿Tu consola suena / como un avión?",
+    "texto2": "Te está / pidiendo ayuda",
+    "cambio": 0.62,
+    "largo": 198
+   },
+   "sinSubtitulos": true
+  },
+  {
+   "texto": "Adentro pasa esto: el *polvo* tapa el disipador y la *pasta térmica* se seca.",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "ficha",
+    "titulo": "Qué pasa adentro",
+    "icono": "search",
+    "etiqueta": "POR DENTRO",
+    "filas": [
+     [
+      "polvo",
+      "tapa el disipador",
+      true
+     ],
+     [
+      "pasta térmica",
+      "se seca"
+     ],
+     [
+      "aire",
+      "no circula"
+     ]
+    ],
+    "en": [
+     "polvo",
+     "pasta",
+     "seca"
+    ]
+   }
+  },
+  {
+   "texto": "Por eso hay más *calor,* más *ruido* y hasta *apagones* en plena partida.",
+   "emocion": "[impressed]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "RESULTADO",
+    "texto": "Más *calor,* / más *ruido* / y *apagones* / en plena partida",
+    "icono": "flame",
+    "en": [
+     "ruido"
+    ]
+   },
+   "sonidos": [
+    [
+     "apagones",
+     "grave",
+     0.4
+    ]
+   ]
+  },
+  {
+   "texto": "En el taller la *abrimos,* sacamos el *polvo* a fondo y cambiamos la *pasta térmica.*",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "pasos",
+    "pasos": [
+     {
+      "texto": "Abrimos la consola",
+      "icono": "wrench"
+     },
+     {
+      "texto": "Limpiamos a fondo",
+      "icono": "fan"
+     },
+     {
+      "texto": "Pasta térmica nueva",
+      "icono": "thermometer"
+     }
+    ],
+    "en": [
+     "abrimos",
+     "polvo",
+     "pasta"
+    ]
+   }
+  },
+  {
+   "texto": "La *PS5* trae *metal líquido:* ahí se trabaja con *más cuidado.*",
+   "emocion": "[impressed]",
+   "escena": {
+    "tipo": "comparacion",
+    "izquierda": {
+     "titulo": "Pasta térmica",
+     "texto": "PS3, PS4 y Xbox",
+     "icono": "thermometer"
+    },
+    "derecha": {
+     "titulo": "Metal líquido",
+     "texto": "PS5, con más cuidado",
+     "icono": "droplets"
+    },
+    "ganador": "ninguno",
+    "en": [
+     "PS5",
+     "liquido",
+     "cuidado"
+    ]
+   }
+  },
+  {
+   "texto": "Antes de devolverla, la *probamos:* encendido, ventilador y *temperatura.*",
+   "emocion": "[confident]",
+   "escena": {
+    "tipo": "lista",
+    "titulo": "Prueba final",
+    "items": [
+     {
+      "texto": "Encendido",
+      "icono": "power"
+     },
+     {
+      "texto": "Ventilador",
+      "icono": "fan"
+     },
+     {
+      "texto": "Temperatura",
+      "icono": "thermometer"
+     }
+    ],
+    "en": [
+     "devolverla",
+     "encendido+6",
+     "temperatura"
+    ]
+   }
+  },
+  {
+   "texto": "¿Pensás que alcanza con soplar las rejillas? El polvo *queda adentro.*",
+   "emocion": "[playfully]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "objecion",
+    "texto": "alcanza con soplar las rejillas",
+    "respuesta": "El polvo queda adentro",
+    "en": [
+     "Pensas",
+     "polvo"
+    ]
+   }
+  },
+  {
+   "texto": "Lo hacemos en *PS3, PS4, PS5* y *Xbox.*",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "lista",
+    "titulo": "Lo hacemos en",
+    "items": [
+     {
+      "texto": "PS3",
+      "icono": "gamepad-2"
+     },
+     {
+      "texto": "PS4",
+      "icono": "gamepad-2"
+     },
+     {
+      "texto": "PS5",
+      "icono": "gamepad-2"
+     },
+     {
+      "texto": "Xbox",
+      "icono": "gamepad-2"
+     }
+    ],
+    "en": [
+     "PS3",
+     "PS4",
+     "PS5",
+     "Xbox-5"
+    ]
+   }
+  },
+  {
+   "texto": "*Escribinos* por *tu consola* y contanos qué notás.",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "cta",
+    "verbo": "Escribinos",
+    "palabra": "TU CONSOLA",
+    "texto": "y contanos / qué notás",
+    "iconos": [
+     "message-circle",
+     "gamepad-2",
+     "fan",
+     "wrench",
+     "check"
+    ],
+    "en": [
+     "Escribinos",
+     "contanos",
+     "notas"
+    ]
+   },
+   "entrada": "corte"
+  }
+ ],
+ "portada": {
+  "etiqueta": "CONSOLAS",
+  "lineas": [
+   "¿SUENA",
+   "*COMO UN*",
+   "*AVIÓN?*"
+  ],
+  "icono": "gamepad-2",
+  "pegatina": "PS · Xbox",
+  "pose": "normal"
+ }
+}
