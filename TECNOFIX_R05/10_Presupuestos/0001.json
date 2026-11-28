@@ -1,12 +1,23 @@
 {
  "numero": "0001",
  "fecha": "28/11/2026",
- "cliente": "",
- "telefono": "",
- "equipo": "",
+ "cliente": "Notebook Exo",
+ "telefono": "3735415048",
+ "equipo": "EXO Smart Serie R (SKU 2683)",
  "items": [
-  {"concepto": "Pantalla", "detalle": "Repuesto", "importe": 86000},
-  {"concepto": "Mano de obra", "detalle": "Instalación y prueba", "importe": 50000}
+  {
+   "concepto": "Pantalla",
+   "detalle": "Repuesto",
+   "importe": 86000
+  },
+  {
+   "concepto": "Mano de obra",
+   "detalle": "Instalación y prueba",
+   "importe": 50000
+  }
  ],
- "notas": ["Precios en pesos argentinos."]
+ "notas": [
+  "Precios en pesos argentinos."
+ ],
+ "firma": false
 }

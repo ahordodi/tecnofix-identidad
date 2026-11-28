@@ -11,7 +11,8 @@ datos.json:
     "equipo": "",
     "telefono": "",
     "items": [ {"concepto": "Pantalla", "detalle": "Repuesto", "importe": 86000}, ... ],
-    "notas": ["Precios en pesos argentinos."]
+    "notas": ["Precios en pesos argentinos."],
+    "firma": true           # false = sin línea de firma
   }
 
 Usa los logos y la tipografía Space Grotesk del repo; renderiza con Playwright (Chromium).
@@ -39,6 +40,7 @@ def html(d):
         filas += f'<tr><td><b>{i["concepto"]}</b>{detalle}</td><td class="num">{pesos(i["importe"])}</td></tr>'
     total = sum(i["importe"] for i in d["items"])
     notas = "".join(f"<li>{n}</li>" for n in d.get("notas", []))
+    firma = '<div class="firma">Firma y aclaración del cliente</div>' if d.get("firma", True) else ""
     fuente = (RAIZ / "00_Guia_y_fuentes").as_uri()
     logo = (RAIZ / "01_Logos" / "TECNOFIX_R05_horizontal_blanco.png").as_uri()
     simbolo = (RAIZ / "01_Logos" / "TECNOFIX_R05_simbolo_color.png").as_uri()
@@ -85,7 +87,7 @@ td.num{{text-align:right;font-weight:700;white-space:nowrap}}
  <div class="total"><span>TOTAL</span><b>{pesos(total)}</b></div>
  <div class="notas"><b>Observaciones</b><ul>{notas}</ul></div>
 </div>
-<div class="firma">Firma y aclaración del cliente</div>
+{firma}
 <img class="fixie" src="{simbolo}">
 <div class="pie"><span>TECNOFIX · Servicio técnico · Villa Ángela, Chaco</span><span>Instagram <b>@tecno_fixva</b></span></div>
 </body></html>"""
@@ -93,7 +95,7 @@ td.num{{text-align:right;font-weight:700;white-space:nowrap}}
 
 def main():
     datos = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    sal = Path(sys.argv[2]); sal.mkdir(parents=True, exist_ok=True)
+    sal = Path(sys.argv[2]).resolve(); sal.mkdir(parents=True, exist_ok=True)
     base = f"TECNOFIX_presupuesto_{datos.get('numero', '0000')}"
     h = sal / f"{base}.html"; h.write_text(html(datos), encoding="utf-8")
     js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:794,height:1123}},deviceScaleFactor:2}});
