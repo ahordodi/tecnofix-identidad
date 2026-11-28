@@ -3,3 +3,4 @@ Pillow==13.0.0
 reportlab==4.4.9
 cairosvg==2.9.1
 elevenlabs==2.78.0
+qrcode==8.2

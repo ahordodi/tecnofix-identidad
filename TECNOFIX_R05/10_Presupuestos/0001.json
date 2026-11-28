@@ -19,5 +19,11 @@
  "notas": [
   "Precios en pesos argentinos."
  ],
- "firma": false
+ "firma": false,
+ "qr": {
+  "url": "https://www.mercadolibre.com.ar/pantalla-notebook-exo-smart-e25-display-14-led-slim-30-pines/up/MLAU3112634614",
+  "titulo": "¿Dónde se compra la pantalla?",
+  "texto": "Escaneá el código con la cámara del celular para ver la publicación del repuesto en Mercado Libre.",
+  "corto": "mercadolibre.com.ar · MLAU3112634614"
+ }
 }

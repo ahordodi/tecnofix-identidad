@@ -12,12 +12,13 @@ datos.json:
     "telefono": "",
     "items": [ {"concepto": "Pantalla", "detalle": "Repuesto", "importe": 86000}, ... ],
     "notas": ["Precios en pesos argentinos."],
-    "firma": true           # false = sin línea de firma
+    "firma": true,          # false = sin línea de firma
+    "qr": {"url": "...", "titulo": "...", "texto": "...", "corto": "link visible"}   # opcional
   }
 
 Usa los logos y la tipografía Space Grotesk del repo; renderiza con Playwright (Chromium).
 """
-import json, subprocess, sys, tempfile
+import base64, io, json, subprocess, sys, tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1] / "TECNOFIX_R05"
@@ -26,6 +27,15 @@ TINTA, NARANJA, MARFIL, ACERO = "#142C3A", "#F08A25", "#F7F4ED", "#B7C3C9"
 
 def pesos(n):
     return "$" + f"{int(round(n)):,}".replace(",", ".")
+
+
+def qr_data_uri(url):
+    import qrcode  # pip install qrcode
+    q = qrcode.QRCode(border=1, box_size=12, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    q.add_data(url); q.make(fit=True)
+    img = q.make_image(fill_color=TINTA, back_color="white")
+    b = io.BytesIO(); img.save(b, format="PNG")
+    return "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
 
 
 def campo(etiqueta, valor):
@@ -41,6 +51,11 @@ def html(d):
     total = sum(i["importe"] for i in d["items"])
     notas = "".join(f"<li>{n}</li>" for n in d.get("notas", []))
     firma = '<div class="firma">Firma y aclaración del cliente</div>' if d.get("firma", True) else ""
+    qr = ""
+    if d.get("qr"):
+        q = d["qr"]
+        qr = (f'<div class="qr"><img src="{qr_data_uri(q["url"])}"><div><b>{q.get("titulo", "Repuesto")}</b>'
+              f'<span>{q.get("texto", "Escaneá el código para ver la publicación.")}</span><small>{q.get("corto", "")}</small></div></div>')
     fuente = (RAIZ / "00_Guia_y_fuentes").as_uri()
     logo = (RAIZ / "01_Logos" / "TECNOFIX_R05_horizontal_blanco.png").as_uri()
     simbolo = (RAIZ / "01_Logos" / "TECNOFIX_R05_simbolo_color.png").as_uri()
@@ -77,6 +92,12 @@ td.num{{text-align:right;font-weight:700;white-space:nowrap}}
 .pie{{position:absolute;left:0;right:0;bottom:0;background:{TINTA};color:{MARFIL};padding:20px 56px;display:flex;justify-content:space-between;align-items:center;font-size:15px}}
 .pie b{{color:{NARANJA}}}
 .fixie{{position:absolute;right:46px;bottom:86px;width:120px;opacity:.95}}
+.qr{{margin-top:26px;display:flex;gap:24px;align-items:center;background:#FFFFFF;border:2px solid {TINTA};border-radius:18px;padding:18px 22px;width:560px}}
+.qr img{{width:150px;height:150px}}
+.qr div{{display:flex;flex-direction:column;gap:6px}}
+.qr b{{font-size:19px}}
+.qr span{{font-size:15px;color:#3E5563;line-height:1.4}}
+.qr small{{font-size:12px;color:#56707F;word-break:break-all}}
 .firma{{position:absolute;left:56px;bottom:110px;width:260px;border-top:2px solid {ACERO};padding-top:8px;font-size:12px;letter-spacing:2px;color:#56707F;text-transform:uppercase}}
 </style></head><body>
 <div class="cab"><img src="{logo}"><div class="doc"><h1>PRESUPUESTO</h1><div>N.º {d.get('numero','')} · {d.get('fecha','')}</div></div></div>
@@ -86,6 +107,7 @@ td.num{{text-align:right;font-weight:700;white-space:nowrap}}
  <table><tr><th>Concepto</th><th class="num">Importe</th></tr>{filas}</table>
  <div class="total"><span>TOTAL</span><b>{pesos(total)}</b></div>
  <div class="notas"><b>Observaciones</b><ul>{notas}</ul></div>
+ {qr}
 </div>
 {firma}
 <img class="fixie" src="{simbolo}">
