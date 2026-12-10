@@ -33,6 +33,11 @@ export FIXIE_RIG="$PWD/../tecnofix-main/FIXIE_F13/herramientas"
 export ELEVENLABS_API_KEY="tu_clave"      # NO se escribe en archivos ni en el repo
 ```
 
+**La clave de ElevenLabs** se saca en elevenlabs.io → tu perfil → **API Keys** → *Create API key* (con permiso de
+Text to Speech y de lectura de voces). Con eso `herramientas/generar_voz.py` genera la voz en la PC con Vihan A,
+igual que en la nube, y gasta los créditos de tu plan (unos 500–650 caracteres por reel).
+Para que la variable quede guardada en Windows: `setx ELEVENLABS_API_KEY "tu_clave"` y abrir una terminal nueva.
+
 ---
 
 ## 2. Las reglas de la marca y de los reels
