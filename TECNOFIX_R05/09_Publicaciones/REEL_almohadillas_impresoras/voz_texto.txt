@@ -1,0 +1,7 @@
+[serious] ¿Tu impresora de sistema continuo dejó de imprimir y te avisa que las almohadillas están llenas?
+[curious] Cada vez que limpia el cabezal, descarta un poco de tinta... y la junta acá.
+[serious] Con el tiempo se llenan... y la impresora se bloquea para que no rebalse.
+[confident] Por eso las cambiamos por nuevas... y después reseteamos el contador.
+[serious] Si solo reseteás el contador, la tinta vieja sigue ahí... y puede terminar goteando en tu mesa.
+[excited] Esta L3150 ya tiene almohadillas nuevas.
+[excited] Si a tu impresora le apareció ese aviso, escribinos.

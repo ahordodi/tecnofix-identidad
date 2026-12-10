@@ -32,11 +32,13 @@ const sola = (a: number, arribaFija: boolean): Rect => {
   return { x: AREA.x + (AREA.w - w) / 2, y: arribaFija ? AREA.y : AREA.y + (AREA.h - h) / 2, w, h };
 };
 
-const pareja = (a1: number, a2: number, peso = 1): [Rect, Rect, "lado" | "pila"] => {
+const pareja = (a1: number, a2: number, peso = 1, extra = 0): [Rect, Rect, "lado" | "pila"] => {
   if (a1 < 1 && a2 < 1) {
+    // lado a lado: el bloque fotos + carteles queda centrado en el área, sin hueco abajo
     const H = Math.min(AREA.h, (AREA.w - GAP) / (a1 + a2));
     const w1 = a1 * H, w2 = a2 * H, x0 = AREA.x + (AREA.w - (w1 + w2 + GAP)) / 2;
-    return [{ x: x0, y: AREA.y, w: w1, h: H }, { x: x0 + w1 + GAP, y: AREA.y, w: w2, h: H }, "lado"];
+    const y0 = AREA.y + Math.max(0, (AREA.h - H - extra) / 2);
+    return [{ x: x0, y: y0, w: w1, h: H }, { x: x0 + w1 + GAP, y: y0, w: w2, h: H }, "lado"];
   }
   const libre = AREA.h - GAP;
   let h1 = libre / (1 + Math.sqrt((peso * a1) / a2)), h2 = libre - h1;   // la de abajo ocupa «peso» veces el área de la de arriba
@@ -86,7 +88,7 @@ const AntesDespues: React.FC<PropsEscena> = ({ p, b, dur }) => {
   const cambio = k > 0 ? interpolate(f, [ins[k].par, ins[k].par + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
 
   const rSola = pr ? sola(pr.arriba.aspecto, cartelesY !== null) : null;
-  const geo = pr?.abajo ? pareja(pr.arriba.aspecto, pr.abajo.aspecto, pr.abajo.tono === "despues" ? 1.5 : 1) : null;
+  const geo = pr?.abajo ? pareja(pr.arriba.aspecto, pr.abajo.aspecto, pr.abajo.tono === "despues" ? 1.5 : 1, carteles.length ? 40 + carteles.length * 104 : 0) : null;
   const ta = pr?.abajo && ins[k].abajo !== null ? (ins[k].abajo as number) : 1e9;
   const kA = interpolate(f, [ta, ta + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
   const rArriba = rSola && geo ? mezcla(rSola, geo[0], kA) : rSola;

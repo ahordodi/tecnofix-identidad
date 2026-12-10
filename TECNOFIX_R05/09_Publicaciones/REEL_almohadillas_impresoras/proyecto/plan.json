@@ -1,0 +1,272 @@
+{
+ "titulo": "Cambio de almohadillas: impresoras de sistema continuo",
+ "idioma": "es",
+ "subtitulos": "linea",
+ "personaje": false,
+ "estilo": "tinta",
+ "portada": {
+  "etiqueta": "ALMOHADILLAS",
+  "lineas": [
+   "¿DEJÓ DE",
+   "*IMPRIMIR?*"
+  ],
+  "pegatina": "TECNOFIX",
+  "enteras": [
+   {
+    "src": "imagenes/viejas.jpg",
+    "aspecto": 0.75,
+    "etiqueta": "ANTES"
+   },
+   {
+    "src": "imagenes/nuevas.jpg",
+    "aspecto": 0.75,
+    "etiqueta": "DESPUÉS"
+   }
+  ],
+  "fixie": "fixie/0830.png",
+  "fixieX": -30,
+  "fixieY": 1330,
+  "fixieEsc": 0.5
+ },
+ "frases": [
+  {
+   "texto": "¿Tu impresora de sistema continuo dejó de *imprimir* y te avisa que las *almohadillas* están llenas?",
+   "emocion": "[serious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "SISTEMA CONTINUO",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/viejas.jpg",
+       "aspecto": 0.75
+      }
+     }
+    ],
+    "carteles": [
+     "¿Dejó de imprimir?",
+     "¿Almohadillas llenas?"
+    ],
+    "en": [
+     "impresora",
+     "almohadillas"
+    ]
+   }
+  },
+  {
+   "texto": "Cada vez que limpia el *cabezal,* descarta un poco de *tinta...* y la junta *acá.*",
+   "emocion": "[curious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "¿ADÓNDE VA LA TINTA?",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/cerrada.jpg",
+       "aspecto": 0.75
+      }
+     },
+     {
+      "arriba": {
+       "src": "imagenes/bandeja.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ACÁ",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [
+     "Tinta de cada limpieza"
+    ],
+    "en": [
+     "cabezal",
+     "tinta"
+    ]
+   }
+  },
+  {
+   "texto": "Con el tiempo se *llenan...* y la impresora se *bloquea* para que no *rebalse.*",
+   "emocion": "[serious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "CON EL TIEMPO",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/frente.jpg",
+       "aspecto": 1.3333
+      }
+     }
+    ],
+    "carteles": [
+     "Almohadillas llenas",
+     "Se bloquea",
+     "Para que no rebalse"
+    ],
+    "en": [
+     "llenan",
+     "bloquea",
+     "rebalse"
+    ],
+    "cartelesY": 1080
+   }
+  },
+  {
+   "texto": "Por eso las *cambiamos* por nuevas... y después *reseteamos el contador.*",
+   "emocion": "[confident]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "LA SOLUCIÓN",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/paquete.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "REPUESTO"
+      }
+     },
+     {
+      "arriba": {
+       "src": "imagenes/viejas.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      },
+      "abajo": {
+       "src": "imagenes/nuevas.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "DESPUÉS",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [
+     "1. Almohadillas nuevas",
+     "2. Reset del contador"
+    ],
+    "en": [
+     "nuevas",
+     "nuevas+10",
+     "nuevas+24",
+     "reseteamos"
+    ]
+   }
+  },
+  {
+   "texto": "Si solo *reseteás* el contador, la tinta vieja *sigue ahí...*",
+   "emocion": "[serious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "¡OJO!",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/viejas.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "TINTA VIEJA"
+      }
+     }
+    ],
+    "carteles": [
+     "¿Solo resetear?",
+     "La tinta sigue ahí"
+    ],
+    "en": [
+     "reseteás",
+     "sigue"
+    ]
+   }
+  },
+  {
+   "texto": "y puede terminar *goteando* en tu mesa.",
+   "emocion": "[serious]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "¡OJO!",
+    "texto": "Puede terminar / *goteando*",
+    "icono": "droplets",
+    "en": [
+     "goteando"
+    ]
+   },
+   "sinSubtitulos": true
+  },
+  {
+   "texto": "Esta *L3150* ya tiene *almohadillas nuevas.*",
+   "emocion": "[excited]",
+   "entrada": "corte",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "CASO DEL TALLER",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/frente.jpg",
+       "aspecto": 1.3333,
+       "etiqueta": "EPSON L3150"
+      },
+      "abajo": {
+       "src": "imagenes/nuevas.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ALMOHADILLAS NUEVAS",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [],
+    "en": [
+     "almohadillas"
+    ]
+   }
+  },
+  {
+   "texto": "Si a tu impresora le apareció ese *aviso,* *escribinos.*",
+   "emocion": "[excited]",
+   "entrada": "corte",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "TECNOFIX · VILLA ÁNGELA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/frente.jpg",
+       "aspecto": 1.3333
+      }
+     }
+    ],
+    "carteles": [
+     "¿Te apareció ese aviso?",
+     "Escribinos por WhatsApp",
+     "@tecno_fixva"
+    ],
+    "en": [
+     "aviso",
+     "escribinos",
+     "escribinos+25"
+    ],
+    "cartelesY": 1080
+   }
+  }
+ ],
+ "subtitulosY": 1590
+}

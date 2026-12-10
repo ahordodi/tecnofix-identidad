@@ -57,18 +57,33 @@ export const Portada: React.FC = () => {
           </div>
         );
       })}
+      {((p as { enteras?: { src: string; aspecto: number; etiqueta?: string }[] }).enteras ?? []).map((ft, k, arr) => {
+        // fotos ENTERAS (sin recorte) una al lado de la otra, con su etiqueta
+        const H = 600, gap = 30, ws = arr.map((a) => a.aspecto * H), tot = ws.reduce((a, b) => a + b, 0) + gap * (arr.length - 1);
+        const x = 540 - tot / 2 + ws.slice(0, k).reduce((a, b) => a + b + gap, 0);
+        const ult = k === arr.length - 1;
+        return (
+          <div key={"e" + k} style={{ position: "absolute", left: x, top: 700, width: ws[k], height: H }}>
+            <div style={{ position: "absolute", left: 9, top: 11, width: ws[k], height: H, background: C.borde, borderRadius: 30 }} />
+            <div style={{ position: "absolute", inset: 0, borderRadius: 30, overflow: "hidden", border: `6px solid ${C.borde}` }}>
+              <Img src={staticFile(ft.src)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            </div>
+            {ft.etiqueta && <div style={{ position: "absolute", left: 20, top: 20, background: ult ? C.acento : C.oscuro, color: ult ? C.acentoTexto : C.oscuroTexto, fontFamily: F.titulo, fontSize: 38, letterSpacing: 2, padding: "9px 24px", borderRadius: 28 }}>{ft.etiqueta}</div>}
+          </div>
+        );
+      })}
       {imagenes.length === 0 && p.icono && (
         <div style={{ position: "absolute", left: pose ? 600 : 540 - 150, top: 900 }}>
           <Baldosa size={300} icono={p.icono} brillo={0.5} />
         </div>
       )}
       {p.pegatina && (
-        <div style={{ position: "absolute", left: 620, top: (p as { fixie?: string }).fixie ? 1480 : 1160, transform: "rotate(-7deg)", zIndex: 20 }}>
+        <div style={{ position: "absolute", left: 620, top: (p as { fixie?: string }).fixie ? 1440 : 1160, transform: "rotate(-7deg)", zIndex: 20 }}>
           <div style={{ background: C.acento, color: C.acentoTexto, fontFamily: F.titulo, fontSize: 42, padding: "14px 26px 12px", borderRadius: 22, boxShadow: "0 16px 30px rgba(0,0,0,0.25)", whiteSpace: "nowrap" }}>{p.pegatina}</div>
         </div>
       )}
       {(p as { fixie?: string }).fixie && (
-        <Img src={staticFile((p as { fixie?: string }).fixie!)} style={{ position: "absolute", left: 120, top: 930, width: 1024 * 0.72, height: 1290 * 0.72 }} />
+        <Img src={staticFile((p as { fixie?: string }).fixie!)} style={{ position: "absolute", left: (p as { fixieX?: number }).fixieX ?? 120, top: (p as { fixieY?: number }).fixieY ?? 930, width: 1024 * ((p as { fixieEsc?: number }).fixieEsc ?? 0.72), height: 1290 * ((p as { fixieEsc?: number }).fixieEsc ?? 0.72) }} />
       )}
       {pose && fondoOscuro && (
         // en fondos oscuros, una luz del color de acento detrás del personaje: lo integra y no parece recortado
