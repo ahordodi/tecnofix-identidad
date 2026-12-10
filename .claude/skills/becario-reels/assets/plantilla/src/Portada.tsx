@@ -63,9 +63,12 @@ export const Portada: React.FC = () => {
         </div>
       )}
       {p.pegatina && (
-        <div style={{ position: "absolute", left: 620, top: 1160, transform: "rotate(-7deg)", zIndex: 20 }}>
+        <div style={{ position: "absolute", left: 620, top: (p as { fixie?: string }).fixie ? 1480 : 1160, transform: "rotate(-7deg)", zIndex: 20 }}>
           <div style={{ background: C.acento, color: C.acentoTexto, fontFamily: F.titulo, fontSize: 42, padding: "14px 26px 12px", borderRadius: 22, boxShadow: "0 16px 30px rgba(0,0,0,0.25)", whiteSpace: "nowrap" }}>{p.pegatina}</div>
         </div>
+      )}
+      {(p as { fixie?: string }).fixie && (
+        <Img src={staticFile((p as { fixie?: string }).fixie!)} style={{ position: "absolute", left: 120, top: 930, width: 1024 * 0.72, height: 1290 * 0.72 }} />
       )}
       {pose && fondoOscuro && (
         // en fondos oscuros, una luz del color de acento detrás del personaje: lo integra y no parece recortado
