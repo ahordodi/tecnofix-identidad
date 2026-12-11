@@ -2,6 +2,21 @@
 
 **F13 · Robusto es el modelo elegido.** Fixie se expresa con los dos sensores del visor, la cabeza, las manos y el cuerpo. Se mantienen los hombros anchos, las pantorrillas voluminosas y las botas grandes.
 
+## Catálogo ilustrado de 40 poses · v1.2
+
+Recreación de las cuatro láminas de referencia: **40 PNG transparentes individuales**, cuatro láminas y un PDF. Incluye saludos, gestos, caminata, carrera, salto, herramientas y escenas de taller.
+
+- [Catálogo y lista de poses](09_Catalogo_40_poses/README.md).
+- [PDF de cuatro páginas](09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_40_poses.pdf).
+- [Carpeta con los 40 PNG](09_Catalogo_40_poses/01_PNG).
+- Visor local: **`09_Catalogo_40_poses/VER_CATALOGO.html`**. Permite buscar, elegir fondo de vista previa y descargar cada original.
+
+![Catálogo ilustrado · P01 a P10](09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_P01_P10.png)
+
+Estas poses son imágenes completas para composición y animación por reemplazo. El rig frontal de 20 poses, sus SVG y el motor de articulaciones se conservan en sus carpetas. Los códigos P01–P40 de este catálogo pertenecen al espacio `catalogo40_ilustrado`; no sustituyen los códigos del rig anterior.
+
+## Desarrollo del rig frontal
+
 ![Fixie F13 y sus gestos](04_Poses/FIXIE_F13_poses_ilustradas.png)
 
 ## Usarlo en la PC

@@ -6,7 +6,17 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ## Fixie · Personaje F13 para animación
 
+**Nuevo: [catálogo de 40 poses ilustradas](FIXIE_F13/09_Catalogo_40_poses/README.md)** a partir de las cuatro láminas de referencia: comunicación, dirección, movimiento y taller.
+
+- [Ver las cuatro páginas en PDF](FIXIE_F13/09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_40_poses.pdf).
+- [Descargar una pose en PNG transparente](FIXIE_F13/09_Catalogo_40_poses/01_PNG).
+- Para explorar y buscar poses sin conexión, abrí **`FIXIE_F13/09_Catalogo_40_poses/VER_CATALOGO.html`** después de descargar el repositorio.
+
+![Fixie F13 · Catálogo de poses P01 a P10](FIXIE_F13/09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_P01_P10.png)
+
 El modelo elegido para el personaje es **F13 · Robusto**. Su desarrollo está en [FIXIE_F13](FIXIE_F13/README.md): manual, vistas, 12 expresiones, 20 poses, maestro SVG, 23 piezas separadas y ocho ciclos de animación con versiones transparentes.
+
+Las 40 poses nuevas son ilustraciones PNG completas. El rig SVG articulado conserva sus 20 poses y su guía de código; los dos catálogos tienen identificadores propios.
 
 - [Guía para animar por código](FIXIE_F13/08_Animacion_por_codigo/README.md): JavaScript, Python, editor JSON y ejemplos ejecutables.
 - [Manual de personaje PDF](FIXIE_F13/MANUAL_FIXIE_F13.pdf) y [Markdown editable](FIXIE_F13/MANUAL_FIXIE_F13.md).
@@ -18,7 +28,7 @@ El kit incluye un rig frontal 2D; las vistas ilustradas acompañan el desarrollo
 
 ## Abrir el proyecto en tu PC
 
-1. Iniciá sesión en GitHub con la cuenta que tiene acceso a este repositorio.
+1. Abrí este repositorio en GitHub.
 2. Arriba de esta página, elegí **Code → Download ZIP**.
 3. Descomprimí el archivo completo.
 4. Dentro de `TECNOFIX_R05`, abrí:
