@@ -1,0 +1,275 @@
+{
+ "titulo": "Limpieza de PlayStation 3 Slim: se apagaba a los 20 minutos",
+ "idioma": "es",
+ "subtitulos": "linea",
+ "personaje": false,
+ "estilo": "naranja",
+ "subtitulosY": 1590,
+ "frases": [
+  {
+   "texto": "¿Tu *Play tres* se apaga *sola* a los *veinte minutos* de juego?",
+   "emocion": "[serious]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "PLAY 3 · CASO DEL TALLER",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes12.jpg",
+       "aspecto": 0.75
+      }
+     }
+    ],
+    "carteles": [
+     "¿Se apaga sola?",
+     "A los 20 min de juego"
+    ],
+    "en": [
+     "sola",
+     "minutos"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Esta llegó así al *taller:* calentaba *muchísimo...*",
+   "emocion": "[curious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "ASÍ LLEGÓ",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes15.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      }
+     }
+    ],
+    "carteles": [
+     "Calentaba muchísimo"
+    ],
+    "en": [
+     "muchísimo"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "y tenía *polvo* y *pelusa* por todos lados.",
+   "emocion": "[curious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "ASÍ LLEGÓ",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes17.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "PELUSA"
+      }
+     }
+    ],
+    "carteles": [
+     "Polvo",
+     "Pelusa"
+    ],
+    "en": [
+     "polvo",
+     "pelusa"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "La *pasta térmica* del procesador y la gráfica estaba *reseca y cuarteada.*",
+   "emocion": "[serious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "PASTA TÉRMICA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes25.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "PROCESADOR Y GRÁFICA"
+      }
+     },
+     {
+      "arriba": {
+       "src": "imagenes/antes26.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "DISIPADOR"
+      }
+     }
+    ],
+    "carteles": [
+     "Reseca y cuarteada"
+    ],
+    "en": [
+     "gráfica",
+     "cuarteada"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "La desarmamos *completa,* limpiamos *pieza por pieza...*",
+   "emocion": "[confident]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "LIMPIEZA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/raspado.mp4",
+       "aspecto": 0.5625,
+       "etiqueta": "SACANDO LA PASTA VIEJA"
+      }
+     }
+    ],
+    "carteles": [
+     "Pieza por pieza"
+    ],
+    "en": [
+     "pieza"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "y le pusimos *pasta térmica nueva.*",
+   "emocion": "[confident]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "PASTA NUEVA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes24.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      },
+      "abajo": {
+       "src": "imagenes/despues04.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "DESPUÉS",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [
+     "Pasta térmica nueva"
+    ],
+    "en": [
+     "pasta",
+     "nueva"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Mirá el *antes...* y el *después.*",
+   "emocion": "[excited]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "ANTES / DESPUÉS",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes15.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      },
+      "abajo": {
+       "src": "imagenes/despues10.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "DESPUÉS",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [
+     "Limpia por dentro"
+    ],
+    "en": [
+     "después",
+     "después+12"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Si tu Play se *apaga* o *calienta* de más, *escribinos.*",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "TECNOFIX · VILLA ÁNGELA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/despues15.jpg",
+       "aspecto": 1.3333,
+       "etiqueta": "LISTA",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [
+     "¿Se apaga o calienta?",
+     "Escribinos por WhatsApp",
+     "@tecno_fixva"
+    ],
+    "en": [
+     "apaga",
+     "escribinos",
+     "escribinos+25"
+    ],
+    "cartelesY": 1080
+   },
+   "entrada": "corte"
+  }
+ ],
+ "portada": {
+  "etiqueta": "PLAY 3",
+  "lineas": [
+   "¿SE APAGA",
+   "*SOLA?*"
+  ],
+  "pegatina": "TECNOFIX",
+  "enteras": [
+   {
+    "src": "imagenes/antes25.jpg",
+    "aspecto": 0.75,
+    "etiqueta": "ANTES"
+   },
+   {
+    "src": "imagenes/despues04.jpg",
+    "aspecto": 0.75,
+    "etiqueta": "DESPUÉS"
+   }
+  ],
+  "fixie": "fixie/0712.png",
+  "fixieX": -30,
+  "fixieY": 1330,
+  "fixieEsc": 0.5
+ }
+}

@@ -8,7 +8,7 @@
 // Foto = { src, aspecto, etiqueta?, tono?: "antes" | "despues" }.
 // Momentos: para cada par entra «abajo» (y desde el segundo par, también entra el par); después, uno por cartel.
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, spring, staticFile, useCurrentFrame } from "remotion";
 import { C } from "../motor/actual";
 import { FPS } from "../motor/constantes";
 import { F } from "../motor/estilos";
@@ -59,7 +59,9 @@ const Panel: React.FC<{ foto: Foto; r: Rect; f: number; t0: number; t1: number; 
     <div style={{ position: "absolute", left: r.x, top: r.y, width: r.w, height: r.h, transform: `scale(${s})`, clipPath: `inset(${(1 - entra) * 100}% 0 0 0)` }}>
       <div style={{ position: "absolute", left: 9, top: 11, width: r.w, height: r.h, background: C.borde, borderRadius: 30 }} />
       <div style={{ position: "absolute", inset: 0, borderRadius: 30, overflow: "hidden", border: `6px solid ${C.borde}` }}>
-        <Img src={staticFile(foto.src)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+        {/\.(mp4|webm|mov)$/i.test(foto.src)
+          ? <OffthreadVideo src={staticFile(foto.src)} muted style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+          : <Img src={staticFile(foto.src)} style={{ width: "100%", height: "100%", objectFit: "contain" }} />}
       </div>
       {foto.etiqueta && (
         <div style={{ position: "absolute", left: 20, top: 20, transform: `scale(${pill})`, transformOrigin: "left center", background: despues ? C.acento : C.oscuro, color: despues ? C.acentoTexto : C.oscuroTexto, fontFamily: F.titulo, fontSize: 36, letterSpacing: 2, padding: "9px 24px", borderRadius: 28, whiteSpace: "nowrap" }}>{foto.etiqueta}</div>
