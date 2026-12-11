@@ -2,6 +2,18 @@
 
 **F13 · Robusto es el modelo elegido.** Fixie se expresa con los dos sensores del visor, la cabeza, las manos y el cuerpo. Se mantienen los hombros anchos, las pantorrillas voluminosas y las botas grandes.
 
+## Movimiento dinámico · v1.3
+
+El [rig dinámico](10_Rig_Dinamico/README.md) suma diez acciones con cambios de peso, apoyos calculados, movimientos desfasados de cuerpo, cabeza y muñecas, pasos en el lugar y un salto con amortiguación.
+
+Abrí **`ABRIR_FIXIE.html`** para usar el estudio actualizado. Permite ajustar amplitud y velocidad, comparar con las acciones anteriores y exportar cuadros PNG transparentes o SVG editables.
+
+![Comparación del movimiento anterior y el nuevo](10_Rig_Dinamico/COMPARACION_RIG_F13.gif)
+
+- [Guía del rig dinámico y ejemplos de código](10_Rig_Dinamico/GUIA_RIG_DINAMICO.md).
+- [Videos de las acciones nuevas](10_Rig_Dinamico/01_Videos).
+- [Motor JavaScript de apoyos y movimiento](10_Rig_Dinamico/fixie-dynamics.js).
+
 ## Catálogo ilustrado de 40 poses · v1.2
 
 Recreación de las cuatro láminas de referencia: **40 PNG transparentes individuales**, cuatro láminas y un PDF. Incluye saludos, gestos, caminata, carrera, salto, herramientas y escenas de taller.
@@ -21,7 +33,7 @@ Estas poses son imágenes completas para composición y animación por reemplazo
 
 ## Usarlo en la PC
 
-Descargá el repositorio completo, descomprimilo y abrí **[ABRIR_FIXIE.html](ABRIR_FIXIE.html)** con doble clic. El visor permite cambiar expresiones, poses, reproducir ocho ciclos y descargar PNG transparentes. Funciona sin conexión y no necesita Python.
+Descargá el repositorio completo, descomprimilo y abrí **[ABRIR_FIXIE.html](ABRIR_FIXIE.html)** con doble clic. El visor permite cambiar expresiones y poses, reproducir las acciones clásicas y dinámicas y descargar PNG transparentes o SVG editables. Funciona sin conexión y no necesita Python.
 
 GitHub muestra el código del HTML; para usarlo hay que descargarlo junto al proyecto y abrirlo localmente.
 
@@ -49,7 +61,7 @@ Los **MP4** tienen fondo marfil. Los **WebM VP9 y las secuencias PNG ZIP** conse
 
 El maestro es la adaptación técnica frontal de la referencia F13. Se conservaron las proporciones del cuerpo al preparar el rig; las piezas rígidas mantienen su geometría entre poses. Las manos y los sensores tienen estados intercambiables. La lámina ilustrada conserva el acabado de referencia; el vector usa superficies planas para producción 2D.
 
-El rig usa articulaciones jerárquicas y pivotes. No incluye IK, caminata, archivo de After Effects/Live2D ni una malla 3D. Las vistas ilustradas orientan el desarrollo de otros ángulos; el visor no genera una rotación 3D.
+El rig usa articulaciones jerárquicas y pivotes. La ampliación de la carpeta 10 agrega IK de piernas, pasos frontales en el lugar y un salto corto. Las vistas ilustradas orientan el desarrollo de otros ángulos; el visor no genera una rotación 3D. El paquete no incluye un archivo de After Effects/Live2D ni una malla 3D.
 
 ## Regenerar — opcional
 

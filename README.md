@@ -6,6 +6,10 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ## Fixie · Personaje F13 para animación
 
+**Nuevo: [rig dinámico de cuerpo completo · v1.3](FIXIE_F13/10_Rig_Dinamico/README.md)**. Diez acciones con cambios de peso, rodillas y tobillos que sostienen los apoyos, tiempos propios para cabeza y muñecas, pasos y un salto corto. Abrí `FIXIE_F13/ABRIR_FIXIE.html` para probarlas y compararlas con la versión anterior.
+
+![Comparación del movimiento de Fixie F13](FIXIE_F13/10_Rig_Dinamico/COMPARACION_RIG_F13.gif)
+
 **Nuevo: [catálogo de 40 poses ilustradas](FIXIE_F13/09_Catalogo_40_poses/README.md)** a partir de las cuatro láminas de referencia: comunicación, dirección, movimiento y taller.
 
 - [Ver las cuatro páginas en PDF](FIXIE_F13/09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_40_poses.pdf).
@@ -25,6 +29,8 @@ Las 40 poses nuevas son ilustraciones PNG completas. El rig SVG articulado conse
 - [Poses ilustradas de Fixie](FIXIE_F13/04_Poses/FIXIE_F13_poses_ilustradas.png).
 
 El kit incluye un rig frontal 2D; las vistas ilustradas acompañan el desarrollo de otros ángulos y de un futuro modelo 3D.
+
+La ampliación dinámica conserva los veinte presets originales y agrega las acciones D01–D10, con apoyos por IK y su propia [guía de movimiento](FIXIE_F13/10_Rig_Dinamico/GUIA_RIG_DINAMICO.md).
 
 ## Abrir el proyecto en tu PC
 

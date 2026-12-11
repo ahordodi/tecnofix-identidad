@@ -2,6 +2,8 @@
 
 **TECNOFIX · Versión 1.1 · 14 de noviembre de 2026**
 
+La ampliación [Rig dinámico v1.3](../10_Rig_Dinamico/GUIA_RIG_DINAMICO.md) agrega actuación de cuerpo completo, IK de piernas, pasos y un salto. Esta guía describe el motor y el formato clásicos; el estudio principal conserva esa API y suma los controles nuevos.
+
 Esta guía permite animar el F13 corregido con JavaScript o Python. Incluye 20 poses, 12 expresiones y ocho acciones. El motor mueve las piezas originales del rig; no vuelve a dibujar el robot en cada cuadro. El maestro, las carcasas, las pantorrillas y las botas conservan la geometría de la versión corregida.
 
 El sistema es frontal y 2D. Sirve para gestos, explicaciones, saludos, miradas, pausas y secuencias para publicaciones. Los archivos de identidad y las vistas están en el manual de personaje; acá se explica cómo programar su actuación.

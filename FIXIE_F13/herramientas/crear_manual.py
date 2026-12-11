@@ -33,9 +33,9 @@ class ManualDoc(BaseDocTemplate):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--source',type=Path,default=BASE/'MANUAL_FIXIE_F13.md');parser.add_argument('--output',type=Path,default=BASE/'MANUAL_FIXIE_F13.pdf');parser.add_argument('--guide',action='store_true');args=parser.parse_args()
-    version='1.1';date='14.11.2026'
-    document_title='Guía de animación por código' if args.guide else 'Manual de personaje y animación'
+    parser=argparse.ArgumentParser();parser.add_argument('--source',type=Path,default=BASE/'MANUAL_FIXIE_F13.md');parser.add_argument('--output',type=Path,default=BASE/'MANUAL_FIXIE_F13.pdf');parser.add_argument('--guide',action='store_true');parser.add_argument('--dynamic',action='store_true');args=parser.parse_args()
+    version='1.3' if args.dynamic else '1.1';date='11.12.2026' if args.dynamic else '14.11.2026'
+    document_title='Guía de movimiento dinámico' if args.dynamic else ('Guía de animación por código' if args.guide else 'Manual de personaje y animación')
     pdfmetrics.registerFont(TTFont('Fixie',str(FONT_DIR/'SpaceGrotesk-400.ttf')))
     pdfmetrics.registerFont(TTFont('FixieBold',str(FONT_DIR/'SpaceGrotesk-700.ttf')))
     pdfmetrics.registerFontFamily('Fixie',normal='Fixie',bold='FixieBold',italic='Fixie',boldItalic='FixieBold')
@@ -56,9 +56,10 @@ def main():
     doc.addPageTemplates(PageTemplate(id='normal',frames=[frame],onPage=page_design))
     cover_title=ParagraphStyle('CoverTitle',parent=chapter,fontSize=48,leading=52,spaceAfter=12)
     cover_sub=ParagraphStyle('CoverSub',parent=body,fontSize=21,leading=27,spaceAfter=18)
-    story=[Spacer(1,17),Paragraph('FIXIE F13',cover_title),Paragraph('Guía de animación<br/>por código' if args.guide else 'Manual de personaje<br/>y animación',cover_sub)]
-    image=Image(str(BASE/'01_Referencia/FIXIE_F13_referencia_frontal.png'));k=min(330/image.imageHeight,310/image.imageWidth);image.drawWidth=image.imageWidth*k;image.drawHeight=image.imageHeight*k;image.hAlign='CENTER';story.append(image)
-    description='JavaScript, Python, poses, controles, keyframes, curvas, secuencias y exportación de video.' if args.guide else 'Identidad, proporciones, expresiones con ojos y cuerpo, poses, rig frontal, ciclos y guía de producción.'
+    subtitle='Guía de movimiento<br/>dinámico' if args.dynamic else ('Guía de animación<br/>por código' if args.guide else 'Manual de personaje<br/>y animación')
+    story=[Spacer(1,17),Paragraph('FIXIE F13',cover_title),Paragraph(subtitle,cover_sub)]
+    image=Image(str(BASE/('10_Rig_Dinamico/02_Cuadros/D02_saludo.png' if args.dynamic else '01_Referencia/FIXIE_F13_referencia_frontal.png')));k=min(330/image.imageHeight,310/image.imageWidth);image.drawWidth=image.imageWidth*k;image.drawHeight=image.imageHeight*k;image.hAlign='CENTER';story.append(image)
+    description='JavaScript, apoyos por IK, diez acciones de cuerpo completo, tiempos por articulación, transiciones y exportación de video.' if args.dynamic else ('JavaScript, Python, poses, controles, keyframes, curvas, secuencias y exportación de video.' if args.guide else 'Identidad, proporciones, expresiones con ojos y cuerpo, poses, rig frontal, ciclos y guía de producción.')
     story.extend([Spacer(1,20),Paragraph('El compañero técnico de TECNOFIX',ParagraphStyle('CoverClaim',parent=body,fontName='FixieBold',fontSize=16,leading=21)),Paragraph(description,body),Paragraph(f'Modelo elegido: F13 · Robusto<br/>Paquete de animación 2D · Versión {version}',body),PageBreak()])
     lines=args.source.read_text(encoding='utf-8').splitlines()
     start=next(i for i,line in enumerate(lines) if line.startswith('## '));i=start;first=True

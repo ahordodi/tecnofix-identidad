@@ -41,6 +41,16 @@ window.FIXIE={engine:rig,data:DATA,setPose,setExpression,renderAt,getSvg:()=>rig
 
 
 def main():
+    dynamic=BASE/'10_Rig_Dinamico/herramientas/construir_rig.py'
+    if dynamic.exists():
+        import importlib.util
+        import sys
+        sys.path.insert(0,str(dynamic.parent))
+        spec=importlib.util.spec_from_file_location('fixie_dynamic_builder',dynamic)
+        module=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.build_viewer()
+        return
     data=json.loads((BASE/'07_Produccion/controles.json').read_text(encoding='utf-8'))
     doc=TEMPLATE.replace('__SVG__',build()).replace('__DATA__',json.dumps(data,ensure_ascii=False).replace('</','<\\/')).replace('__ENGINE__',(BASE/'08_Animacion_por_codigo/fixie-engine.js').read_text(encoding='utf-8'))
     (BASE/'ABRIR_FIXIE.html').write_text(doc,encoding='utf-8')

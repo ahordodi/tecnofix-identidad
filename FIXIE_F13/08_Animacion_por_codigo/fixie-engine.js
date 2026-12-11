@@ -1,4 +1,4 @@
-/* Fixie F13 · Motor 2D determinista v1.1.0. Sin dependencias. */
+/* Fixie F13 · Motor 2D determinista v1.1.1. Sin dependencias. */
 (function (global, factory) {
   'use strict';
   const api = factory();
@@ -110,7 +110,7 @@
       for (const [id, clip] of Object.entries(data.animations)) this.clips.set(id, normalizeClip(clip, data));
       this.state = {params: {...data.default}, expression: 'E01', hands: {R: 'relaxed', L: 'relaxed'}};
       this.playing = false; this.time = 0; this.onFrame = null; this._active = null; this._finish = null;
-      this._raf = 0; this._blinkRaf = 0; this._manualBlink = 0; this._hands = {R: null, L: null};
+      this._raf = 0; this._blinkRaf = 0; this._manualBlink = 0; this._hands = {R: null, L: null}; this._expression = null;
       svg.__fixieController = this; this.render();
     }
     node(id) {const element = this.nodes.get(id); if (!element) throw new Error('Falta pieza del rig: ' + id); return element;}
@@ -146,6 +146,8 @@
     setExpression(id) {return this.setState({...this.state, expression: id});}
     setHands(hands) {return this.setState({...this.state, hands: {...this.state.hands, ...hands}});}
     lookAt(x, y) {return this.setControls({gaze_x: x, gaze_y: y});}
+    // Punto de extensión del muestreo. Las acciones v1.1 conservan su cálculo.
+    _sampleClip(clip, time) {return sampleNormalized(clip, time, this.data);}
     render() {
       const p = this.state.params;
       for (const [key, id] of Object.entries(joints)) {
@@ -154,10 +156,11 @@
       }
       const origin = this.data.root_origin || [97, 75];
       this.node('fixie_root').setAttribute('transform', `translate(${origin[0]+p.root_x} ${origin[1]+p.root_y})`);
-      this.data.expressions[this.state.expression].eyes.forEach((eye, i) => {
+      if (this._expression !== this.state.expression) this.data.expressions[this.state.expression].eyes.forEach((eye, i) => {
         const element = this.node('eye_' + (i === 0 ? 'R' : 'L'));
         element.innerHTML = eyeMarkup(eye); element.setAttribute('transform', `rotate(${eye.rot} ${eye.cx} ${eye.cy})`);
       });
+      this._expression = this.state.expression;
       this.node('eyes_gaze').setAttribute('transform', `translate(${p.gaze_x} ${p.gaze_y})`);
       this.node('eyes_blink').setAttribute('transform', `translate(0 44.7) scale(1 ${Math.max(.025,1-Math.max(p.blink,this._manualBlink))}) translate(0 -44.7)`);
       for (const side of ['R', 'L']) if (this._hands[side] !== this.state.hands[side]) {
@@ -169,7 +172,7 @@
     renderAt(ref, time) {
       const clip = this._resolve(ref); number(time, 'tiempo'); this.pause(); this._cancelBlink();
       this._active = clip; this.time = Math.max(0, Math.min(time, clip.seconds));
-      this.state = sampleNormalized(clip, this.time, this.data); return this.render();
+      this.state = this._sampleClip(clip, this.time); return this.render();
     }
     seek(time) {if (!this._active) throw new Error('Elegí una acción antes de seek'); return this.renderAt(this._active, time);}
     play(ref = this._active, {loop = true, speed = 1} = {}) {
@@ -181,7 +184,7 @@
         if (!this.playing) return;
         const elapsed = offset + (now - start) / 1000 * speed;
         this.time = loop ? elapsed % clip.seconds : Math.min(elapsed, clip.seconds);
-        this.state = sampleNormalized(clip, this.time, this.data);
+        this.state = this._sampleClip(clip, this.time);
         if (!loop && elapsed >= clip.seconds) {
           this.playing = false; this._raf = 0; this.render();
           if (this._finish) {const resolve = this._finish; this._finish = null; resolve({finished: true});}
@@ -229,5 +232,5 @@
     }
     destroy() {this.pause(); this._cancelBlink(); this.onFrame = null; delete this.svg.__fixieController;}
   }
-  return {version: '1.1.0', createController: (svg, data) => new Controller(svg, data), Controller, normalizeClip, sampleClip, validateControls, easing: curves};
+  return {version: '1.1.1', createController: (svg, data) => new Controller(svg, data), Controller, normalizeClip, sampleClip, validateControls, easing: curves};
 });

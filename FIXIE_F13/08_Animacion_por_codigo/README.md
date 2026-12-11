@@ -2,6 +2,7 @@
 
 **20 poses, 12 expresiones y ocho acciones**, con el mismo maestro corregido del F13.
 
+La ampliación [Rig dinámico v1.3](../10_Rig_Dinamico/README.md) agrega diez acciones de cuerpo completo, apoyos de pies por IK y transiciones. El visor principal `ABRIR_FIXIE.html` usa esa ampliación; estos ejemplos y su formato JSON clásico conservan sus controles.
 Abrí [ejemplos/01_basico.html](ejemplos/01_basico.html) en tu PC después de descargar el repositorio. Funciona sin conexión. En GitHub se ve el código del HTML; la vista interactiva se usa localmente.
 
 - [Guía completa en PDF](GUIA_ANIMACION_POR_CODIGO.pdf).
@@ -27,4 +28,4 @@ rig.renderAt('A06', 1.2);
 
 Los métodos de pose y controles detienen la reproducción. Para que un gesto cambie durante una acción, escribirlo en su JSON. El motor conserva la geometría de las piezas rígidas y trabaja por giros, desplazamientos y reemplazos de ojos/manos.
 
-El rig es 2D frontal y no incluye IK ni un ciclo de caminata. Las ocho acciones entregadas son gestos con pies plantados. JavaScript y Python calculan los mismos estados con los mismos tiempos y curvas.
+Esta biblioteca base es frontal 2D y sus ocho acciones son gestos con pies plantados. JavaScript y Python calculan los mismos estados con los mismos tiempos y curvas. La IK y los pasos en el lugar se implementan en la ampliación JavaScript de la carpeta 10, que conserva la API clásica y la geometría del SVG.
