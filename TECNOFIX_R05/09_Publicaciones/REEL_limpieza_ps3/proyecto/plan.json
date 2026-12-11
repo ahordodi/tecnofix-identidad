@@ -1,5 +1,5 @@
 {
- "titulo": "Limpieza de PlayStation 3 Slim: se apagaba a los 20 minutos",
+ "titulo": "Limpieza de PlayStation 3 Slim (versión larga)",
  "idioma": "es",
  "subtitulos": "linea",
  "personaje": false,
@@ -35,7 +35,7 @@
    "entrada": "corte"
   },
   {
-   "texto": "Esta llegó así al *taller:* calentaba *muchísimo...*",
+   "texto": "Esta llegó así al *taller.* Calentaba *muchísimo...* y se apagaba en *plena partida.*",
    "emocion": "[curious]",
    "escena": {
     "tipo": "propia",
@@ -52,22 +52,50 @@
      }
     ],
     "carteles": [
-     "Calentaba muchísimo"
+     "Calentaba muchísimo",
+     "Se apagaba jugando"
     ],
     "en": [
-     "muchísimo"
+     "Calentaba+10",
+     "apagaba"
     ]
    },
    "entrada": "corte"
   },
   {
-   "texto": "y tenía *polvo* y *pelusa* por todos lados.",
+   "texto": "Al abrirla, encontramos *polvo* en el *ventilador...*",
    "emocion": "[curious]",
    "escena": {
     "tipo": "propia",
     "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "titulo": "ASÍ LLEGÓ",
+    "titulo": "POR DENTRO",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes19.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "VENTILADOR"
+      }
+     }
+    ],
+    "carteles": [
+     "Polvo"
+    ],
+    "en": [
+     "polvo"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "y *pelusa* acumulada al lado de las *rejillas.*",
+   "emocion": "[serious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "POR DENTRO",
     "pares": [
      {
       "arriba": {
@@ -78,18 +106,44 @@
      }
     ],
     "carteles": [
-     "Polvo",
-     "Pelusa"
+     "Pelusa acumulada"
     ],
     "en": [
-     "polvo",
      "pelusa"
     ]
    },
    "entrada": "corte"
   },
   {
-   "texto": "La *pasta térmica* del procesador y la gráfica estaba *reseca y cuarteada.*",
+   "texto": "Ese polvo tapa la *salida de aire...* y el calor se queda *adentro.*",
+   "emocion": "[serious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "POR DENTRO",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes14.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      }
+     }
+    ],
+    "carteles": [
+     "Tapa la salida de aire",
+     "El calor queda adentro"
+    ],
+    "en": [
+     "salida",
+     "adentro"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Y debajo del disipador, la *pasta térmica* estaba *reseca y cuarteada.*",
    "emocion": "[serious]",
    "escena": {
     "tipo": "propia",
@@ -101,9 +155,28 @@
       "arriba": {
        "src": "imagenes/antes25.jpg",
        "aspecto": 0.75,
-       "etiqueta": "PROCESADOR Y GRÁFICA"
+       "etiqueta": "PASTA VIEJA"
       }
-     },
+     }
+    ],
+    "carteles": [
+     "Reseca y cuarteada"
+    ],
+    "en": [
+     "reseca"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Así, el calor del *procesador* y la *gráfica* ya no pasa bien al *disipador.*",
+   "emocion": "[curious]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "PASTA TÉRMICA",
+    "pares": [
      {
       "arriba": {
        "src": "imagenes/antes26.jpg",
@@ -113,17 +186,16 @@
      }
     ],
     "carteles": [
-     "Reseca y cuarteada"
+     "El calor no pasa bien"
     ],
     "en": [
-     "gráfica",
-     "cuarteada"
+     "pasa"
     ]
    },
    "entrada": "corte"
   },
   {
-   "texto": "La desarmamos *completa,* limpiamos *pieza por pieza...*",
+   "texto": "Sacamos la *pasta vieja* con cuidado...",
    "emocion": "[confident]",
    "escena": {
     "tipo": "propia",
@@ -139,23 +211,92 @@
       }
      }
     ],
+    "carteles": [],
+    "en": []
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "limpiamos *todo por dentro,* desarmamos la *fuente...* y lubricamos el *ventilador.*",
+   "emocion": "[confident]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "LIMPIEZA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/despues01.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "FUENTE"
+      }
+     },
+     {
+      "arriba": {
+       "src": "imagenes/despues07.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "VENTILADOR",
+       "tono": "despues"
+      }
+     }
+    ],
     "carteles": [
-     "Pieza por pieza"
+     "Ventilador lubricado"
     ],
     "en": [
-     "pieza"
+     "lubricamos",
+     "ventilador"
     ]
    },
    "entrada": "corte"
   },
   {
-   "texto": "y le pusimos *pasta térmica nueva.*",
+   "texto": "Y le pusimos *pasta térmica nueva.*",
    "emocion": "[confident]",
    "escena": {
     "tipo": "propia",
     "nombre": "AntesDespues",
     "pantallaCompleta": true,
     "titulo": "PASTA NUEVA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/despues02.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "PASTA NUEVA",
+       "tono": "despues"
+      }
+     }
+    ],
+    "carteles": [],
+    "en": []
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Ahora sí, mirá el *antes* y el *después.*",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "CASO DEL TALLER",
+    "texto": "Antes / *y después*",
+    "icono": "sparkles",
+    "en": [
+     "después"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "La *placa:* antes... y *después.*",
+   "emocion": "[excited]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "LA PLACA",
     "pares": [
      {
       "arriba": {
@@ -168,27 +309,58 @@
        "aspecto": 0.75,
        "etiqueta": "DESPUÉS",
        "tono": "despues"
-      }
+      },
+      "ampliar": true
      }
     ],
-    "carteles": [
-     "Pasta térmica nueva"
-    ],
+    "carteles": [],
     "en": [
-     "pasta",
-     "nueva"
+     "antes+6",
+     "después+8"
     ]
    },
    "entrada": "corte"
   },
   {
-   "texto": "Mirá el *antes...* y el *después.*",
+   "texto": "El *disipador:* antes... y *después.*",
    "emocion": "[excited]",
    "escena": {
     "tipo": "propia",
     "nombre": "AntesDespues",
     "pantallaCompleta": true,
-    "titulo": "ANTES / DESPUÉS",
+    "titulo": "EL DISIPADOR",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes26.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      },
+      "abajo": {
+       "src": "imagenes/despues06.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "DESPUÉS",
+       "tono": "despues"
+      },
+      "ampliar": true
+     }
+    ],
+    "carteles": [],
+    "en": [
+     "antes+6",
+     "después+8"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Por *dentro:* antes... y *después.*",
+   "emocion": "[excited]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "POR DENTRO",
     "pares": [
      {
       "arriba": {
@@ -201,16 +373,43 @@
        "aspecto": 0.75,
        "etiqueta": "DESPUÉS",
        "tono": "despues"
+      },
+      "ampliar": true
+     }
+    ],
+    "carteles": [],
+    "en": [
+     "antes+6",
+     "después+8"
+    ]
+   },
+   "entrada": "corte"
+  },
+  {
+   "texto": "Y lista para *volver a jugar.*",
+   "emocion": "[excited]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "PROBADA Y LISTA",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/despues15.jpg",
+       "aspecto": 1.3333,
+       "etiqueta": "LISTA",
+       "tono": "despues"
       }
      }
     ],
     "carteles": [
-     "Limpia por dentro"
+     "Probada jugando"
     ],
     "en": [
-     "después",
-     "después+12"
-    ]
+     "jugar"
+    ],
+    "cartelesY": 1150
    },
    "entrada": "corte"
   },
@@ -227,9 +426,7 @@
      {
       "arriba": {
        "src": "imagenes/despues15.jpg",
-       "aspecto": 1.3333,
-       "etiqueta": "LISTA",
-       "tono": "despues"
+       "aspecto": 1.3333
       }
      }
     ],

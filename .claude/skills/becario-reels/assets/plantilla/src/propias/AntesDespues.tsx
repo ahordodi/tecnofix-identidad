@@ -6,7 +6,8 @@
 // La foto de arriba empieza sola y grande; cuando entra la de abajo, se achica y le hace lugar.
 // Props: titulo?, pares: [{ arriba: Foto, abajo?: Foto }], carteles?: string[], cartelesY?: number.
 // Foto = { src, aspecto, etiqueta?, tono?: "antes" | "despues" }.
-// Momentos: para cada par entra «abajo» (y desde el segundo par, también entra el par); después, uno por cartel.
+// Momentos: para cada par entra «abajo» (y desde el segundo par, también entra el par); con «ampliar», uno más en que
+// la foto de abajo (el DESPUÉS) crece hasta ocupar todo el lugar y la de arriba se va; después, uno por cartel.
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, spring, staticFile, useCurrentFrame } from "remotion";
 import { C } from "../motor/actual";
@@ -15,7 +16,7 @@ import { F } from "../motor/estilos";
 import type { DefEscena, PropsEscena } from "../tipos";
 
 type Foto = { src: string; aspecto: number; etiqueta?: string; tono?: "antes" | "despues" };
-type Par = { arriba: Foto; abajo?: Foto };
+type Par = { arriba: Foto; abajo?: Foto; ampliar?: boolean };
 type Rect = { x: number; y: number; w: number; h: number };
 const AREA = { x: 40, y: 290, w: 1000, h: 1216 };
 const GAP = 24;
@@ -23,7 +24,7 @@ const GAP = 24;
 const momentosDe = (q: Record<string, unknown>) => {
   const pares = (q.pares as Par[]) ?? [];
   let n = 0;
-  pares.forEach((p, k) => { if (k > 0) n++; if (p.abajo) n++; });
+  pares.forEach((p, k) => { if (k > 0) n++; if (p.abajo) n++; if (p.abajo && p.ampliar) n++; });
   return n + (((q.carteles as string[]) ?? []).length);
 };
 
@@ -76,12 +77,13 @@ const AntesDespues: React.FC<PropsEscena> = ({ p, b, dur }) => {
   const pares = (q.pares as Par[]) ?? [];
   const carteles = (q.carteles as string[]) ?? [];
   const cartelesY = typeof q.cartelesY === "number" ? (q.cartelesY as number) : null;
-  const ins: { par: number; abajo: number | null }[] = [];
+  const ins: { par: number; abajo: number | null; zoom: number | null }[] = [];
   let m = 0;
   pares.forEach((pr, k) => {
     const par = k === 0 ? 0 : b[m++] ?? 0;
     const abajo = pr.abajo ? b[m++] ?? par + 30 : null;
-    ins.push({ par, abajo });
+    const zoom = pr.abajo && pr.ampliar ? b[m++] ?? (abajo as number) + 45 : null;
+    ins.push({ par, abajo, zoom });
   });
   const tc = carteles.map((_, i) => b[m + i] ?? 9999);
   const k = ins.reduce((acc, it, i) => (f >= it.par ? i : acc), 0);
@@ -95,6 +97,10 @@ const AntesDespues: React.FC<PropsEscena> = ({ p, b, dur }) => {
   const kA = interpolate(f, [ta, ta + 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
   const rArriba = rSola && geo ? mezcla(rSola, geo[0], kA) : rSola;
   const entraAbajo = interpolate(f, [ta + 4, ta + 18], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // ampliar: el DESPUÉS pasa de su lugar en la pareja a ocupar toda el área (entero, sin recorte)
+  const tz = ins[k]?.zoom ?? 1e9;
+  const kZ = interpolate(f, [tz, tz + 16], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  const rAbajo = pr?.abajo && geo ? mezcla(geo[1], sola(pr.abajo.aspecto, false), kZ) : null;
 
   // carteles: debajo de las fotos si queda lugar; si no, encima de la foto de arriba
   const bajo = geo && geo[2] === "lado" ? geo[0].y + geo[0].h + 40 : null;
@@ -108,8 +114,8 @@ const AntesDespues: React.FC<PropsEscena> = ({ p, b, dur }) => {
         </div>
       ) : null}
       <div style={{ position: "absolute", inset: 0, opacity: cambio, transform: `translateX(${(1 - cambio) * 80}px)` }}>
-        {pr && rArriba && <Panel foto={pr.arriba} r={rArriba} f={f} t0={ins[k].par} t1={t1} entra={1} />}
-        {pr?.abajo && geo && f >= ta && <Panel foto={pr.abajo} r={geo[1]} f={f} t0={ta} t1={t1} entra={entraAbajo} />}
+        {pr && rArriba && kZ < 1 && <div style={{ opacity: 1 - kZ }}><Panel foto={pr.arriba} r={rArriba} f={f} t0={ins[k].par} t1={t1} entra={1} /></div>}
+        {pr?.abajo && rAbajo && f >= ta && <Panel foto={pr.abajo} r={rAbajo} f={f} t0={ta} t1={t1} entra={entraAbajo} />}
       </div>
       <div style={{ position: "absolute", left: 50, right: 50, top: yC, display: "flex", flexDirection: "column", alignItems: centrar ? "center" : "flex-end", gap: 16 }}>
         {carteles.map((c, i) => {

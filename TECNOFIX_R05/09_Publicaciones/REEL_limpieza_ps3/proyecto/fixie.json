@@ -1,3 +1,4 @@
-{"cuadros":758,"tramos":[
- {"desde":492,"hasta":621,"x":775,"y":1125,"esc":0.32,"lado":"der"},
- {"desde":633,"hasta":758,"x":335,"y":1390,"esc":0.4,"lado":"abajo"}]}
+{"cuadros":1793,"tramos":[
+ {"desde":1125,"hasta":1211,"x":233,"y":1000,"esc":0.6,"lado":"abajo"},
+ {"desde":1598,"hasta":1656,"x":760,"y":1150,"esc":0.3,"lado":"der"},
+ {"desde":1660,"hasta":1793,"x":335,"y":1390,"esc":0.4,"lado":"abajo"}]}

@@ -1,6 +1,16 @@
 [serious] ¿Tu Play tres se apaga sola a los veinte minutos de juego?
-[curious] Esta llegó así al taller: calentaba muchísimo... y tenía polvo y pelusa por todos lados.
-[serious] La pasta térmica del procesador y la gráfica estaba reseca y cuarteada.
-[confident] La desarmamos completa, limpiamos pieza por pieza... y le pusimos pasta térmica nueva.
-[excited] Mirá el antes... y el después.
+[curious] Esta llegó así al taller. Calentaba muchísimo... y se apagaba en plena partida.
+[curious] Al abrirla, encontramos polvo en el ventilador...
+[serious] y pelusa acumulada al lado de las rejillas.
+[serious] Ese polvo tapa la salida de aire... y el calor se queda adentro.
+[serious] Y debajo del disipador, la pasta térmica estaba reseca y cuarteada.
+[curious] Así, el calor del procesador y la gráfica ya no pasa bien al disipador.
+[confident] Sacamos la pasta vieja con cuidado...
+[confident] limpiamos todo por dentro, desarmamos la fuente... y lubricamos el ventilador.
+[confident] Y le pusimos pasta térmica nueva.
+[excited] Ahora sí, mirá el antes y el después.
+[excited] La placa: antes... y después.
+[excited] El disipador: antes... y después.
+[excited] Por dentro: antes... y después.
+[excited] Y lista para volver a jugar.
 [excited] Si tu Play se apaga o calienta de más, escribinos.

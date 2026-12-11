@@ -1,0 +1,11 @@
+{
+ "pausas_agregadas_tras_frase": {
+  "8": 1.0,
+  "9": 0.6,
+  "10": 0.5,
+  "12": 1.5,
+  "13": 1.5,
+  "14": 1.5
+ },
+ "nota": "segundos de silencio insertados en voz.wav tras alinear (frases numeradas desde 1) para que cada antes/después se vea con calma"
+}
