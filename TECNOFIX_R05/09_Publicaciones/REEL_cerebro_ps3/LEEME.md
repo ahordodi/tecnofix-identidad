@@ -6,7 +6,7 @@ Versión 2: el gancho aclara que la Play 3 es japonesa (Sony, Tokio) y el cierre
 Fixie entra animado en el cierre (salta y levanta el pulgar: clips P25 y P27 del esqueleto maestro).
 
 - **Video:** `TECNOFIX_REEL_cerebro_ps3.mp4`: 46 s, 1080×1920, 30 fps, −14 LUFS, audio a 48 kHz.
-- **Portada:** `TECNOFIX_REEL_cerebro_ps3_portada.png` (cuadro del gancho: «La Play 3 es japonesa.», Japón pintado, la consola y «¿TEXAS?»).
+- **Portada:** `TECNOFIX_REEL_cerebro_ps3_portada.png` (cuadro del gancho: «La Play 3 es japonesa.», Japón pintado, la consola y «¡TEXAS!»).
 - **Voz:** Vihan (ElevenLabs, eleven_v4), texto en `proyecto/voz_texto.txt` (con «Play tres» e «I B M» escritos para la voz).
   Alineada con `alinear.py` de becario-reels (`--motor asr --cola 1.5`): `proyecto/tiempos.json`.
 - **Música:** *Electro Hip Hop Beat*, de Seth_Makes_Sounds (Freesound 719540, CC0), en `13_Sonidos/musica/hiphop/`,

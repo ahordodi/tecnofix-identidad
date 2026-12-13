@@ -202,9 +202,9 @@ def build():
     els += [
         E("piece", 3, name="consola", ll=TOK, dx=-60, dy=420, ang=-4, until=e1 + 16),
         E("fig", cue(0, "sony", -2), ll=TOK, dx=170, dy=40, text="SONY · TOKIO", size=30, until=e1),
-        E("note", cue(0, "cerebro", -4), x=760, y=1120, text="¿y el\ncerebro?", size=64, ang=-6, until=e1),
+        E("note", cue(0, "cerebro", -4), x=720, y=1120, text="pero el\ncerebro...", size=64, ang=-6, until=e1),
         E("sheet", cue(0, "texas", -12), x=540, y=1460, w=820, h=210, seed=31, ang=1.2, until=e1 + 16),
-        E("ransom", cue(0, "texas", -8), x=540, y=1460, text="¿TEXAS?", size=140, seed=5, every=2, until=e1 + 16),
+        E("ransom", cue(0, "texas", -8), x=540, y=1460, text="¡TEXAS!", size=140, seed=5, every=2, until=e1 + 16),
     ]
     # ---- beat 2: 2001, Sony, Toshiba e IBM en Austin, a 10.540 km de Tokio
     e2 = STARTS[2]; s2 = STARTS[1]
