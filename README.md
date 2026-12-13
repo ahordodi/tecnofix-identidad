@@ -4,7 +4,20 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ![Perfil de TECNOFIX](TECNOFIX_R05/02_Perfiles/TECNOFIX_R05_avatar_instagram_azul_320px.png)
 
-## Fixie · Personaje F13 para animación
+## Fixie F13 · Estudio de animación 2.2
+
+**[Descargá el proyecto de Fixie para tu PC](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_22_codigo.zip)**. Descomprimí el ZIP y abrí `ABRIR_FIXIE.html` en Chrome o Edge. El visor funciona sin conexión e incluye el corto *Alerta en el taller*, 41 movimientos, cuatro ejemplos y la opción de seguir cada mano cuadro por cuadro.
+
+| Para qué | Archivos |
+| --- | --- |
+| Ver el corto de 30 segundos | [MP4](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_taller.mp4) |
+| Superponer a Fixie sobre otro video | [MOV transparente en ZIP](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_taller_MOV.zip) · [WebM transparente](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_taller.webm) |
+| Descargar movimientos individuales | [MOV](https://github.com/ahordodi/tecnofix-identidad/tree/fixie-2.2-medios/MOV) · [WebM](https://github.com/ahordodi/tecnofix-identidad/tree/fixie-2.2-medios/WebM) |
+| Programar animaciones | [Esqueleto y código](FIXIE_F13/12_Esqueleto_maestro/) · [Guía ilustrada](FIXIE_F13/12_Esqueleto_maestro/corto/Guia_Fixie.pdf) · [Instrucciones para otra IA](FIXIE_F13/12_Esqueleto_maestro/PARA_OTRA_IA.md) |
+
+[Descargar todos los videos y el proyecto de Fixie en un ZIP](https://github.com/ahordodi/tecnofix-identidad/archive/refs/heads/fixie-2.2-medios.zip). Los videos están en la rama `fixie-2.2-medios` para mantener liviana la descarga de la rama principal.
+
+## Fixie · Versiones anteriores
 
 **[Fixie en video · v1.4](FIXIE_F13/11_Fixie_en_video/README.md)** incluye 24 animaciones en GIF y WebM con transparencia, 28 poses vectoriales y un [editor local para agregar a Fixie a tus videos](FIXIE_F13/11_Fixie_en_video/FIXIE_EN_VIDEO.html). Descargá el HTML para usarlo sin conexión.
 
