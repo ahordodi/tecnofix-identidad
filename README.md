@@ -4,6 +4,14 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ![Perfil de TECNOFIX](TECNOFIX_R05/02_Perfiles/TECNOFIX_R05_avatar_instagram_azul_320px.png)
 
+## Reels y gráficos animados
+
+[Descargar el proyecto completo para PC · ZIP de 83 MiB](https://github.com/ahordodi/tecnofix-identidad/archive/refs/heads/reels-descarga.zip)
+
+Incluye las dos aperturas de la PS3, el Reel de Epson, las portadas, los subtítulos, seis capas MOV transparentes, el proyecto editable con Fixie F13, los textos para publicar y la planilla de resultados.
+
+[Ver los videos y las portadas](https://github.com/ahordodi/tecnofix-identidad/tree/reels-captacion/TECNOFIX_R05/09_Publicaciones/REELS_Captacion/Entrega) · [Guía en PDF](https://github.com/ahordodi/tecnofix-identidad/blob/reels-captacion/TECNOFIX_R05/09_Publicaciones/REELS_Captacion/Entrega/Guia-Reels.pdf) · [Código e instrucciones](https://github.com/ahordodi/tecnofix-identidad/tree/reels-captacion/TECNOFIX_R05/09_Publicaciones/REELS_Captacion)
+
 ## Fixie F13 · Estudio de animación 2.2
 
 **[Descargá el proyecto de Fixie para tu PC](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_22_codigo.zip)**. Descomprimí el ZIP y abrí `ABRIR_FIXIE.html` en Chrome o Edge. El visor funciona sin conexión e incluye el corto *Alerta en el taller*, 41 movimientos, cuatro ejemplos y la opción de seguir cada mano cuadro por cuadro.
