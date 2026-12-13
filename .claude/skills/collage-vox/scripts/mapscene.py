@@ -113,7 +113,8 @@ def draw_el(el, cv, f, c):
     if k in ("piece", "sheet", "fig"):
         x, y = anchor(el, c)
         if x < -700 or x > W + 700 or y < -700 or y > H + 700: return
-        if k == "piece": img = P[el["name"]]["img"]
+        if k == "piece" and el.get("seq"): img = P[el["seq"][min(t // 2, len(el["seq"]) - 1)]]["img"]
+        elif k == "piece": img = P[el["name"]]["img"]
         elif k == "sheet": img = base.plain_sheet(el["w"], el["h"], el.get("seed", 3), el.get("color", "beige"))
         else: img = base.fig_tag(el["text"], el.get("size", 24))
         sc = (slap(t) if el.get("slap", True) else 1.0) * el.get("scale", 1.0)
@@ -163,6 +164,27 @@ def card(b, lines, until, note=None, fig=None, size=78):
     return els
 
 
+FIXIE_DIR = os.environ.get("FIXIE_DIR", os.path.join(HERE, "fixie"))
+FIXIE_SEQ = []
+
+
+def fixie_seq():
+    """Fixie animado en el CTA: salta (P25), levanta el pulgar (P27) y queda con un vaivén del pulgar.
+    Cuadros de `node fixie.cjs png P25 DIR` y `png P27 DIR` (1080x1350). Animado en dos. Sin la carpeta: recorte fijo."""
+    if not os.path.exists(os.path.join(FIXIE_DIR, "Fixie_P27_0036.png")): return []
+    pasos = [("P25", i) for i in range(0, 57, 2)] + [("P27", i) for i in range(8, 37, 2)]
+    vaiven = [("P27", i) for i in (38, 40, 42, 44, 46, 44, 42, 40, 38, 36)]
+    pasos += vaiven * 4
+    nombres = []
+    for clip, i in pasos:
+        n = f"fx_{clip}_{i}"
+        if n not in P:
+            im = cv2.imread(os.path.join(FIXIE_DIR, f"Fixie_{clip}_{i:04d}.png"), cv2.IMREAD_UNCHANGED)[87:1212, 41:998]
+            P[n] = base.color_piece(np.ascontiguousarray(im), 0.78)
+        nombres.append(n)
+    return nombres
+
+
 def build():
     global MIPS, CAPAS
     base.build_pieces()
@@ -170,27 +192,28 @@ def build():
                               ("chip", fg.chip(), 0.86, {}), ("bolsa", fg.money_bag(False), 1.1, {})]:
         P[name] = base.piece_from(pic, sc, **kw)
     P["fixie"] = base.color_piece(os.environ.get("FIXIE_PNG", os.path.join(HERE, "fixie_pulgar.png")), 0.78)
+    FIXIE_SEQ.clear(); FIXIE_SEQ.extend(fixie_seq())
     MIPS, CAPAS = atlas.build()
     PINTAR.update({"japon": (6, 30, 46), "texas": (cue(1, "austin", -4), 25.5, 36.7), "argentina": (cue(5, "taller", -4), -55, -21.5)})
     els = []
     # ---- beat 1: ¿el cerebro de la Play 3 se diseñó en Texas?
     e1 = STARTS[1]
-    els += card(0, [("El cerebro", 4), ("de la Play 3...", cue(0, "play", -4))], e1)
+    els += card(0, [("La Play 3", 4), ("es japonesa.", cue(0, "japonesa", -4))], e1)
     els += [
         E("piece", 3, name="consola", ll=TOK, dx=-60, dy=420, ang=-4, until=e1 + 16),
-        E("fig", 10, ll=TOK, dx=150, dy=40, text="TOKIO", size=30, until=e1),
-        E("note", cue(0, "diseno", -6), ll=TOK, dx=-470, dy=-170, text="¿japonesa?", size=70, ang=-6, until=e1),
+        E("fig", cue(0, "sony", -2), ll=TOK, dx=170, dy=40, text="SONY · TOKIO", size=30, until=e1),
+        E("note", cue(0, "cerebro", -4), x=760, y=1120, text="¿y el\ncerebro?", size=64, ang=-6, until=e1),
         E("sheet", cue(0, "texas", -12), x=540, y=1460, w=820, h=210, seed=31, ang=1.2, until=e1 + 16),
         E("ransom", cue(0, "texas", -8), x=540, y=1460, text="¿TEXAS?", size=140, seed=5, every=2, until=e1 + 16),
     ]
     # ---- beat 2: 2001, Sony, Toshiba e IBM en Austin, a 10.540 km de Tokio
     e2 = STARTS[2]; s2 = STARTS[1]
     arco = [TOK, (160, 45), (-170, 51), (-140, 47), (-115, 38), AUS]
-    els += card(1, [("Año 2001.", s2 + 4), ("Austin, Texas.", cue(1, "austin", -6))], e2)
+    els += card(1, [("El chip:", s2 + 4), ("Austin, Texas, 2001.", cue(1, "dos", -6))], e2)
     els += [
         E("fig", cue(1, "sony", -2), x=250, y=560, text="SONY", size=34, ang=-3, until=e2),
         E("fig", cue(1, "toshiba", -2), x=540, y=560, text="TOSHIBA", size=34, ang=2, until=e2),
-        E("fig", cue(1, "toshiba", 16), x=830, y=560, text="IBM", size=34, ang=-2, until=e2),
+        E("fig", cue(1, "b", -6), x=830, y=560, text="IBM", size=34, ang=-2, until=e2),
         E("ink", s2 + 6, path=arco, dashed=True, w=6, dur=cue(1, "austin", 2) - s2 - 6, arrow=True, until=STARTS[3]),
         E("ink", cue(1, "austin", 2), circle=AUS, r=(56, 44), seed=3, w=6, dur=10, until=e2 + 20),
         E("fig", cue(1, "austin", 6), ll=AUS, dx=40, dy=90, text="AUSTIN", size=30, until=STARTS[4]),
@@ -246,9 +269,15 @@ def build():
     ]
     # ---- beat 7: si tu Play 3 anda mal, escribinos
     s7 = STARTS[6]
-    els += card(6, [("¿Tu Play 3", s7 + 4), ("anda mal?", cue(6, "anda", -4))], DUR + 1, fig="TECNOFIX")
+    els += card(6, [("Play 3 · 4 · 5", s7 + 4), ("y otras consolas.", cue(6, "otras", -4))], DUR + 1, fig="TECNOFIX")
+    fin_c = cue(6, "si", -4)
+    for n, (x, y, a) in enumerate([(250, 1430, -5), (540, 1370, 3), (830, 1430, -2)]):
+        els += [E("piece", cue(6, "play", -2, nth=n), name="consola_s", x=x, y=y, ang=a, until=fin_c),
+                E("fig", cue(6, "play", 4, nth=n), x=x, y=y + 120, text=f"PLAY {n + 3}", size=30, ang=-a, until=fin_c)]
+    els += [E("note", cue(6, "otras", 0), x=560, y=1700, text="¡y más!", size=72, ang=-4, until=fin_c)]
     els += [
-        E("piece", s7 + 2, name="fixie", x=560, y=960, ang=-2, boil=0.8),
+        (E("piece", fin_c, name="fixie", x=544, y=931, ang=-2, boil=0.8, seq=FIXIE_SEQ) if FIXIE_SEQ
+         else E("piece", fin_c, name="fixie", x=560, y=960, ang=-2, boil=0.8)),
         E("sheet", cue(6, "escribinos", -8), x=540, y=1440, w=900, h=200, seed=90, ang=0.8),
         E("ransom", cue(6, "escribinos", -4), x=540, y=1440, text="ESCRIBINOS", size=104, seed=6, every=2),
         E("fig", cue(6, "escribinos", 14), x=540, y=1572, text="@TECNO_FIXVA · WHATSAPP", size=30),

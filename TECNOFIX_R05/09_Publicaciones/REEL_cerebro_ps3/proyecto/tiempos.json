@@ -2,228 +2,306 @@
  "voz": "voz.mp3",
  "motor": "asr",
  "velocidad": 1.0,
- "id": "18baf038ea18",
- "duracion": 37.29,
+ "id": "fd9c08bd4731",
+ "duracion": 44.57,
  "frases": [
   {
-   "texto": "¿Sabías que el cerebro de la Play tres se diseñó en Texas?",
+   "texto": "La Play tres es japonesa: la desarrolló Sony, en Tokio... pero su cerebro se diseñó en Texas.",
    "inicio": 0.02,
-   "fin": 3.15,
+   "fin": 5.97,
    "palabras": [
     {
-     "w": "¿Sabías",
+     "w": "La",
      "t": 0.02,
      "clave": false,
      "g": -1
     },
     {
-     "w": "que",
-     "t": 0.48,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "el",
-     "t": 0.64,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "cerebro",
-     "t": 0.72,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "de",
-     "t": 1.12,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "la",
-     "t": 1.2,
-     "clave": false,
-     "g": -1
-    },
-    {
      "w": "Play",
-     "t": 1.28,
+     "t": 0.16,
      "clave": false,
      "g": -1
     },
     {
      "w": "tres",
+     "t": 0.56,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "es",
+     "t": 0.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "japonesa:",
+     "t": 0.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "la",
      "t": 1.68,
      "clave": false,
      "g": -1
     },
     {
-     "w": "se",
-     "t": 2.0,
+     "w": "desarrolló",
+     "t": 1.92,
      "clave": false,
      "g": -1
     },
     {
-     "w": "diseñó",
-     "t": 2.08,
+     "w": "Sony,",
+     "t": 2.48,
      "clave": false,
      "g": -1
     },
     {
      "w": "en",
-     "t": 2.56,
+     "t": 3.04,
      "clave": false,
      "g": -1
     },
     {
-     "w": "Texas?",
-     "t": 2.64,
+     "w": "Tokio...",
+     "t": 3.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pero",
+     "t": 3.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "su",
+     "t": 4.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "cerebro",
+     "t": 4.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 4.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "diseñó",
+     "t": 4.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "en",
+     "t": 5.36,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Texas.",
+     "t": 5.44,
      "clave": false,
      "g": -1
     }
    ]
   },
   {
-   "texto": "En dos mil uno, Sony, Toshiba e I B M armaron un equipo en Austin, a más de diez mil kilómetros de Tokio.",
-   "inicio": 3.31,
-   "fin": 10.21,
+   "texto": "Para crear el chip, Sony se juntó con Toshiba e I B M, y en dos mil uno armaron un equipo en Austin, a más de diez mil kilómetros de Tokio.",
+   "inicio": 6.13,
+   "fin": 14.3,
    "palabras": [
     {
-     "w": "En",
-     "t": 3.31,
+     "w": "Para",
+     "t": 6.13,
      "clave": false,
      "g": -1
     },
     {
-     "w": "dos",
-     "t": 3.56,
+     "w": "crear",
+     "t": 6.32,
      "clave": false,
      "g": -1
     },
     {
-     "w": "mil",
-     "t": 3.74,
+     "w": "el",
+     "t": 6.56,
      "clave": false,
      "g": -1
     },
     {
-     "w": "uno,",
-     "t": 3.91,
+     "w": "chip,",
+     "t": 6.72,
      "clave": false,
      "g": -1
     },
     {
-     "w": "Sony,",
-     "t": 4.24,
+     "w": "Sony",
+     "t": 7.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 7.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "juntó",
+     "t": 7.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "con",
+     "t": 7.92,
      "clave": false,
      "g": -1
     },
     {
      "w": "Toshiba",
-     "t": 4.8,
+     "t": 8.08,
      "clave": false,
      "g": -1
     },
     {
      "w": "e",
-     "t": 5.17,
+     "t": 8.64,
      "clave": false,
      "g": -1
     },
     {
      "w": "I",
-     "t": 5.34,
+     "t": 8.82,
      "clave": false,
      "g": -1
     },
     {
      "w": "B",
-     "t": 5.58,
+     "t": 9.0,
      "clave": false,
      "g": -1
     },
     {
-     "w": "M",
-     "t": 5.76,
+     "w": "M,",
+     "t": 9.16,
      "clave": false,
      "g": -1
     },
     {
-     "w": "armaron",
-     "t": 6.4,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "un",
-     "t": 6.88,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "equipo",
-     "t": 6.96,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "en",
-     "t": 7.2,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "Austin,",
-     "t": 7.28,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "a",
-     "t": 8.0,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "más",
-     "t": 8.16,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "de",
-     "t": 8.32,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "diez",
-     "t": 8.48,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "mil",
-     "t": 8.76,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "kilómetros",
-     "t": 9.12,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "de",
+     "w": "y",
      "t": 9.6,
      "clave": false,
      "g": -1
     },
     {
-     "w": "Tokio.",
+     "w": "en",
      "t": 9.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "dos",
+     "t": 9.84,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "mil",
+     "t": 10.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "uno",
+     "t": 10.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "armaron",
+     "t": 10.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "un",
+     "t": 10.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "equipo",
+     "t": 11.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "en",
+     "t": 11.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Austin,",
+     "t": 11.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "a",
+     "t": 12.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "más",
+     "t": 12.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 12.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "diez",
+     "t": 12.56,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "mil",
+     "t": 12.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "kilómetros",
+     "t": 13.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 13.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Tokio.",
+     "t": 13.92,
      "clave": false,
      "g": -1
     }
@@ -231,84 +309,84 @@
   },
   {
    "texto": "Invirtieron unos cuatrocientos millones de dólares para crear un solo chip: el Cell.",
-   "inicio": 10.37,
-   "fin": 15.38,
+   "inicio": 14.46,
+   "fin": 19.42,
    "palabras": [
     {
      "w": "Invirtieron",
-     "t": 10.4,
+     "t": 14.48,
      "clave": false,
      "g": -1
     },
     {
      "w": "unos",
-     "t": 11.04,
+     "t": 15.2,
      "clave": false,
      "g": -1
     },
     {
      "w": "cuatrocientos",
-     "t": 11.44,
+     "t": 15.52,
      "clave": false,
      "g": -1
     },
     {
      "w": "millones",
-     "t": 12.24,
+     "t": 16.24,
      "clave": false,
      "g": -1
     },
     {
      "w": "de",
-     "t": 12.64,
+     "t": 16.64,
      "clave": false,
      "g": -1
     },
     {
      "w": "dólares",
-     "t": 12.72,
+     "t": 16.8,
      "clave": false,
      "g": -1
     },
     {
      "w": "para",
-     "t": 13.2,
+     "t": 17.28,
      "clave": false,
      "g": -1
     },
     {
      "w": "crear",
-     "t": 13.44,
+     "t": 17.44,
      "clave": false,
      "g": -1
     },
     {
      "w": "un",
-     "t": 13.76,
+     "t": 17.84,
      "clave": false,
      "g": -1
     },
     {
      "w": "solo",
-     "t": 13.92,
+     "t": 18.0,
      "clave": false,
      "g": -1
     },
     {
      "w": "chip:",
-     "t": 14.24,
+     "t": 18.32,
      "clave": false,
      "g": -1
     },
     {
      "w": "el",
-     "t": 14.72,
+     "t": 18.8,
      "clave": false,
      "g": -1
     },
     {
      "w": "Cell.",
-     "t": 14.88,
+     "t": 18.96,
      "clave": false,
      "g": -1
     }
@@ -316,156 +394,156 @@
   },
   {
    "texto": "Tenía ocho núcleos especiales. Pero en la Play tres, uno venía apagado de fábrica y otro lo usaba el sistema. Para los juegos quedaban seis.",
-   "inicio": 15.54,
-   "fin": 23.59,
+   "inicio": 19.58,
+   "fin": 27.63,
    "palabras": [
     {
      "w": "Tenía",
-     "t": 15.6,
+     "t": 19.68,
      "clave": false,
      "g": -1
     },
     {
      "w": "ocho",
-     "t": 16.0,
+     "t": 20.08,
      "clave": false,
      "g": -1
     },
     {
      "w": "núcleos",
-     "t": 16.32,
+     "t": 20.32,
      "clave": false,
      "g": -1
     },
     {
      "w": "especiales.",
-     "t": 16.88,
+     "t": 20.88,
      "clave": false,
      "g": -1
     },
     {
      "w": "Pero",
-     "t": 17.52,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "en",
-     "t": 17.76,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "la",
-     "t": 17.84,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "Play",
-     "t": 17.92,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "tres,",
-     "t": 18.32,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "uno",
-     "t": 18.64,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "venía",
-     "t": 18.88,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "apagado",
-     "t": 19.28,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "de",
-     "t": 19.76,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "fábrica",
-     "t": 19.92,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "y",
-     "t": 20.4,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "otro",
-     "t": 20.56,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "lo",
-     "t": 20.8,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "usaba",
-     "t": 20.96,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "el",
-     "t": 21.36,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "sistema.",
      "t": 21.52,
      "clave": false,
      "g": -1
     },
     {
-     "w": "Para",
+     "w": "en",
+     "t": 21.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "la",
+     "t": 21.84,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Play",
      "t": 22.0,
      "clave": false,
      "g": -1
     },
     {
-     "w": "los",
-     "t": 22.24,
-     "clave": false,
-     "g": -1
-    },
-    {
-     "w": "juegos",
+     "w": "tres,",
      "t": 22.32,
      "clave": false,
      "g": -1
     },
     {
-     "w": "quedaban",
+     "w": "uno",
      "t": 22.72,
      "clave": false,
      "g": -1
     },
     {
+     "w": "venía",
+     "t": 22.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "apagado",
+     "t": 23.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 23.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "fábrica",
+     "t": 23.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 24.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "otro",
+     "t": 24.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lo",
+     "t": 24.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "usaba",
+     "t": 25.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 25.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "sistema.",
+     "t": 25.52,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Para",
+     "t": 26.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "los",
+     "t": 26.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "juegos",
+     "t": 26.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "quedaban",
+     "t": 26.8,
+     "clave": false,
+     "g": -1
+    },
+    {
      "w": "seis.",
-     "t": 23.2,
+     "t": 27.28,
      "clave": false,
      "g": -1
     }
@@ -473,114 +551,114 @@
   },
   {
    "texto": "Salió en noviembre de dos mil seis, en Japón, y se vendieron más de ochenta y siete millones.",
-   "inicio": 23.75,
-   "fin": 29.1,
+   "inicio": 27.79,
+   "fin": 33.18,
    "palabras": [
     {
      "w": "Salió",
-     "t": 23.76,
+     "t": 27.79,
      "clave": false,
      "g": -1
     },
     {
      "w": "en",
-     "t": 24.16,
+     "t": 28.24,
      "clave": false,
      "g": -1
     },
     {
      "w": "noviembre",
-     "t": 24.32,
+     "t": 28.32,
      "clave": false,
      "g": -1
     },
     {
      "w": "de",
-     "t": 24.8,
+     "t": 28.88,
      "clave": false,
      "g": -1
     },
     {
      "w": "dos",
-     "t": 25.0,
+     "t": 29.04,
      "clave": false,
      "g": -1
     },
     {
      "w": "mil",
-     "t": 25.17,
+     "t": 29.21,
      "clave": false,
      "g": -1
     },
     {
      "w": "seis,",
-     "t": 25.33,
+     "t": 29.38,
      "clave": false,
      "g": -1
     },
     {
      "w": "en",
-     "t": 25.76,
+     "t": 29.84,
      "clave": false,
      "g": -1
     },
     {
      "w": "Japón,",
-     "t": 25.92,
+     "t": 30.0,
      "clave": false,
      "g": -1
     },
     {
      "w": "y",
-     "t": 26.4,
+     "t": 30.48,
      "clave": false,
      "g": -1
     },
     {
      "w": "se",
-     "t": 26.56,
+     "t": 30.64,
      "clave": false,
      "g": -1
     },
     {
      "w": "vendieron",
-     "t": 26.72,
+     "t": 30.72,
      "clave": false,
      "g": -1
     },
     {
      "w": "más",
-     "t": 27.2,
+     "t": 31.28,
      "clave": false,
      "g": -1
     },
     {
      "w": "de",
-     "t": 27.36,
+     "t": 31.44,
      "clave": false,
      "g": -1
     },
     {
      "w": "ochenta",
-     "t": 27.52,
+     "t": 31.6,
      "clave": false,
      "g": -1
     },
     {
      "w": "y",
-     "t": 28.06,
+     "t": 32.13,
      "clave": false,
      "g": -1
     },
     {
      "w": "siete",
-     "t": 28.22,
+     "t": 32.3,
      "clave": false,
      "g": -1
     },
     {
      "w": "millones.",
-     "t": 28.4,
+     "t": 32.48,
      "clave": false,
      "g": -1
     }
@@ -588,127 +666,175 @@
   },
   {
    "texto": "Casi veinte años después, todavía llegan a nuestro taller, en Villa Ángela.",
-   "inicio": 29.26,
-   "fin": 33.48,
+   "inicio": 33.34,
+   "fin": 37.43,
    "palabras": [
     {
      "w": "Casi",
-     "t": 29.28,
+     "t": 33.36,
      "clave": false,
      "g": -1
     },
     {
      "w": "veinte",
-     "t": 29.68,
+     "t": 33.76,
      "clave": false,
      "g": -1
     },
     {
      "w": "años",
-     "t": 30.08,
+     "t": 34.16,
      "clave": false,
      "g": -1
     },
     {
      "w": "después,",
-     "t": 30.32,
+     "t": 34.4,
      "clave": false,
      "g": -1
     },
     {
      "w": "todavía",
-     "t": 30.96,
+     "t": 34.96,
      "clave": false,
      "g": -1
     },
     {
      "w": "llegan",
-     "t": 31.44,
+     "t": 35.44,
      "clave": false,
      "g": -1
     },
     {
      "w": "a",
-     "t": 31.84,
+     "t": 35.84,
      "clave": false,
      "g": -1
     },
     {
      "w": "nuestro",
-     "t": 31.92,
+     "t": 35.92,
      "clave": false,
      "g": -1
     },
     {
      "w": "taller,",
-     "t": 32.16,
+     "t": 36.16,
      "clave": false,
      "g": -1
     },
     {
      "w": "en",
-     "t": 32.56,
+     "t": 36.64,
      "clave": false,
      "g": -1
     },
     {
      "w": "Villa",
-     "t": 32.72,
+     "t": 36.72,
      "clave": false,
      "g": -1
     },
     {
      "w": "Ángela.",
-     "t": 33.04,
+     "t": 37.04,
      "clave": false,
      "g": -1
     }
    ]
   },
   {
-   "texto": "Si tu Play tres anda mal, escribinos.",
-   "inicio": 33.64,
-   "fin": 35.81,
+   "texto": "Play tres, Play cuatro, Play cinco y otras consolas: si la tuya anda mal, escribinos.",
+   "inicio": 37.59,
+   "fin": 43.09,
    "palabras": [
     {
-     "w": "Si",
-     "t": 33.64,
+     "w": "Play",
+     "t": 37.6,
      "clave": false,
      "g": -1
     },
     {
-     "w": "tu",
-     "t": 33.76,
+     "w": "tres,",
+     "t": 38.0,
      "clave": false,
      "g": -1
     },
     {
      "w": "Play",
-     "t": 33.92,
+     "t": 38.4,
      "clave": false,
      "g": -1
     },
     {
-     "w": "tres",
-     "t": 34.24,
+     "w": "cuatro,",
+     "t": 38.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Play",
+     "t": 39.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "cinco",
+     "t": 39.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 40.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "otras",
+     "t": 40.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "consolas:",
+     "t": 40.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "si",
+     "t": 41.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "la",
+     "t": 41.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tuya",
+     "t": 41.44,
      "clave": false,
      "g": -1
     },
     {
      "w": "anda",
-     "t": 34.48,
+     "t": 41.76,
      "clave": false,
      "g": -1
     },
     {
      "w": "mal,",
-     "t": 34.72,
+     "t": 42.0,
      "clave": false,
      "g": -1
     },
     {
      "w": "escribinos.",
-     "t": 35.04,
+     "t": 42.32,
      "clave": false,
      "g": -1
     }

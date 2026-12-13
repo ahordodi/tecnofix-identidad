@@ -52,7 +52,7 @@ def build_pieces():
 
 def color_piece(path, scale, edge=9, seed=1):
     """Recorte A COLOR desde un PNG con transparencia (p. ej. Fixie): borde blanco de tijera + sombra, sin trama."""
-    im = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    im = path if isinstance(path, np.ndarray) else cv2.imread(path, cv2.IMREAD_UNCHANGED)
     if scale != 1: im = cv2.resize(im, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     rgb = im[..., 2::-1].astype(np.float32); m = im[..., 3].astype(np.float32) / 255
     pad = edge + 24

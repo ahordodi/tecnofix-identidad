@@ -39,7 +39,9 @@ modo tablero (pasta térmica antes/después, 2 beats). Copialo y adaptalo; no lo
 - Sin fondos oscuros. Sin logos de marcas: las consolas y chips son genéricos (`figures.console`, `figures.chip`).
 - Personas reales = figuras genéricas con etiqueta, nunca parecidos.
 - Fixie (F13: sin boca, nariz ni cejas; visor azul; aleta y pecho naranja) aparece solo en momentos clave, en color
-  (`color_piece`), normalmente en el CTA. `assets/fixie_pulgar.png` sale de `fixie.cjs png P27` (frame 65, recortado).
+  (`color_piece`), normalmente en el CTA, y **animado** (nunca tieso): `mapscene.fixie_seq()` arma la secuencia
+  salto (P25) → pulgar arriba (P27) → vaivén del pulgar, en dos, con los cuadros de `node fixie.cjs png P25 fixie` y
+  `png P27 fixie` (carpeta `fixie/` junto a los scripts o `FIXIE_DIR`). Si no están, usa `assets/fixie_pulgar.png` fijo.
 - **Sin subtítulos quemados**: el texto lo llevan las fichas (FIG. 0X + título tipeado), las etiquetas y las letras de
   rescate. Si el usuario pide subtítulos, usar los de becario-reels encima.
 
