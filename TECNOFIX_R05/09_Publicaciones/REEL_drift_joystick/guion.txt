@@ -1,0 +1,11 @@
+[curious] ¿Tu personaje camina solo… aunque no estés tocando nada?
+[playful] No es un fantasma. Se llama drift.
+[explaining] Adentro de cada palanca hay dos sensores chiquitos: uno mide izquierda y derecha, el otro, arriba y abajo.
+Cada uno es un potenciómetro: una pista de carbón, y una patita de metal que se desliza encima.
+Según dónde esté la patita, el joystick le avisa a la consola cuánto lo moviste.
+[serious] El problema: con el uso, la pista se gasta… [pause] y se mete polvo.
+Entonces la lectura salta, aunque la palanca esté quieta. Y la consola cree que la estás moviendo.
+[matter-of-fact] Limpiarla a veces ayuda, pero dura poco. Lo que lo soluciona es cambiar el módulo de la palanca, que va soldado a la placa… [pause] y eso lo hacemos en el taller.
+[impressed] ¿Querés ir un paso más allá? Te ponemos módulos de efecto Hall: miden con imanes, sin rozar, así que no tienen pista que se gaste.
+[upbeat] Y también cambiamos los switches de teclados y mouse.
+[warm] ¿Tu joystick se mueve solo? Escribinos y lo revisamos.

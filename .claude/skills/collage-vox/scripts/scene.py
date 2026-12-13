@@ -182,11 +182,11 @@ def draw_el(el, cv, f, b):
         place(cv, img, el["x"] + bx + dx, el["y"] + by, el.get("ang", 0) + br, sc)
     elif k == "title":     # typed serif line(s)
         n = int(t * el.get("cps", 1.0)) + 1
-        draw_text(cv, el["text"], el["x"] + bx * 0.4, el["y"] + by * 0.4, el.get("font", "serif"), el["size"], n=n, spacing=el.get("sp", 0), anchor=el.get("anchor", "lt"))
+        draw_text(cv, el["text"], el["x"] + bx * 0.4, el["y"] + by * 0.4, el.get("font", "serif"), el["size"], color=tuple(el.get("color", (20, 44, 58))), n=n, spacing=el.get("sp", 0), anchor=el.get("anchor", "lt"))
     elif k == "note":      # marker handwriting, written on fast
         lines = el["text"].split("\n"); n = int(t * 1.3) + 1
         for i, l in enumerate(lines):
-            draw_text(cv, l, el["x"] + bx * 0.5, el["y"] + i * el["size"] * 1.05 + by * 0.5, "marker", el["size"], n=n, ang=el.get("ang", 0))
+            draw_text(cv, l, el["x"] + bx * 0.5, el["y"] + i * el["size"] * 1.05 + by * 0.5, "marker", el["size"], color=tuple(el.get("color", (20, 44, 58))), n=n, ang=el.get("ang", 0))
             n -= len(l)
             if n <= 0: break
     elif k == "ink":
