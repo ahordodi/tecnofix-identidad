@@ -1,0 +1,7 @@
+[curious] ¿Sabías que el cerebro de la Play tres se diseñó en Texas?
+[confident] En dos mil uno, Sony, Toshiba e I B M armaron un equipo en Austin, a más de diez mil kilómetros de Tokio.
+[confident] Invirtieron unos cuatrocientos millones de dólares para crear un solo chip: el Cell.
+[curious] Tenía ocho núcleos especiales. Pero en la Play tres, uno venía apagado de fábrica y otro lo usaba el sistema. Para los juegos quedaban seis.
+[excited] Salió en noviembre de dos mil seis, en Japón, y se vendieron más de ochenta y siete millones.
+[warm] Casi veinte años después, todavía llegan a nuestro taller, en Villa Ángela.
+[excited] Si tu Play tres anda mal, escribinos.
