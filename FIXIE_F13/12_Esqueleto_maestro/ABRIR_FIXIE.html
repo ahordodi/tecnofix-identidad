@@ -1,0 +1,4979 @@
+<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixie F13 · Estudio de animación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101f2b;color:#f7f4ed;font:15px system-ui,sans-serif}main{width:min(94%,1180px);margin:auto;padding:22px 0}header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{padding:0 0 19px;border-bottom:1px solid #395164}strong{font-size:21px}small,.faint{color:#b9cfdd}b{color:#ff9f45}h1{margin:4px 0;font-size:clamp(20px,2vw,29px)}section{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;padding-top:20px}button,select,.button{font:inherit;font-weight:600;background:#263f50;color:#fff;border:1px solid #406174;border-radius:9px;padding:10px 12px;cursor:pointer}button:hover,.button:hover,select:hover{border-color:#ffab51}select{max-width:100%;min-width:0}.wide{flex:1;width:100%}.accent{background:#ff9b38;color:#102331;border-color:#ff9b38}#board{background-color:#f7f4ed;border-radius:15px;height:clamp(310px,56vh,660px);margin:12px 0;overflow:hidden;position:relative}#board svg{width:100%;height:100%;display:block}#board.grid{background-image:conic-gradient(#aab9c5 25%,#cfdae1 0 50%,#aab9c5 0 75%,#cfdae1 0);background-size:32px 32px}input{min-width:0;accent-color:#f08a25}#count{font-variant-numeric:tabular-nums}textarea{display:block;width:100%;height:clamp(250px,44vh,580px);padding:16px;background:#091620;border:1px solid #3b5b70;color:#e3f3ff;line-height:1.52;font:14px/1.55 monospace;border-radius:12px;resize:vertical;tab-size:2}#msg{min-height:39px;padding:10px 0;color:#96e2c3}#msg.bad{color:#ffb487}aside{display:flex;flex-direction:column;gap:10px}footer{margin:16px 0}summary{cursor:pointer;color:#ffb46a}p{line-height:1.52;margin:7px 0}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.group{margin-top:12px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff9b38}@media(max-width:800px){section{grid-template-columns:100%;gap:16px}#board{height:44vh}button,.button,select{padding:9px}main{padding:12px 0}.row{gap:6px}header{padding-bottom:12px}}
+</style>
+<main>
+<header><strong><b>TECNOFIX</b>　/　FIXIE F13</strong><small>Estudio de animación　·　v2.0</small></header>
+<section><div>
+<div class="row"><select id="pose" class="wide" aria-label="Animación"></select><button id="bg">Fondo</button></div>
+<div id="board"></div>
+<div class="row"><button id="play" class="accent">Pausar</button><button id="prev" aria-label="Cuadro anterior">−1</button><button id="next" aria-label="Cuadro siguiente">+1</button><input type="range" class="wide" min="0" value="0" id="scrub" aria-label="Cuadro"><span id="count"></span><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div>
+<footer><span class="faint" id="time"></span><div class="row"><button id="svg">SVG</button><button id="png">PNG</button></div></footer>
+</div>
+<aside><div class="row"><h1 class="wide">Movimiento</h1><label class="button">Abrir JSON<input id="open" type="file" accept=".json" hidden></label></div>
+<small>Pegá el JSON de la IA y probalo. Al elegir otro clip se reemplaza el texto.</small>
+<textarea spellcheck="false" id="code" aria-label="Código JSON"></textarea>
+<div class="row"><button id="apply" class="accent">Probar animación</button><button id="save">Guardar JSON</button><button id="reset">Restaurar</button></div>
+<div id="msg" role="status"></div>
+<details><summary>Cómo crear un gesto</summary><p>Elegí «Libre» o una animación. Usá tiempos de 0 a 1 en orden creciente. Los números se interpolan y las manos cambian en la clave. R es la derecha de Fixie, a tu izquierda. Los cuadros se numeran desde cero.</p><p>Descargá el JSON para conservarlo. SVG y PNG guardan el cuadro actual sin fondo. Para video, usá el exportador del paquete de código.</p></details>
+</aside></section></main>
+<script>
+'use strict';
+const modules={"rig.json":function(module,require){
+module.exports={
+  "version": 2,
+  "ancho": 1420,
+  "centroY": -36,
+  "cabeza": {"altura": 486, "giroX": 44, "asentirY": 24, "escala": 1},
+  "manos": {"escala": 1},
+  "brazos": {"hombroX": 216, "hombroY": -218, "brazo": 167, "antebrazo": 185},
+  "piernas": {"caderaX": 105, "caderaY": 71, "muslo": [-24,180], "tibia": [-12,235], "pieX": 141, "pieY": 486},
+  "marcha": {"caderaX": 41, "caderaY": 76, "profundidad": 12, "pieX": 32, "pieY": 495, "hombroR": -201, "hombroL": 180, "hombroY": -213, "anchoBota": 0.955},
+  "paleta": {"linea":"#080A10","marfil":"#FFFAEF","luz":"#FFFFFF","sombra":"#B1C5D6","metal":"#778EA8","tinta":"#152C40","visor":"#29465F","naranja":"#FF8B15","naranjaOscuro":"#D04C10","brillo":"#FFCE58"}
+}
+
+},
+"lib/fixie-engine.js":function(module,require){
+/* Fixie F13 · Motor 2D determinista v1.1.1. Sin dependencias. */
+(function (global, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else global.FixieEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const curves = {
+    smoothstep: u => u * u * (3 - 2 * u),
+    linear: u => u,
+    easeInQuad: u => u * u,
+    easeOutCubic: u => 1 - (1 - u) ** 3,
+    easeInOutSine: u => (1 - Math.cos(Math.PI * u)) / 2
+  };
+  function number(value, label) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) throw new Error(label + ': se necesita un número finito');
+    return value;
+  }
+  function validateControls(params, data) {
+    if (!object(params)) throw new Error('params debe ser un objeto');
+    for (const [key, value] of Object.entries(params)) {
+      if (!own(data.default, key)) throw new Error('Control desconocido: ' + key);
+      number(value, key);
+      const rule = data.controls && data.controls[key];
+      if (rule && (value < rule.min || value > rule.max)) throw new Error(`${key}: fuera de ${rule.min}..${rule.max}`);
+    }
+    return true;
+  }
+  function normalizeClip(clip, data) {
+    if (!object(clip)) throw new Error('La acción debe ser un objeto');
+    const seconds = number(clip.seconds, 'seconds'), fps = number(clip.fps ?? 24, 'fps');
+    if (!(seconds > 0 && seconds <= 120) || !Number.isInteger(fps) || fps < 1 || fps > 60) throw new Error('Duración 0..120 s y fps entero 1..60');
+    const stateMode = clip.stateMode ?? 'midpoint', ease = clip.ease ?? 'smoothstep';
+    if (!['midpoint', 'hold'].includes(stateMode)) throw new Error('stateMode debe ser midpoint o hold');
+    if (!own(curves, ease)) throw new Error('Curva desconocida: ' + ease);
+    if (!Array.isArray(clip.frames) || clip.frames.length < 2) throw new Error('Se necesitan al menos dos keyframes');
+    let previous = -1;
+    const frames = clip.frames.map(spec => {
+      if (!object(spec)) throw new Error('Cada keyframe debe ser un objeto');
+      const t = number(spec.t, 't');
+      if (t < 0 || t > seconds || t <= previous) throw new Error('Los tiempos deben crecer estrictamente dentro de la duración');
+      previous = t;
+      let pose = {};
+      if (own(spec, 'pose')) {
+        if (!own(data.poses, spec.pose)) throw new Error('Pose desconocida: ' + spec.pose);
+        pose = data.poses[spec.pose];
+      }
+      if (spec.params !== undefined && !object(spec.params)) throw new Error('params debe ser un objeto');
+      if (spec.hands !== undefined && !object(spec.hands)) throw new Error('hands debe ser un objeto');
+      const params = {...data.default, ...pose.params, ...spec.params};
+      validateControls(params, data);
+      const expression = spec.expression ?? pose.expression ?? 'E01';
+      if (!own(data.expressions, expression)) throw new Error('Expresión desconocida: ' + expression);
+      const hands = {R: 'relaxed', L: 'relaxed', ...pose.hands, ...spec.hands};
+      if (Object.keys(hands).sort().join(',') !== 'L,R' || Object.values(hands).some(h => !own(data.hands, h))) throw new Error('Mano o lado desconocido');
+      const arrival = spec.ease ?? ease;
+      if (!own(curves, arrival)) throw new Error('Curva desconocida: ' + arrival);
+      return {t, params, expression, hands, ease: arrival};
+    });
+    if (frames[0].t !== 0 || frames[frames.length - 1].t !== seconds) throw new Error('El primer keyframe debe estar en 0 y el último en seconds');
+    const blinks = clip.blinks ?? [];
+    if (!Array.isArray(blinks)) throw new Error('blinks debe ser una lista');
+    for (const interval of blinks) {
+      if (!Array.isArray(interval) || interval.length !== 2) throw new Error('Cada parpadeo es [inicio, fin]');
+      const start = number(interval[0], 'inicio de parpadeo'), end = number(interval[1], 'fin de parpadeo');
+      if (!(start >= 0 && start < end && end <= seconds)) throw new Error('Intervalo de parpadeo inválido');
+    }
+    return {name: clip.name ?? 'Mi acción', seconds, fps, stateMode, ease, frames, blinks: copy(blinks)};
+  }
+  function sampleNormalized(clip, time, data) {
+    const t = Math.max(0, Math.min(number(time, 'tiempo'), clip.seconds)), keys = clip.frames;
+    let lo = keys[0], hi = keys[keys.length - 1];
+    for (let i = 0; i < keys.length - 1; i++) if (keys[i].t <= t && t <= keys[i + 1].t) {lo = keys[i]; hi = keys[i + 1]; break;}
+    const u = (t - lo.t) / (hi.t - lo.t), v = curves[hi.ease](u), params = {};
+    for (const key of Object.keys(data.default)) params[key] = lo.params[key] + (hi.params[key] - lo.params[key]) * v;
+    for (const [start, end] of clip.blinks) if (t >= start && t <= end) params.blink = Math.max(params.blink, Math.sin(Math.PI * (t - start) / (end - start)) ** 2);
+    const categorical = (clip.stateMode === 'midpoint' ? u >= .5 : t >= hi.t) ? hi : lo;
+    return {params, expression: categorical.expression, hands: {...categorical.hands}};
+  }
+  function sampleClip(clip, time, data) {return sampleNormalized(normalizeClip(clip, data), time, data);}
+
+  const joints = {body: 'torso', head: 'head', shoulder_R: 'arm_R', elbow_R: 'forearm_R', wrist_R: 'hand_R', shoulder_L: 'arm_L', elbow_L: 'forearm_L', wrist_L: 'hand_L', hip_R: 'leg_R', knee_R: 'shin_R', ankle_R: 'foot_R', hip_L: 'leg_L', knee_L: 'shin_L', ankle_L: 'foot_L'};
+  let serial = 0;
+  function isolateIds(svg) {
+    const prefix = `fixie${++serial}_`, renamed = new Map(), nodes = new Map();
+    for (const element of svg.querySelectorAll('[id]')) {
+      const old = element.id, original = element.getAttribute('data-fixie-id') || old;
+      renamed.set(old, prefix + original); nodes.set(original, element);
+      element.setAttribute('data-fixie-id', original); element.id = prefix + original;
+    }
+    for (const element of [svg, ...svg.querySelectorAll('*')]) for (const attr of [...element.attributes]) {
+      const value = attr.value.replace(/url\(#([^)]+)\)/g, (match, id) => renamed.has(id) ? `url(#${renamed.get(id)})` : match);
+      if (value !== attr.value) element.setAttribute(attr.name, value);
+    }
+    return nodes;
+  }
+  function eyeMarkup(e) {
+    if (e.kind === 'arc') return `<path d="M${e.cx-e.w/2} ${e.cy+e.h/2} Q${e.cx} ${e.cy-e.h} ${e.cx+e.w/2} ${e.cy+e.h/2}" fill="none" stroke="#F7F4ED" stroke-width="3.4" stroke-linecap="round"/>`;
+    return `<rect x="${e.cx-e.w/2}" y="${e.cy-e.h/2}" width="${e.w}" height="${e.h}" rx="${Math.min(e.w/2,e.h/2)}" fill="#F7F4ED"/>`;
+  }
+  class Controller {
+    constructor(svg, data) {
+      if (!svg || svg.namespaceURI !== 'http://www.w3.org/2000/svg') throw new Error('Se necesita el SVG del rig, insertado dentro del documento');
+      if (svg.__fixieController) throw new Error('Este SVG ya tiene un controlador');
+      this.svg = svg; this.data = data; this.nodes = isolateIds(svg); this.clips = new Map();
+      for (const [id, clip] of Object.entries(data.animations)) this.clips.set(id, normalizeClip(clip, data));
+      this.state = {params: {...data.default}, expression: 'E01', hands: {R: 'relaxed', L: 'relaxed'}};
+      this.playing = false; this.time = 0; this.onFrame = null; this._active = null; this._finish = null;
+      this._raf = 0; this._blinkRaf = 0; this._manualBlink = 0; this._hands = {R: null, L: null}; this._expression = null;
+      svg.__fixieController = this; this.render();
+    }
+    node(id) {const element = this.nodes.get(id); if (!element) throw new Error('Falta pieza del rig: ' + id); return element;}
+    getState() {return copy(this.state);}
+    addClip(id, clip) {
+      if (typeof id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(id)) throw new Error('Identificador de acción inválido');
+      this.clips.set(id, normalizeClip(clip, this.data)); return this;
+    }
+    _resolve(ref) {
+      if (ref && ref === this._active) return ref;
+      if (typeof ref !== 'string') return normalizeClip(ref, this.data);
+      if (!this.clips.has(ref)) throw new Error('Acción desconocida: ' + ref);
+      return this.clips.get(ref);
+    }
+    _cancelBlink() {cancelAnimationFrame(this._blinkRaf); this._blinkRaf = 0; this._manualBlink = 0;}
+    pause() {
+      cancelAnimationFrame(this._raf); this._raf = 0; this.playing = false;
+      if (this._finish) {const resolve = this._finish; this._finish = null; resolve({finished: false});}
+      return this;
+    }
+    setState(state) {
+      const params = {...this.data.default, ...state.params}; validateControls(params, this.data);
+      if (!own(this.data.expressions, state.expression)) throw new Error('Expresión desconocida: ' + state.expression);
+      const hands = {R: 'relaxed', L: 'relaxed', ...state.hands};
+      if (Object.keys(hands).sort().join(',') !== 'L,R' || Object.values(hands).some(h => !own(this.data.hands, h))) throw new Error('Mano o lado desconocido');
+      this.pause(); this._cancelBlink(); this.state = {params, expression: state.expression, hands}; this._active = null; this.time = 0; return this.render();
+    }
+    setPose(id) {
+      if (!own(this.data.poses, id)) throw new Error('Pose desconocida: ' + id);
+      return this.setState(this.data.poses[id]);
+    }
+    setControls(params) {validateControls(params, this.data); return this.setState({...this.state, params: {...this.state.params, ...params}});}
+    setExpression(id) {return this.setState({...this.state, expression: id});}
+    setHands(hands) {return this.setState({...this.state, hands: {...this.state.hands, ...hands}});}
+    lookAt(x, y) {return this.setControls({gaze_x: x, gaze_y: y});}
+    // Punto de extensión del muestreo. Las acciones v1.1 conservan su cálculo.
+    _sampleClip(clip, time) {return sampleNormalized(clip, time, this.data);}
+    render() {
+      const p = this.state.params;
+      for (const [key, id] of Object.entries(joints)) {
+        const element = this.node(id), d = element.dataset;
+        element.setAttribute('transform', `translate(${d.pivotX} ${d.pivotY}) rotate(${p[key]}) scale(${d.mirror} 1)`);
+      }
+      const origin = this.data.root_origin || [97, 75];
+      this.node('fixie_root').setAttribute('transform', `translate(${origin[0]+p.root_x} ${origin[1]+p.root_y})`);
+      if (this._expression !== this.state.expression) this.data.expressions[this.state.expression].eyes.forEach((eye, i) => {
+        const element = this.node('eye_' + (i === 0 ? 'R' : 'L'));
+        element.innerHTML = eyeMarkup(eye); element.setAttribute('transform', `rotate(${eye.rot} ${eye.cx} ${eye.cy})`);
+      });
+      this._expression = this.state.expression;
+      this.node('eyes_gaze').setAttribute('transform', `translate(${p.gaze_x} ${p.gaze_y})`);
+      this.node('eyes_blink').setAttribute('transform', `translate(0 44.7) scale(1 ${Math.max(.025,1-Math.max(p.blink,this._manualBlink))}) translate(0 -44.7)`);
+      for (const side of ['R', 'L']) if (this._hands[side] !== this.state.hands[side]) {
+        this.node('hand_' + side + '_shape').innerHTML = this.data.hands[this.state.hands[side]]; this._hands[side] = this.state.hands[side];
+      }
+      if (this.onFrame) this.onFrame({state: this.getState(), time: this.time, playing: this.playing});
+      return this;
+    }
+    renderAt(ref, time) {
+      const clip = this._resolve(ref); number(time, 'tiempo'); this.pause(); this._cancelBlink();
+      this._active = clip; this.time = Math.max(0, Math.min(time, clip.seconds));
+      this.state = this._sampleClip(clip, this.time); return this.render();
+    }
+    seek(time) {if (!this._active) throw new Error('Elegí una acción antes de seek'); return this.renderAt(this._active, time);}
+    play(ref = this._active, {loop = true, speed = 1} = {}) {
+      const clip = this._resolve(ref); number(speed, 'speed'); if (speed <= 0 || speed > 4) throw new Error('speed debe ser mayor que 0 y hasta 4');
+      const offset = this._active === clip && this.time < clip.seconds ? this.time : 0;
+      this.pause(); this._cancelBlink(); this._active = clip; this.playing = true;
+      const start = performance.now();
+      const tick = now => {
+        if (!this.playing) return;
+        const elapsed = offset + (now - start) / 1000 * speed;
+        this.time = loop ? elapsed % clip.seconds : Math.min(elapsed, clip.seconds);
+        this.state = this._sampleClip(clip, this.time);
+        if (!loop && elapsed >= clip.seconds) {
+          this.playing = false; this._raf = 0; this.render();
+          if (this._finish) {const resolve = this._finish; this._finish = null; resolve({finished: true});}
+        } else {this.render(); this._raf = requestAnimationFrame(tick);}
+      };
+      this._raf = requestAnimationFrame(tick); return this;
+    }
+    playOnce(ref, {speed = 1} = {}) {
+      return new Promise((resolve, reject) => {
+        try {this.renderAt(ref, 0); this.play(this._active, {loop: false, speed}); this._finish = resolve;}
+        catch (error) {reject(error);}
+      });
+    }
+    async playSequence(refs, {speed = 1} = {}) {
+      for (const ref of refs) if (!(await this.playOnce(ref, {speed})).finished) return {finished: false};
+      return {finished: true};
+    }
+    transitionToPose(id, {seconds = .6, ease = 'smoothstep'} = {}) {
+      const clip = {seconds, fps: 24, ease, stateMode: 'midpoint', frames: [{t: 0, ...this.getState()}, {t: seconds, pose: id}], blinks: []};
+      return this.playOnce(clip);
+    }
+    blink({seconds = .19} = {}) {
+      number(seconds, 'seconds'); if (!(seconds > 0 && seconds <= 2)) throw new Error('Parpadeo de 0..2 s');
+      this._cancelBlink(); const start = performance.now();
+      const tick = now => {
+        const u = (now - start) / (seconds * 1000); this._manualBlink = u < 1 ? Math.sin(Math.PI * u) ** 2 : 0;
+        this.render(); this._blinkRaf = u < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      this._blinkRaf = requestAnimationFrame(tick); return this;
+    }
+    getSVG() {
+      const result = this.svg.cloneNode(true), [w, h] = this.data.canvas || [1280, 1600];
+      result.setAttribute('width', w); result.setAttribute('height', h); result.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      return new XMLSerializer().serializeToString(result);
+    }
+    async exportPNG({width = 1280, height = 1600, background = 'transparent'} = {}) {
+      if (![width, height].every(n => Number.isInteger(n) && n > 0 && n <= 4096)) throw new Error('Dimensiones enteras de 1..4096 px');
+      if (!['transparent', 'paper'].includes(background)) throw new Error('Fondo: transparent o paper');
+      const image = new Image(); image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(this.getSVG()); await image.decode();
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+      const context = canvas.getContext('2d'), [w, h] = this.data.canvas || [1280, 1600], scale = Math.min(width/w, height/h);
+      if (background === 'paper') {context.fillStyle = '#F7F4ED'; context.fillRect(0, 0, width, height);}
+      context.drawImage(image, (width-w*scale)/2, (height-h*scale)/2, w*scale, h*scale);
+      return canvas.toDataURL('image/png');
+    }
+    destroy() {this.pause(); this._cancelBlink(); this.onFrame = null; delete this.svg.__fixieController;}
+  }
+  return {version: '1.1.1', createController: (svg, data) => new Controller(svg, data), Controller, normalizeClip, sampleClip, validateControls, easing: curves};
+});
+
+},
+"lib/fixie-dynamics.js":function(module,require){
+/* Fixie F13 · Movimiento de cuerpo completo v1.3.0 · Sin dependencias externas. */
+(function (global, factory) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = factory(require("lib/fixie-engine.js"));
+  else global.FixieDynamics = factory(global.FixieEngine);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Base) {
+  'use strict';
+  const DEG = 180 / Math.PI, RAD = Math.PI / 180;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
+  const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  const compiled = new WeakSet();
+  const SIDES = ['R', 'L'];
+  const FRAME = Object.freeze([-80, -70, 1440, 1800]);
+  const {caderaX,caderaY,muslo:A,tibia:B}=require("rig.json").piernas;
+  const HIP={R:[543-caderaX,758+caderaY],L:[543+caderaX,758+caderaY]};
+  const L1 = Math.hypot(...A), L2 = Math.hypot(...B);
+  const AA = Math.atan2(A[1], A[0]), AB = Math.atan2(B[1], B[0]);
+  function finite(value, label) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) throw Error(label + ': se necesita un número finito');
+    return value;
+  }
+  function intensityValue(value) {
+    finite(value, 'intensity');
+    if (value < 0 || value > 1) throw Error('intensity debe estar entre 0 y 1');
+    return value;
+  }
+  function prepareData(source) {
+    const data = clone(source);
+    if (String(data.canvas) !== '1280,1600' || String(data.root_origin) !== '97,75') throw Error('Esta calibración corresponde al maestro frontal Fixie F13');
+    for (const side of SIDES) {
+      data.controls['hip_' + side] = {...data.controls['hip_' + side], min: -40, max: 40};
+      data.controls['knee_' + side] = {...data.controls['knee_' + side], min: -90, max: 35};
+      data.controls['ankle_' + side] = {...data.controls['ankle_' + side], min: -60, max: 60};
+    }
+    return data;
+  }
+  function homeFoot(side, data) {
+    const m = side === 'R' ? 1 : -1, origin = data.root_origin;
+    return [origin[0] + HIP[side][0] + m * (A[0] + B[0]), origin[1] + HIP[side][1] + A[1] + B[1]];
+  }
+  function rotate(v, degrees) {
+    const a = degrees * RAD, c = Math.cos(a), s = Math.sin(a);
+    return [c * v[0] - s * v[1], s * v[0] + c * v[1]];
+  }
+  function forwardFoot(params, side, data) {
+    const m = side === 'R' ? 1 : -1;
+    const b = rotate(B, params['knee_' + side]);
+    const q = rotate([m * (A[0] + b[0]), A[1] + b[1]], params['hip_' + side]);
+    return {x: data.root_origin[0] + params.root_x + HIP[side][0] + q[0],
+      y: data.root_origin[1] + params.root_y + HIP[side][1] + q[1],
+      angle: params['hip_' + side] + m * (params['knee_' + side] + params['ankle_' + side])};
+  }
+  function solveLeg(params, side, target, data) {
+    if (!SIDES.includes(side)) throw Error('Lado de pierna desconocido: ' + side);
+    for (const key of ['x', 'y', 'angle']) finite(target[key], 'Pie ' + key);
+    const m = side === 'R' ? 1 : -1;
+    let x = m * (target.x - data.root_origin[0] - params.root_x - HIP[side][0]);
+    let y = target.y - data.root_origin[1] - params.root_y - HIP[side][1];
+    const distance = Math.hypot(x, y), d = clamp(distance, Math.abs(L1 - L2) + 1e-7, L1 + L2 - 1e-7);
+    if (distance < 1e-9) {x = 0; y = d;} else {x *= d / distance; y *= d / distance;}
+    // Rama constante: rodilla hacia afuera en la vista frontal, sin saltos de lado.
+    const bend = -Math.acos(clamp((d*d - L1*L1 - L2*L2) / (2*L1*L2), -1, 1));
+    const theta = Math.atan2(y, x) - Math.atan2(L2*Math.sin(bend), L1 + L2*Math.cos(bend));
+    const hip = m * (theta - AA) * DEG, knee = (bend - AB + AA) * DEG;
+    const ankle = m * (target.angle - hip) - knee;
+    return {params: {['hip_' + side]: hip, ['knee_' + side]: knee, ['ankle_' + side]: ankle},
+      reachable: Math.abs(distance - d) < 1e-5, error: Math.abs(distance - d)};
+  }
+  function fitFeet(params, targets, data) {
+    const result = {...params}, diagnostics = {};
+    for (const side of SIDES) {
+      const solution = solveLeg(result, side, targets[side], data);
+      Object.assign(result, solution.params);
+      diagnostics[side] = {reachable: solution.reachable, error: solution.error, target: {...targets[side]}};
+    }
+    Base.validateControls(result, data);
+    return {params: result, diagnostics};
+  }
+  function makeTrack(points, seconds, label) {
+    if (!Array.isArray(points) || points.length < 2) throw Error(label + ': se necesitan al menos dos claves');
+    let last = -1;
+    const p = points.map(pair => {
+      if (!Array.isArray(pair) || pair.length !== 2) throw Error(label + ': cada clave es [tiempo, valor]');
+      const t = finite(pair[0], label), value = finite(pair[1], label);
+      if (t <= last || t < 0 || t > seconds) throw Error(label + ': tiempos crecientes entre 0 y seconds');
+      last = t; return [t, value];
+    });
+    if (p[0][0] !== 0 || p[p.length-1][0] !== seconds) throw Error(label + ': primera clave en 0 y última en seconds');
+    const slopes = p.map(() => 0);
+    for (let i=1; i<p.length-1; i++) {
+      const h0=p[i][0]-p[i-1][0], h1=p[i+1][0]-p[i][0];
+      const d0=(p[i][1]-p[i-1][1])/h0, d1=(p[i+1][1]-p[i][1])/h1;
+      if (d0*d1>0) {const w1=2*h1+h0,w2=h1+2*h0;slopes[i]=(w1+w2)/(w1/d0+w2/d1);}
+    }
+    return {points:p,slopes};
+  }
+  function trackAt(track, time) {
+    const p=track.points;
+    if (time<=0) return p[0][1];
+    if (time>=p[p.length-1][0]) return p[p.length-1][1];
+    let i=0;while(i<p.length-2 && p[i+1][0]<time)i++;
+    const h=p[i+1][0]-p[i][0],u=(time-p[i][0])/h;
+    return (2*u**3-3*u*u+1)*p[i][1]+(u**3-2*u*u+u)*h*track.slopes[i]
+      +(-2*u**3+3*u*u)*p[i+1][1]+(u**3-u*u)*h*track.slopes[i+1];
+  }
+  function normalizeCues(cues, seconds, validate, label) {
+    if (!Array.isArray(cues) || cues.length<2) throw Error(label + ': faltan claves de inicio y cierre');
+    let previous=-1;
+    const result=cues.map(pair=>{
+      if (!Array.isArray(pair) || pair.length!==2) throw Error(label + ': cada clave es [tiempo, estado]');
+      const t=finite(pair[0],label);
+      if(t<=previous || t<0 || t>seconds)throw Error(label + ': tiempos inválidos');
+      previous=t;validate(pair[1]);return [t,clone(pair[1])];
+    });
+    if(result[0][0]!==0 || result[result.length-1][0]!==seconds)throw Error(label + ': faltan 0 y seconds');
+    return result;
+  }
+  function normalizeAction(spec, data) {
+    if (object(spec) && compiled.has(spec)) return spec;
+    if (!object(spec) || spec.kind!=='fixie-dynamic') throw Error('Acción dinámica: kind debe ser fixie-dynamic');
+    const allowed=['kind','id','name','seconds','fps','legacy','tracks','feet','expressions','hands','blinks','note'];
+    for(const key of Object.keys(spec))if(!allowed.includes(key))throw Error('Propiedad de acción desconocida: '+key);
+    if(typeof spec.id!=='string' || !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(spec.id))throw Error('Identificador de acción inválido');
+    const seconds=finite(spec.seconds,'seconds'),fps=finite(spec.fps??30,'fps');
+    if(seconds<=0 || seconds>120 || !Number.isInteger(fps) || fps<1 || fps>60)throw Error('Duración 0..120 s y fps entero 1..60');
+    if(!object(spec.tracks??{}))throw Error('tracks debe ser un objeto');
+    const defaults={...data.default,root_y:8},tracks={};
+    for(const [key,points]of Object.entries(spec.tracks??{})){
+      if(!own(defaults,key) || /^(hip|knee|ankle)_/.test(key))throw Error('Canal no editable con IK: '+key);
+      tracks[key]=makeTrack(points,seconds,key);
+      for(const [,value]of tracks[key].points)Base.validateControls({[key]:value},data);
+    }
+    const feet={};
+    if(!object(spec.feet??{}))throw Error('feet debe ser un objeto');
+    for(const side of Object.keys(spec.feet??{}))if(!SIDES.includes(side))throw Error('Pie desconocido: '+side);
+    for(const side of SIDES){
+      const source=spec.feet?.[side]??{};
+      if(!object(source))throw Error('Cada pie debe ser un objeto');
+      feet[side]={};
+      for(const [key,points]of Object.entries(source)){
+        if(!['x','y','angle'].includes(key))throw Error('Canal de pie desconocido: '+key);
+        feet[side][key]=makeTrack(points,seconds,'Pie '+side+' '+key);
+      }
+    }
+    const expressions=normalizeCues(spec.expressions??[[0,'E01'],[seconds,'E01']],seconds,value=>{
+      if(!own(data.expressions,value))throw Error('Expresión desconocida: '+value);
+    },'expressions');
+    const hands=normalizeCues(spec.hands??[[0,{R:'relaxed',L:'relaxed'}],[seconds,{R:'relaxed',L:'relaxed'}]],seconds,value=>{
+      if(!object(value) || Object.keys(value).sort().join(',')!=='L,R' || Object.values(value).some(v=>!own(data.hands,v)))throw Error('Estado de manos inválido');
+    },'hands');
+    const blinks=clone(spec.blinks??[]);
+    if(!Array.isArray(blinks))throw Error('blinks debe ser una lista');
+    for(const pair of blinks){
+      if(!Array.isArray(pair)||pair.length!==2)throw Error('Parpadeo: [inicio, fin]');
+      const start=finite(pair[0],'blink'),end=finite(pair[1],'blink');
+      if(start<0||end<=start||end>seconds)throw Error('Intervalo de parpadeo inválido');
+    }
+    const result={kind:spec.kind,id:spec.id,name:spec.name??spec.id,seconds,fps,legacy:spec.legacy,defaults,tracks,feet,expressions,hands,blinks};
+    compiled.add(result);return result;
+  }
+  function cueAt(cues,time){let result=cues[0][1];for(const [t,value]of cues){if(t>time)break;result=value;}return clone(result);}
+  function sampleAction(spec,time,data,{intensity=1}={}){
+    const action=normalizeAction(spec,data),t=clamp(finite(time,'tiempo'),0,action.seconds),energy=intensityValue(intensity);
+    const params={...action.defaults};
+    for(const [key,track]of Object.entries(action.tracks))params[key]=action.defaults[key]+energy*(trackAt(track,t)-action.defaults[key]);
+    for(const [start,end]of action.blinks)if(t>=start && t<=end)params.blink=Math.max(params.blink,Math.sin(Math.PI*(t-start)/(end-start))**2);
+    const targets={};
+    for(const side of SIDES){
+      const home=homeFoot(side,data),foot=action.feet[side];
+      targets[side]={x:home[0]+energy*(foot.x?trackAt(foot.x,t):0),y:home[1]+energy*(foot.y?trackAt(foot.y,t):0),angle:energy*(foot.angle?trackAt(foot.angle,t):0)};
+    }
+    const fitted=fitFeet(params,targets,data);
+    return {params:fitted.params,expression:cueAt(action.expressions,t),hands:cueAt(action.hands,t),
+      motion:{id:action.id,time:t,intensity:energy,feet:fitted.diagnostics}};
+  }
+  function blendStates(from,to,u,data){
+    const v=(1-Math.cos(Math.PI*clamp(finite(u,'mezcla'),0,1)))/2,params={},targets={};
+    for(const key of Object.keys(data.default))params[key]=from.params[key]+v*(to.params[key]-from.params[key]);
+    for(const side of SIDES){
+      const a=forwardFoot(from.params,side,data),b=forwardFoot(to.params,side,data);
+      targets[side]={x:a.x+v*(b.x-a.x),y:a.y+v*(b.y-a.y),angle:a.angle+v*(b.angle-a.angle)};
+    }
+    const fitted=fitFeet(params,targets,data),state=v<.5?from:to;
+    if(from.expression!==to.expression)params.blink=Math.max(params.blink,Math.exp(-(((u-.5)/.09)**2)));
+    fitted.params.blink=params.blink;
+    return {params:fitted.params,expression:state.expression,hands:clone(state.hands),motion:{transition:true,feet:fitted.diagnostics}};
+  }
+  class DynamicController extends Base.Controller{
+    constructor(svg,data,actions={}){
+      super(svg,prepareData(data));this.intensity=1;this._actionToken=0;
+      // Margen de cámara: los barridos amplios de manos no recortan el cuerpo.
+      svg.setAttribute('viewBox',FRAME.join(' '));
+      for(const action of Object.values(actions))this.addAction(action);
+    }
+    addAction(spec){const action=normalizeAction(spec,this.data);this.clips.set(action.id,action);return this;}
+    _resolve(ref){
+      if(ref?.kind==='fixie-dynamic')return normalizeAction(ref,this.data);
+      if(ref?.kind==='fixie-transition')return ref;
+      return super._resolve(ref);
+    }
+    _sampleClip(clip,time){
+      if(clip.kind==='fixie-dynamic')return sampleAction(clip,time,this.data,{intensity:this.intensity});
+      if(clip.kind==='fixie-transition')return blendStates(clip.from,clip.to,time/clip.seconds,this.data);
+      return super._sampleClip(clip,time);
+    }
+    sample(ref,time){const clip=this._resolve(ref);return this._sampleClip(clip,clamp(finite(time,'tiempo'),0,clip.seconds));}
+    setIntensity(value){
+      this.intensity=intensityValue(value);
+      if(!this.playing && this._active?.kind==='fixie-dynamic')this.renderAt(this._active,this.time);
+      return this;
+    }
+    async playAction(id,{loop=true,speed=1,transitionSeconds=.32}={}){
+      const clip=this._resolve(id),token=++this._actionToken;
+      finite(transitionSeconds,'transitionSeconds');
+      if(transitionSeconds<0 || transitionSeconds>3)throw Error('Transición entre 0 y 3 segundos');
+      if(transitionSeconds>0){
+        const transition={kind:'fixie-transition',seconds:transitionSeconds,from:this.getState(),to:this._sampleClip(clip,0)};
+        const result=await this.playOnce(transition,{speed});
+        if(!result.finished || token!==this._actionToken)return {finished:false};
+      }
+      this.renderAt(clip,0);this.play(clip,{loop,speed});return {finished:true,playing:true};
+    }
+  }
+  return {version:'1.3.0',frame:FRAME,prepareData,normalizeAction,sampleAction,forwardFoot,solveLeg,blendStates,trackAt,
+    createController:(svg,data,actions)=>new DynamicController(svg,data,actions),DynamicController};
+});
+
+},
+"lib/fixie-stickers.js":function(module,require){
+/* Fixie F13 · Controles de actuación 1.4. Los originales 1.1 y 1.3 se conservan. */
+(function(g, factory){
+  if (typeof module==='object' && module.exports) module.exports=factory(require("lib/fixie-dynamics.js"));
+  else g.FixieStickers=factory(g.FixieDynamics);
+})(globalThis,function(D){
+  'use strict';
+  const ink='#142C3A',paper='#F7F4ED',orange='#F08A25',metal='#A9C0CA';
+  const path=(d,fill=paper,w=8)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+ink+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const circle=(x,y,r,fill=paper)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+ink+'" stroke-width="6"/>';
+  const cuff=path('M-40 -10 Q0 -24 40 -10 L40 19 Q0 30 -40 19Z',ink);
+  const palm=path('M-48 24 Q-39 5 9 9 Q45 9 50 39 L48 75 Q-9 99 -52 64Z');
+  const touch=cuff+palm+[-30,0,30].map((x,i)=>'<g transform="translate('+x+' 0)">'+path('M-15 66 L-16 '+(104+i%2*12)+' Q-13 '+(139+i%2*12)+' 12 '+(116+i%2*12)+' L15 65Z')+'</g>').join('')+path('M38 28 Q71 38 68 81 Q60 104 45 85 L30 64');
+  const think=cuff+path('M-43 13 Q-2 2 36 20 L48 72 Q39 107 6 107 H-29 Q-60 91 -55 54Z')+
+    path('M-42 51 Q-52 82 -46 128 Q-43 150 -24 145 Q-11 141 -13 125 L-10 64 Q-11 41 -42 51Z')+
+    path('M-7 63 Q20 50 26 76 L25 103 Q9 126 -8 101Z')+path('M24 41 Q68 38 60 82 Q56 98 35 90 L21 70Z');
+  // Los accesorios se dibujan entre la palma y los dedos en coordenadas de muñeca.
+  const knuckles=[0,1,2].map(i=>'<g transform="translate('+(-i*29+26)+' 0)">'+path('M-13 66Q0 56 16 69L15 103Q-1 122 -14 104Z')+'</g>').join('');
+  const thumb=cuff+path('M-52 18Q-41 5 26 10Q52 10 54 42V87L22 108H-42Q-62 88 -52 18Z')+
+    path('M38 35 Q51 53 35 89L26 158Q20 182 -1 173Q-12 169 -9 137L-18 90L-12 50Z')+
+    [-1,0,1].map(i=>'<g transform="translate(0 '+i*28+')">'+path('M-54 54 Q-79 69 -55 85 H-13 Q6 69 -14 54Z')+'</g>').join('');
+  const grip=tool=>cuff+palm+tool+knuckles+path('M36 20 Q72 21 64 63 Q52 88 30 63 L14 44Z');
+  const wrench=grip(path('M-15 -67L-15 211Q-72 242 -45 292L-18 261L13 271L24 301Q61 275 42 239L15 212V-67 A27 27 0 1 0 -15 -67Z',metal)+circle(0,-90,10)+path('M0 124V198','none',5));
+  const driver=grip(path('M-9 142V274L-15 301H15L9 274V142Z',metal,6)+path('M-31 -14Q0 -35 31 -14L24 119L35 143Q0 161 -35 143L-24 119Z',orange)+path('M-10 5V34M11 5V34','none',5));
+  const rad=180/Math.PI;
+  // Desplazamiento desde el hombro. X positivo apunta al pecho en ambos lados.
+  function arm(side,x,y,angle,branch=-1){
+    const {brazo:a,antebrazo:b}=require("rig.json").brazos, d=Math.hypot(x,y);
+    if(!['L','R'].includes(side)||![x,y,angle].every(Number.isFinite)||d>a+b||d<Math.abs(a-b)||![-1,1].includes(branch))throw Error('Objetivo de mano fuera de alcance');
+    const e=branch*Math.acos((d*d-a*a-b*b)/(2*a*b));
+    const s=Math.atan2(-x,y)-Math.atan2(b*Math.sin(e),a+b*Math.cos(e));
+    const w=angle-(s+e)*rad;
+    return {['shoulder_'+side]:(side==='R'?1:-1)*s*rad,['elbow_'+side]:e*rad,['wrist_'+side]:w};
+  }
+  function prepare(source){
+    const data=JSON.parse(JSON.stringify(source));
+    data.version='1.4.0';
+    Object.assign(data.hands,{touch,think,thumb,wrench,driver,half:cuff+palm+knuckles});
+    for(const side of ['R','L']){
+      for(const [part,max] of [['shoulder',78],['elbow',161],['wrist',85]]){
+        Object.assign(data.controls[part+'_'+side],{min:-max,max});
+      }
+    }
+    for(const [key,label,min,max] of [['nod','Asentir',-1,1],['turn','Girar la mirada',-1,1],['lift_R','Elevar hombro derecho',-12,24],['lift_L','Elevar hombro izquierdo',-12,24]]){
+      data.default[key]=0;data.controls[key]={label,min,max,unit:'u'};
+    }
+    const hip=s=>arm(s,18,231,-74);
+    const pose=(id,name,expression,params,R='relaxed',L='relaxed')=>{
+      data.poses[id]={name,expression,params,hands:{R,L}};
+    };
+    pose('P05','Piensa','E05',{...arm('R',82,-55,-127),...hip('L'),head:6,gaze_x:-1,gaze_y:-.6},'think','fist');
+    pose('P07','Preocupado','E07',{...arm('R',80,65,-99),...arm('L',80,68,-98),head:4,nod:.6,lift_R:10,lift_L:10},'touch','touch');
+    pose('P10','Asiente','E08',{nod:1,gaze_y:.6,body:.3});
+    pose('P15','Observa arriba','E04',{nod:-1,gaze_y:-.79,turn:.45,head:-3});
+    pose('P16','Acompaña','E08',{...arm('R',143,73,-106),body:.8,head:3,nod:.28},'touch');
+    pose('P17','Listo para trabajar','E09',{...hip('R'),...hip('L'),nod:-.25,lift_R:6,lift_L:6},'fist','fist');
+    pose('P19','Mira a derecha','E02',{turn:1,gaze_x:1.75,body:1.8});
+    for(const [id,turn,nod] of [['P04',.58,-.4],['P13',-.58,-.4],['P14',-.22,.73],['P03',.52,0],['P11',-.52,0]]){
+      Object.assign(data.poses[id].params,{turn,nod});
+    }
+    Object.assign(data.poses.P06.params,{shoulder_R:60,shoulder_L:-60,elbow_R:99,elbow_L:99,lift_L:22,lift_R:22});
+    pose('P27','Pulgar arriba','E03',{...arm('R',-215,-16,178,1),head:-4,lift_R:10},'thumb');
+    pose('P28','Con llave inglesa','E02',{...arm('R',-211,33,166,1),turn:-.45,head:3},'wrench');
+    pose('P29','Con destornillador','E06',{...arm('L',-210,23,164,1),turn:.55,head:-3},'relaxed','driver');
+    pose('P30','Idea','E04',{...arm('R',-191,-66,171,1),...hip('L'),head:5,nod:-.42},'point','fist');
+    pose('P31','Sorpresa','E04',{...arm('R',-84,-105,190,1),...arm('L',-84,-105,190,1),lift_R:9,lift_L:9,nod:-.5},'touch','touch');
+    pose('P34','Cansado','E10',{...arm('L',-102,-134,243,1),head:8,nod:.62,body:3},'relaxed','touch');
+    pose('P36','¡Arreglado!','E03',{...arm('L',-211,-93,148,1),...arm('R',-218,13,147,1),head:-3,lift_L:17},'fist','wrench');
+    pose('P40','Reverencia','E12',{...arm('R',127,239,-53),...arm('L',127,239,-53),nod:1,lift_R:-9,lift_L:-9},'touch','touch');
+    return data;
+  }
+  // Las claves están expresadas en proporción de la duración de cada gesto.
+  function actions(data,original){
+    const out={},neutral={R:'relaxed',L:'relaxed'};
+    const specs=[
+      ['D01','P01','Espera',4.4,'Para escuchar una consulta.'],
+      ['D02','P02','Saludo',2.6,'Apertura de un reel.'],
+      ['D03','P03','Explica',3.2,'Dejá lugar a la derecha para el producto.'],
+      ['D04','P06','Celebra',2.4,'Reparación terminada.'],
+      ['D05','P05','Piensa',3.6,'Pausa para un diagnóstico.'],
+      ['D06','P12','Presenta',3,'Compará dos opciones.'],
+      ['D07','P10','Asiente',2,'Confirmación breve.'],
+      ['D08','P20','Despedida',3.4,'Cierre tranquilo.'],
+      ['D09','P01','Pasos',2.4,'Dos pasos alternados en el lugar.'],
+      ['D10','P06','Salto',2.2,'Impulso, vuelo y recuperación.'],
+      ['D11','P04','Señala a derecha',2.8,'Título o componente a la derecha.'],
+      ['D12','P13','Señala a izquierda',2.8,'Título o componente a la izquierda.'],
+      ['D13','P14','Señala abajo',2.6,'Indicá un enlace o un dato de contacto.'],
+      ['D14','P27','Pulgar arriba',2.2,'Todo listo para entregar.'],
+      ['D15','P07','Preocupado',3,'Presentá la falla.'],
+      ['D16','P16','Acompaña',3.2,'Agradecimiento o mensaje de confianza.'],
+      ['D17','P17','Listo para trabajar',2.6,'Entrada al taller.'],
+      ['D18','P30','Idea',2.4,'Mostrá la solución.'],
+      ['D19','P31','Sorpresa',2,'Reacción a un imprevisto.'],
+      ['D20','P40','Reverencia',2.8,'Gracias y cierre de video.'],
+      ['D21','P15','Mira arriba',2.6,'Revelá un título arriba de Fixie.'],
+      ['D22','P19','Mira a derecha',2.4,'Dirigí la atención hacia el equipo.'],
+      ['D23','P36','Arreglado',2.4,'Levanta la llave al terminar.'],
+      ['D24','P29','Destornillador',2.8,'Presenta la herramienta.'],
+    ];
+    for(const [id,pid,name,seconds,note] of specs){
+      const n=Number(id.slice(1)),p=data.poses[pid],orig=original[id],tracks={},feet={};
+      const stamp=u=>Math.round(seconds*u*10000)/10000;
+      const pairs=pts=>pts.map(([u,v])=>[stamp(u),v]);
+      const set=(k,...pts)=>{const rest=k==='root_y'?8:data.default[k];tracks[k]=pairs([[0,rest],...pts,[1,rest]])};
+      const keepTool=n===23||n===24;
+      const restHands=keepTool?{...neutral,L:p.hands.L}:neutral;
+      const first=.13+(n%4)*.017,last=.84+(n%3)*.025;
+      const exp=[1,9].includes(n)?'E01':p.expression;
+      const expressions=[[0,'E01'],[stamp(first),exp],[stamp(last),'E01'],[seconds,'E01']];
+      const blink=(u,r=.082)=>[stamp(u)-r,stamp(u)+r];
+      const blinks=n===1?[blink(.23),blink(.85,.095)]:n===9?[blink(.62)]:[blink(first),blink(last,.072)];
+      if([3,5,6,8,15,16,17,22].includes(n))blinks.splice(1,0,blink(.45+(n%5)*.044,.073));
+      let activeHands=n===10?{R:'fist',L:'fist'}:p.hands;
+      const midHands={...restHands};
+      for(const side of ['R','L'])if(restHands[side]!==activeHands[side])midHands[side]='half';
+      const hands=pairs([[0,restHands],[.095,midHands],[n===14?.289:.128,activeHands],[n===14?.724:.865,midHands],[.902,restHands],[1,restHands]]);
+      if(orig){
+        for(const [k,points] of Object.entries(orig.tracks))tracks[k]=pairs(points.map(([t,v])=>[t/4,v]));
+        for(const [side,obj] of Object.entries(orig.feet))feet[side]=Object.fromEntries(Object.entries(obj).map(([k,points])=>[k,pairs(points.map(([t,v])=>[t/4,v]))]));
+      }else{
+        const side=[12,13,14,18].includes(n)?-1:1;
+        set('root_x',[.09,-5*side],[.31,13*side],[.68,9*side],[.92,-3*side]);
+        set('root_y',[.11,16],[.32,7],[.59,11],[.84,13]);
+        set('body',[.1,-1*side],[.31,2*side],[.68,1*side],[.91,-.6*side]);
+      }
+      if(n>=11||n===5){
+        for(const [k,v] of Object.entries(p.params)){
+          const lead=k.startsWith('gaze')?-.125:k==='turn'?-.072:k==='head'||k==='nod'?-.025:k.startsWith('wrist')?.05:0;
+          const offset=lead+(k.endsWith('_L')&&n!==15?.022:0);
+          const rest=data.default[k];
+          set(k,[.14+offset,rest],[.345+offset,v],[.65+offset,v],[.92+offset*.7,rest]);
+        }
+      }
+      if([2,3,4,6,8,10].includes(n)){
+        for(const side of ([2,3,8].includes(n)?['L']:['L','R']))set('lift_'+side,[.1,-4],[.3,18],[.58,12],[.78,6]);
+      }
+      switch(n){
+        case 2:set('nod',[.12,-.4],[.33,.35],[.64,-.14]);break;
+        case 3:set('turn',[.18,.52],[.4,.33],[.56,.62],[.8,.15]);break;
+        case 4:
+          for(const [s,sign] of [['R',1],['L',-1]]){
+            set('shoulder_'+s,[.1,13*sign],[.266,61*sign],[.42,46*sign],[.63,59*sign],[.9,24*sign]);
+            set('elbow_'+s,[.12,-22],[.28,100],[.42,117],[.64,97],[.9,-16]);
+          }break;
+        case 5:
+          set('head',[.11,-2],[.34,6],[.6,4],[.72,7],[.94,-.7]);
+          set('gaze_x',[.18,-1],[.42,-.7],[.55,1.3],[.8,.5]);break;
+        case 7:
+          set('nod',[.12,-.38],[.28,1],[.415,-.21],[.51,.77],[.65,-.11],[.8,.04]);
+          set('body',[.25,.32],[.42,-.25],[.52,.21]);
+          set('head',[.13,-.25],[.29,.25],[.55,-.27]);break;
+        case 8:set('wrist_L',[.2,-6],[.36,21],[.59,-17],[.73,6],[.88,0]);set('nod',[.24,-.24],[.57,.54],[.8,.12]);break;
+        case 10:{
+          // Trayectoria balística, 0,616 s de vuelo. Sin meseta en la cima.
+          const arc=Array.from({length:17},(_,i)=>[.21+i*.28/16,-4*94*i/16*(1-i/16)]);
+          set('root_y',[.12,33],...arc.map(([u,y])=>[u,y+8]),[.55,34],[.66,6],[.74,12],[.85,8]);
+          for(const side of ['L','R']){
+            const m=side==='L'?-1:1;
+            feet[side]={y:pairs([[0,0],...arc.map(([u,y])=>[u,y*1.26]),[1,0]]),
+              angle:pairs([[0,0],[.21,0],[.34,-m*9],[.49,0],[1,0]])};
+            set('shoulder_'+side,[.12,8*m],[.32,59*m],[.46,51*m],[.59,19*m],[.76,29*m]);
+            set('elbow_'+side,[.13,-27],[.33,103],[.45,112],[.61,-26],[.76,-16]);
+          }
+          break;
+        }
+        case 11:case 12:case 13:{
+          const key='elbow_'+(n===11?'L':'R'),v=p.params[key];
+          set(key,[.12,-20],[.321,v],[.44,v-9],[.54,v],[.7,v],[.93,-16]);break;
+        }
+        case 14:case 18:case 23:case 24:{
+          const side=n<23?'R':'L',k='wrist_'+side,v=p.params[k];
+          set(k,[.17,0],[.38,v+6],[.48,v-4],[.64,v+3],[.78,v-3],[.94,0]);break;
+        }
+        case 16:set('nod',[.15,-.25],[.37,.72],[.58,.21],[.72,.36]);break;
+        case 19:set('root_y',[.08,18],[.23,5],[.46,13],[.69,8]);break;
+        case 20:set('root_y',[.13,6],[.36,35],[.55,35],[.84,6]);set('root_x',[.5,0]);set('body',[.5,0]);break;
+      }
+      if(keepTool){
+        // La herramienta permanece erguida incluso al bajar el brazo al costado.
+        const rest=arm('L',-182,139,138,1);
+        for(const k of Object.keys(rest)){
+          const v=p.params[k],r=rest[k];
+          tracks[k]=pairs([[0,r],[.10,r],[.32,v],[.47,v+(k==='wrist_L'?7:0)],[.63,v-(k==='wrist_L'?4:0)],[.72,v],[.95,r],[1,r]]);
+        }
+      }
+      out[id]={id,kind:'fixie-dynamic',legacy:orig?.legacy||'A01',name,seconds,fps:30,note,tracks,feet,hands,expressions,blinks};
+    }
+    return out;
+  }
+  class StickerController extends D.DynamicController {
+    constructor(svg,data,actions){
+      super(svg,data,actions);
+      svg.setAttribute("viewBox","-110 -107.5 1500 1875");
+    }
+    render(){
+      const notify=this.onFrame;
+      this.onFrame=null;
+      try{super.render()}finally{this.onFrame=notify}
+      const p=this.state.params,n=p.nod||0,t=p.turn||0;
+      const attr=(el,v)=>el.setAttribute('transform',v);
+      const node=id=>this.node(id);
+      // Las placas exteriores conservan el mismo ancho y alto. El plano del visor
+      // recorre el casco y, al girar, queda visible un panel lateral.
+      const head=node('head'),shell=node('head_shell');
+      if(!this.face){
+        const layer=document.createElementNS(this.svg.namespaceURI,'g');
+        shell.insertBefore(layer,shell.children[2]);
+        while(layer.nextElementSibling)layer.append(layer.nextElementSibling);
+        this.face=layer;
+        this.sidePlate=document.createElementNS(this.svg.namespaceURI,'path');
+        this.sidePlate.setAttribute('stroke',ink);
+        this.sidePlate.setAttribute('stroke-width','1.4');
+        this.sidePlate.setAttribute('fill',paper);
+        shell.insertBefore(this.sidePlate,layer);
+      }
+      attr(head,'translate('+(t*30)+' '+(-334+n*16)+') rotate('+p.head+')');
+      const x=t*4,y=n*5;
+      for(const group of [this.face,node('visor'),node('eyes')])attr(group,'translate('+x+' '+y+')');
+      const seam=shell.children[1],dx=t*3.5;
+      seam.setAttribute('d','M'+(26.3+dx)+' '+(31.6+y)+' V'+(28.5+y)+' Q'+(26.3+dx)+' 17 37 13.3 M'+(73.7+dx)+' '+(31.6+y)+' V'+(28.5+y)+' Q'+(73.7+dx)+' 17 63 13.3');
+      // El aro superior acompaña la extensión sin separar la cabeza del cuello.
+      node('neck').children[0].setAttribute('height',35-Math.min(0,n*12));
+      attr(node('neck').children[0],'translate(0 '+Math.min(0,n*12)+')');
+      attr(node('head_fin'),'translate('+(t*3)+' '+(-n*1.7)+')');
+      this.sidePlate.setAttribute('d','M15.5 32 Q'+(15.5+14*Math.abs(t))+' 28 '+(15.5+7*Math.abs(t))+' 44 Q'+(15.5+9*Math.abs(t))+' 59 15.5 54Z');
+      attr(this.sidePlate,t<0?'translate(99.4 0) scale(-1 1)':'translate(0 0)');
+      this.sidePlate.style.display=Math.abs(t)<.1?'none':'';
+      for(const [s,x,m] of [['R',-216,1],['L',215,-1]]){
+        const base='translate('+x+' '+(-218-(p['lift_'+s]||0))+') ';
+        attr(node('arm_'+s),base+'rotate('+p['shoulder_'+s]+') scale('+m+' 1)');
+        attr(node('shoulder_shell_'+s),base+'scale('+m+' 1)');
+        // Mover la misma pieza al frente, sin duplicar IDs ni perder el pivote.
+        const hand=node('hand_'+s),fore=node('forearm_'+s),torso=node('torso');
+        const front=['think','touch','point'].includes(this.state.hands[s]);
+        if(front){
+          if(hand.parentNode!==torso)torso.append(hand);
+          attr(hand,[node('arm_'+s),fore,hand].map(el=>el.getAttribute('transform')).join(' '));
+        }else if(hand.parentNode!==fore)fore.append(hand);
+      }
+      if(notify)notify({state:this.getState(),time:this.time,playing:this.playing});
+      return this;
+    }
+  }
+  return {arm,prepare,actions,StickerController};
+});
+
+},
+"lib/fixie-data.js":function(module,require){
+(function(g){const data={"version": "1.1.0", "canvas": [1280, 1600], "root_origin": [97, 75], "controls": {"root_x": {"label": "Desplazamiento X", "min": -2000, "max": 2000, "unit": "u"}, "root_y": {"label": "Desplazamiento Y", "min": -2000, "max": 2000, "unit": "u"}, "body": {"label": "Torso", "min": -5, "max": 5, "unit": "deg"}, "head": {"label": "Cabeza", "min": -12, "max": 12, "unit": "deg"}, "shoulder_R": {"label": "Hombro derecho", "min": -40, "max": 60, "unit": "deg"}, "shoulder_L": {"label": "Hombro izquierdo", "min": -60, "max": 40, "unit": "deg"}, "elbow_R": {"label": "Codo derecho", "min": -135, "max": 135, "unit": "deg"}, "elbow_L": {"label": "Codo izquierdo", "min": -135, "max": 135, "unit": "deg"}, "wrist_R": {"label": "Muñeca derecha", "min": -35, "max": 35, "unit": "deg"}, "wrist_L": {"label": "Muñeca izquierda", "min": -35, "max": 35, "unit": "deg"}, "hip_R": {"label": "Cadera derecha", "min": -15, "max": 15, "unit": "deg"}, "hip_L": {"label": "Cadera izquierda", "min": -15, "max": 15, "unit": "deg"}, "knee_R": {"label": "Rodilla derecha", "min": -35, "max": 35, "unit": "deg"}, "knee_L": {"label": "Rodilla izquierda", "min": -35, "max": 35, "unit": "deg"}, "ankle_R": {"label": "Tobillo derecho", "min": -20, "max": 20, "unit": "deg"}, "ankle_L": {"label": "Tobillo izquierdo", "min": -20, "max": 20, "unit": "deg"}, "gaze_x": {"label": "Mirada X", "min": -1.8, "max": 1.8, "unit": "head_u"}, "gaze_y": {"label": "Mirada Y", "min": -0.8, "max": 0.8, "unit": "head_u"}, "blink": {"label": "Parpadeo", "min": 0, "max": 1, "unit": "ratio"}}, "default": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expressions": {"E01": {"name": "Neutral", "eyes": [{"cx": 39, "cy": 44.7, "w": 5, "h": 12.8, "rot": 0, "kind": "capsule"}, {"cx": 61, "cy": 44.7, "w": 5, "h": 12.8, "rot": 0, "kind": "capsule"}], "note": "Dos cápsulas verticales. Estado base y cierre de cada acción."}, "E02": {"name": "Atento", "eyes": [{"cx": 40, "cy": 44.7, "w": 5.3, "h": 13.2, "rot": 0, "kind": "capsule"}, {"cx": 62, "cy": 44.7, "w": 5.3, "h": 13.2, "rot": 0, "kind": "capsule"}], "note": "Mirada dirigida, cabeza adelantada apenas. Escucha y presentación."}, "E03": {"name": "Contento", "eyes": [{"cx": 39, "cy": 45, "w": 8, "h": 5.5, "rot": 0, "kind": "arc"}, {"cx": 61, "cy": 45, "w": 8, "h": 5.5, "rot": 0, "kind": "arc"}], "note": "Arcos ascendentes del propio ojo. Hombros sueltos y manos abiertas."}, "E04": {"name": "Sorprendido", "eyes": [{"cx": 39, "cy": 44.7, "w": 7, "h": 14, "rot": 0, "kind": "capsule"}, {"cx": 61, "cy": 44.7, "w": 7, "h": 14, "rot": 0, "kind": "capsule"}], "note": "Sensores más anchos. Un único retroceso pequeño; después recupera."}, "E05": {"name": "Pensando", "eyes": [{"cx": 39, "cy": 43.8, "w": 5, "h": 13, "rot": -8, "kind": "capsule"}, {"cx": 61, "cy": 45.2, "w": 5, "h": 9.5, "rot": 8, "kind": "capsule"}], "note": "Asimetría leve y cabeza inclinada. Sin cejas adicionales."}, "E06": {"name": "Concentrado", "eyes": [{"cx": 39, "cy": 45, "w": 5.5, "h": 8, "rot": 0, "kind": "capsule"}, {"cx": 61, "cy": 45, "w": 5.5, "h": 8, "rot": 0, "kind": "capsule"}], "note": "Cápsulas cortas, cuerpo estable y mirada al trabajo."}, "E07": {"name": "Preocupado", "eyes": [{"cx": 39, "cy": 44.7, "w": 5, "h": 11.5, "rot": -12, "kind": "capsule"}, {"cx": 61, "cy": 44.7, "w": 5, "h": 11.5, "rot": 12, "kind": "capsule"}], "note": "Ojos inclinados hacia el centro; hombros ligeramente elevados."}, "E08": {"name": "Tranquilo", "eyes": [{"cx": 39, "cy": 45.2, "w": 5, "h": 10.2, "rot": 0, "kind": "capsule"}, {"cx": 61, "cy": 45.2, "w": 5, "h": 10.2, "rot": 0, "kind": "capsule"}], "note": "Movimiento lento, manos bajas y cabeza nivelada."}, "E09": {"name": "Orgulloso", "eyes": [{"cx": 39, "cy": 44.7, "w": 5.5, "h": 13.5, "rot": -4, "kind": "capsule"}, {"cx": 61, "cy": 44.7, "w": 5.5, "h": 13.5, "rot": 4, "kind": "capsule"}], "note": "Pecho elevado apenas y un asentimiento; celebra una reparación."}, "E10": {"name": "Cansado", "eyes": [{"cx": 39, "cy": 47, "w": 7, "h": 3.5, "rot": 6, "kind": "capsule"}, {"cx": 61, "cy": 47, "w": 7, "h": 3.5, "rot": -6, "kind": "capsule"}], "note": "Sólo para humor breve, no como estado habitual de atención."}, "E11": {"name": "Guiño", "eyes": [{"cx": 39, "cy": 44.7, "w": 5, "h": 12.8, "rot": 0, "kind": "capsule"}, {"cx": 61, "cy": 46, "w": 8, "h": 2.2, "rot": 0, "kind": "capsule"}], "note": "Guiño corto con el ojo izquierdo del personaje. Uso puntual."}, "E12": {"name": "Reposo", "eyes": [{"cx": 39, "cy": 47, "w": 7, "h": 1.8, "rot": 0, "kind": "capsule"}, {"cx": 61, "cy": 47, "w": 7, "h": 1.8, "rot": 0, "kind": "capsule"}], "note": "Dos trazos de reposo; se conservan ambos sensores."}}, "poses": {"P01": {"name": "Neutral", "expression": "E01", "params": {}, "hands": {"R": "relaxed", "L": "relaxed"}}, "P02": {"name": "Saludo", "expression": "E03", "params": {"shoulder_L": -38, "elbow_L": 125, "wrist_L": -12, "head": -3}, "hands": {"R": "relaxed", "L": "open"}}, "P03": {"name": "Explica", "expression": "E02", "params": {"shoulder_L": -13, "elbow_L": 95, "wrist_L": 5, "head": 3, "gaze_x": 1}, "hands": {"R": "relaxed", "L": "open"}}, "P04": {"name": "Señala", "expression": "E02", "params": {"shoulder_L": -30, "elbow_L": 105, "wrist_L": 3, "head": 5, "gaze_x": 1.6}, "hands": {"R": "relaxed", "L": "point"}}, "P05": {"name": "Piensa", "expression": "E05", "params": {"shoulder_R": -35, "elbow_R": -125, "wrist_R": -10, "head": 7}, "hands": {"R": "fist", "L": "relaxed"}}, "P06": {"name": "Celebra", "expression": "E03", "params": {"shoulder_R": 48, "elbow_R": 119, "shoulder_L": -48, "elbow_L": 119, "head": -2}, "hands": {"R": "open", "L": "open"}}, "P07": {"name": "Preocupado", "expression": "E07", "params": {"shoulder_R": 20, "elbow_R": -8, "shoulder_L": -20, "elbow_L": -8, "head": 5, "body": -1}, "hands": {"R": "open", "L": "open"}}, "P08": {"name": "Reposo", "expression": "E12", "params": {"head": 4, "shoulder_R": 23, "shoulder_L": -23}, "hands": {"R": "relaxed", "L": "relaxed"}}, "P09": {"name": "Escucha", "expression": "E02", "params": {"head": -6, "gaze_x": -0.7, "elbow_R": -10, "elbow_L": -10}, "hands": {"R": "relaxed", "L": "relaxed"}}, "P10": {"name": "Asiente", "expression": "E08", "params": {"head": 6}, "hands": {"R": "relaxed", "L": "relaxed"}}, "P11": {"name": "Presenta a izquierda", "expression": "E02", "params": {"shoulder_R": 13, "elbow_R": 95, "wrist_R": -5, "head": -3, "gaze_x": -1}, "hands": {"R": "open", "L": "relaxed"}}, "P12": {"name": "Presenta con ambas", "expression": "E02", "params": {"shoulder_R": 15, "elbow_R": 95, "wrist_R": -6, "shoulder_L": -15, "elbow_L": 95, "wrist_L": 6}, "hands": {"R": "open", "L": "open"}}, "P13": {"name": "Señala a izquierda", "expression": "E02", "params": {"shoulder_R": 30, "elbow_R": 105, "wrist_R": -3, "head": -5, "gaze_x": -1.6}, "hands": {"R": "point", "L": "relaxed"}}, "P14": {"name": "Señala abajo", "expression": "E02", "params": {"shoulder_R": 40, "elbow_R": -20, "wrist_R": -12, "head": 4, "gaze_x": -0.4, "gaze_y": 0.5}, "hands": {"R": "point", "L": "relaxed"}}, "P15": {"name": "Observa arriba", "expression": "E04", "params": {"gaze_y": -0.7}, "hands": {"R": "relaxed", "L": "relaxed"}}, "P16": {"name": "Acompaña", "expression": "E08", "params": {"shoulder_R": 20, "shoulder_L": -20, "elbow_R": -2, "elbow_L": -2, "body": 0.8, "head": 3}, "hands": {"R": "open", "L": "open"}}, "P17": {"name": "Listo para trabajar", "expression": "E09", "params": {"elbow_R": -12, "elbow_L": -12, "head": -2, "body": -1}, "hands": {"R": "fist", "L": "fist"}}, "P18": {"name": "Pregunta", "expression": "E05", "params": {"shoulder_R": 10, "elbow_R": 110, "wrist_R": 3, "head": -8}, "hands": {"R": "open", "L": "relaxed"}}, "P19": {"name": "Mira a derecha", "expression": "E02", "params": {"head": 8, "gaze_x": 1.6}, "hands": {"R": "relaxed", "L": "relaxed"}}, "P20": {"name": "Despedida", "expression": "E03", "params": {"shoulder_L": -20, "elbow_L": 115, "wrist_L": 10, "head": 5}, "hands": {"R": "relaxed", "L": "open"}}}, "animations": {"A01": {"name": "Espera", "seconds": 4, "fps": 24, "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 1, "params": {"root_x": 0, "root_y": 0, "body": 0.6, "head": -0.8, "shoulder_R": 27, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -27, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 2, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 1.2, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 3, "params": {"root_x": 0, "root_y": 0, "body": -0.6, "head": 0.8, "shoulder_R": 25, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -25, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[0.85, 1.04], [2.7, 2.9]]}, "A02": {"name": "Saludo", "seconds": 4, "fps": 24, "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.65, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -38, "elbow_L": 125, "wrist_L": -12, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 1.05, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -38, "elbow_L": 125, "wrist_L": 16, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 1.4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -38, "elbow_L": 125, "wrist_L": -15, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 1.8, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -38, "elbow_L": 125, "wrist_L": 16, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 2.2, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -38, "elbow_L": 125, "wrist_L": -15, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 2.8, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -38, "elbow_L": 125, "wrist_L": -12, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 3.6, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[3.15, 3.32]]}, "A03": {"name": "Explica", "seconds": 4, "fps": 24, "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.8, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -13, "elbow_L": 95, "wrist_L": 5, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 1, "gaze_y": 0, "blink": 0}, "expression": "E02", "hands": {"R": "relaxed", "L": "open"}}, {"t": 1.5, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -2, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -13, "elbow_L": 75, "wrist_L": 5, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 1, "gaze_y": 0, "blink": 0}, "expression": "E02", "hands": {"R": "relaxed", "L": "open"}}, {"t": 2.4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -13, "elbow_L": 89, "wrist_L": 5, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 1, "gaze_y": 0, "blink": 0}, "expression": "E02", "hands": {"R": "relaxed", "L": "open"}}, {"t": 3.4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[2.65, 2.82]]}, "A04": {"name": "Celebra", "seconds": 4, "fps": 24, "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.6, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 3, "shoulder_R": 5, "elbow_R": -30, "wrist_R": 0, "shoulder_L": -5, "elbow_L": 30, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E09", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 1.3, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -2, "shoulder_R": 48, "elbow_R": 119, "wrist_R": 0, "shoulder_L": -48, "elbow_L": 119, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "open", "L": "open"}}, {"t": 1.8, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 2, "shoulder_R": 48, "elbow_R": 119, "wrist_R": 0, "shoulder_L": -48, "elbow_L": 119, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "open", "L": "open"}}, {"t": 2.35, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -2, "shoulder_R": 48, "elbow_R": 119, "wrist_R": 0, "shoulder_L": -48, "elbow_L": 119, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "open", "L": "open"}}, {"t": 3.5, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[3.6, 3.78]]}, "A05": {"name": "Piensa", "seconds": 4, "fps": 24, "stateMode": "hold", "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.85, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 7, "shoulder_R": -35, "elbow_R": -125, "wrist_R": -10, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E05", "hands": {"R": "fist", "L": "relaxed"}}, {"t": 2.2, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 4, "shoulder_R": -35, "elbow_R": -125, "wrist_R": -10, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E05", "hands": {"R": "fist", "L": "relaxed"}}, {"t": 3.4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[0.75, 0.94], [3.2, 3.38]]}, "A06": {"name": "Presenta", "seconds": 4, "fps": 24, "stateMode": "hold", "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.9, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 15, "elbow_R": 95, "wrist_R": -6, "shoulder_L": -15, "elbow_L": 95, "wrist_L": 6, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E02", "hands": {"R": "open", "L": "open"}}, {"t": 2.3, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 15, "elbow_R": 95, "wrist_R": -6, "shoulder_L": -15, "elbow_L": 95, "wrist_L": 6, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E02", "hands": {"R": "open", "L": "open"}}, {"t": 3.5, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[0.8, 0.98], [2.6, 2.78]]}, "A07": {"name": "Asiente", "seconds": 4, "fps": 24, "stateMode": "hold", "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.7, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -6, "shoulder_R": 26, "elbow_R": -10, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -10, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": -0.7, "gaze_y": 0, "blink": 0}, "expression": "E02", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 1.1, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 6, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E08", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 1.5, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": -3, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E08", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 1.85, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 6, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E08", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 2.3, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E08", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 3.4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[0.58, 0.76], [2.6, 2.79]]}, "A08": {"name": "Despedida", "seconds": 4, "fps": 24, "stateMode": "hold", "frames": [{"t": 0, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 0.7, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 5, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -20, "elbow_L": 115, "wrist_L": 10, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 1.2, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 5, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -20, "elbow_L": 115, "wrist_L": -12, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 1.65, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 5, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -20, "elbow_L": 115, "wrist_L": 12, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 2.2, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 5, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -20, "elbow_L": 115, "wrist_L": 10, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E03", "hands": {"R": "relaxed", "L": "open"}}, {"t": 3.4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}, {"t": 4, "params": {"root_x": 0, "root_y": 0, "body": 0, "head": 0, "shoulder_R": 26, "elbow_R": -16, "wrist_R": 0, "shoulder_L": -26, "elbow_L": -16, "wrist_L": 0, "hip_R": 0, "knee_R": 0, "ankle_R": 0, "hip_L": 0, "knee_L": 0, "ankle_L": 0, "gaze_x": 0, "gaze_y": 0, "blink": 0}, "expression": "E01", "hands": {"R": "relaxed", "L": "relaxed"}}], "blinks": [[0.6, 0.79], [3.3, 3.49]]}}, "hands": {"relaxed": "<rect x=\"-43\" y=\"-13\" width=\"86\" height=\"34\" rx=\"15\" fill=\"#142C3A\" stroke=\"#142C3A\" stroke-width=\"8\"/><path d=\"M-51 64Q-62 95-36 125Q-22 143-7 131Q4 122-11 108L-21 72Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-23 66Q-31 95-4 120Q13 137 26 123Q37 111 20 97L8 68Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M4 64Q1 88 25 108Q42 122 53 108Q64 94 45 80L34 58Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M33 28Q60 27 72 57L70 88Q64 106 48 96L39 69L21 56Z\" fill=\"#142C3A\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-46 11Q-10-5 29 13L39 55Q23 82-27 80L-52 59Q-59 31-46 11Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />", "open": "<rect x=\"-43\" y=\"-13\" width=\"86\" height=\"34\" rx=\"15\" fill=\"#142C3A\" stroke=\"#142C3A\" stroke-width=\"8\"/><path d=\"M-50 58Q-72 84-66 132Q-64 151-48 150Q-34 147-37 128L-31 75Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-24 58Q-40 93-27 150Q-23 167-8 163Q5 159-1 142L4 64Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M6 58Q-4 95 13 143Q19 158 32 151Q45 145 36 130L32 63Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M30 34Q57 26 74 53L86 88Q89 105 72 110Q59 112 52 96L39 75L19 62Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-45 11Q-7-5 31 15L40 60Q20 91-30 79L-53 59Q-60 30-45 11Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />", "point": "<rect x=\"-43\" y=\"-13\" width=\"86\" height=\"34\" rx=\"15\" fill=\"#142C3A\" stroke=\"#142C3A\" stroke-width=\"8\"/><path d=\"M-47 55Q-65 95-54 165Q-51 184-35 181Q-21 178-26 160L-20 67Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-29 61Q-40 91 -18 118Q-3 129 7 116Q15 104 0 91L-1 65Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M0 61Q-11 91 11 118Q26 129 36 116Q44 104 29 91L28 65Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M29 34Q58 27 72 54L69 91Q66 107 51 102L35 76L17 61Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-46 12Q-7-4 30 15L38 57Q15 86-29 77L-53 56Q-57 29-46 12Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />", "fist": "<rect x=\"-43\" y=\"-13\" width=\"86\" height=\"34\" rx=\"15\" fill=\"#142C3A\" stroke=\"#142C3A\" stroke-width=\"8\"/><path d=\"M-49 25Q-28 1 12 12Q43 13 52 41L56 89Q51 116 18 119H-23Q-56 112-60 85Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M-42 69Q-12 53 35 68M-22 69L-20 108M5 65L7 110\" fill=\"none\" stroke=\"#142C3A\" stroke-width=\"5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M29 25Q60 20 72 48L65 77Q57 92 42 82L22 57Z\" fill=\"#F7F4ED\" stroke=\"#142C3A\" stroke-width=\"9\" stroke-linejoin=\"round\" stroke-linecap=\"round\" />"}};if(typeof module==="object"&&module.exports)module.exports=data;else g.FIXIE_DATA=data;})(typeof globalThis!=="undefined"?globalThis:this);
+
+},
+"lib/acciones.json":function(module,require){
+module.exports={
+  "D01": {
+    "kind": "fixie-dynamic",
+    "id": "D01",
+    "name": "Espera con balance",
+    "legacy": "A01",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.95,
+          -10
+        ],
+        [
+          2.05,
+          2
+        ],
+        [
+          3.05,
+          11
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          1.1,
+          12
+        ],
+        [
+          2.1,
+          8
+        ],
+        [
+          3.15,
+          11
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.9,
+          -1.3
+        ],
+        [
+          2.1,
+          0.3
+        ],
+        [
+          3.05,
+          1.3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          1.12,
+          1.5
+        ],
+        [
+          2.25,
+          -0.3
+        ],
+        [
+          3.3,
+          -1.4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          1.2,
+          28
+        ],
+        [
+          2.4,
+          24
+        ],
+        [
+          3.3,
+          26
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.95,
+          -24
+        ],
+        [
+          2.1,
+          -28
+        ],
+        [
+          3.15,
+          -26
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "wrist_R": [
+        [
+          0,
+          0
+        ],
+        [
+          1.4,
+          2
+        ],
+        [
+          2.5,
+          -2
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "wrist_L": [
+        [
+          0,
+          0
+        ],
+        [
+          1.1,
+          -2
+        ],
+        [
+          2.4,
+          2
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "gaze_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.62,
+          -0.8
+        ],
+        [
+          1.7,
+          0
+        ],
+        [
+          2.7,
+          0.8
+        ],
+        [
+          3.5,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.85,
+        1.04
+      ],
+      [
+        2.7,
+        2.9
+      ]
+    ],
+    "note": "Cambios de peso pequeños; ambos tobillos anclados."
+  },
+  "D02": {
+    "kind": "fixie-dynamic",
+    "id": "D02",
+    "name": "Saludo con impulso",
+    "legacy": "A02",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.24,
+          -6
+        ],
+        [
+          0.74,
+          18
+        ],
+        [
+          1.4,
+          12
+        ],
+        [
+          2.3,
+          16
+        ],
+        [
+          3.28,
+          -3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.23,
+          17
+        ],
+        [
+          0.66,
+          9
+        ],
+        [
+          1.2,
+          13
+        ],
+        [
+          1.8,
+          9
+        ],
+        [
+          2.4,
+          12
+        ],
+        [
+          3.25,
+          10
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.22,
+          -1.1
+        ],
+        [
+          0.69,
+          2.7
+        ],
+        [
+          1.42,
+          1.6
+        ],
+        [
+          2.35,
+          2.2
+        ],
+        [
+          3.3,
+          -0.6
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.37,
+          2.4
+        ],
+        [
+          0.91,
+          -4.6
+        ],
+        [
+          1.8,
+          -2.5
+        ],
+        [
+          2.7,
+          -3.2
+        ],
+        [
+          3.5,
+          0.8
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "gaze_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.16,
+          1.2
+        ],
+        [
+          0.85,
+          0.4
+        ],
+        [
+          2.8,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.24,
+          -18
+        ],
+        [
+          0.63,
+          -46
+        ],
+        [
+          0.89,
+          -38
+        ],
+        [
+          2.65,
+          -38
+        ],
+        [
+          3.5,
+          -26
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.32,
+          -25
+        ],
+        [
+          0.78,
+          131
+        ],
+        [
+          1.0,
+          119
+        ],
+        [
+          2.7,
+          125
+        ],
+        [
+          3.55,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "wrist_L": [
+        [
+          0,
+          0
+        ],
+        [
+          0.46,
+          -8
+        ],
+        [
+          0.94,
+          22
+        ],
+        [
+          1.29,
+          -21
+        ],
+        [
+          1.66,
+          22
+        ],
+        [
+          2.03,
+          -20
+        ],
+        [
+          2.42,
+          17
+        ],
+        [
+          2.8,
+          -6
+        ],
+        [
+          3.6,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.8,
+          29
+        ],
+        [
+          1.55,
+          23
+        ],
+        [
+          2.65,
+          28
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.9,
+          -21
+        ],
+        [
+          2.2,
+          -12
+        ],
+        [
+          4,
+          -16
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E03"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "relaxed",
+          "L": "open"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "El peso anticipa el brazo y la muñeca termina el gesto."
+  },
+  "D03": {
+    "kind": "fixie-dynamic",
+    "id": "D03",
+    "name": "Explica con intención",
+    "legacy": "A03",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.27,
+          -5
+        ],
+        [
+          0.87,
+          17
+        ],
+        [
+          1.7,
+          10
+        ],
+        [
+          2.5,
+          19
+        ],
+        [
+          3.3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.3,
+          14
+        ],
+        [
+          0.85,
+          9
+        ],
+        [
+          1.7,
+          14
+        ],
+        [
+          2.5,
+          9
+        ],
+        [
+          3.5,
+          11
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          -0.8
+        ],
+        [
+          0.78,
+          2.7
+        ],
+        [
+          1.65,
+          1.1
+        ],
+        [
+          2.4,
+          2.5
+        ],
+        [
+          3.4,
+          -0.4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.45,
+          -1
+        ],
+        [
+          0.98,
+          4.6
+        ],
+        [
+          1.9,
+          -2.7
+        ],
+        [
+          2.75,
+          3.8
+        ],
+        [
+          3.6,
+          -0.6
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "gaze_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.22,
+          1.5
+        ],
+        [
+          1.2,
+          0.8
+        ],
+        [
+          1.6,
+          0
+        ],
+        [
+          2.14,
+          1.3
+        ],
+        [
+          3.1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.23,
+          -31
+        ],
+        [
+          0.72,
+          -9
+        ],
+        [
+          1.2,
+          -15
+        ],
+        [
+          2.35,
+          -10
+        ],
+        [
+          3.45,
+          -26
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.37,
+          -25
+        ],
+        [
+          0.89,
+          104
+        ],
+        [
+          1.5,
+          78
+        ],
+        [
+          2.34,
+          100
+        ],
+        [
+          2.9,
+          87
+        ],
+        [
+          3.65,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "wrist_L": [
+        [
+          0,
+          0
+        ],
+        [
+          0.53,
+          -12
+        ],
+        [
+          1.02,
+          12
+        ],
+        [
+          1.78,
+          -5
+        ],
+        [
+          2.54,
+          11
+        ],
+        [
+          3.55,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.95,
+          24
+        ],
+        [
+          2.3,
+          29
+        ],
+        [
+          4,
+          26
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E02"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "relaxed",
+          "L": "open"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Dos acentos de explicación con mirada previa y recuperación del torso."
+  },
+  "D04": {
+    "kind": "fixie-dynamic",
+    "id": "D04",
+    "name": "Celebra con rebote",
+    "legacy": "A04",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.35,
+          -6
+        ],
+        [
+          1.0,
+          10
+        ],
+        [
+          1.55,
+          -8
+        ],
+        [
+          2.2,
+          9
+        ],
+        [
+          3.25,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.32,
+          25
+        ],
+        [
+          0.91,
+          5
+        ],
+        [
+          1.45,
+          19
+        ],
+        [
+          1.93,
+          6
+        ],
+        [
+          2.4,
+          17
+        ],
+        [
+          3.25,
+          10
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.32,
+          -2
+        ],
+        [
+          1.0,
+          2.8
+        ],
+        [
+          1.65,
+          -2.6
+        ],
+        [
+          2.24,
+          2.1
+        ],
+        [
+          3.45,
+          -0.5
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.45,
+          2.5
+        ],
+        [
+          1.16,
+          -4
+        ],
+        [
+          1.88,
+          3
+        ],
+        [
+          2.52,
+          -2
+        ],
+        [
+          3.6,
+          0.5
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.36,
+          8
+        ],
+        [
+          0.97,
+          54
+        ],
+        [
+          1.3,
+          46
+        ],
+        [
+          2.4,
+          50
+        ],
+        [
+          3.5,
+          26
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.35,
+          -8
+        ],
+        [
+          0.89,
+          -54
+        ],
+        [
+          1.3,
+          -46
+        ],
+        [
+          2.35,
+          -50
+        ],
+        [
+          3.5,
+          -26
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.4,
+          -30
+        ],
+        [
+          1.09,
+          127
+        ],
+        [
+          1.55,
+          111
+        ],
+        [
+          2.4,
+          121
+        ],
+        [
+          3.6,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.38,
+          -30
+        ],
+        [
+          1.0,
+          127
+        ],
+        [
+          1.52,
+          112
+        ],
+        [
+          2.35,
+          121
+        ],
+        [
+          3.6,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "wrist_R": [
+        [
+          0,
+          0
+        ],
+        [
+          1.3,
+          9
+        ],
+        [
+          1.88,
+          -7
+        ],
+        [
+          2.5,
+          5
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "wrist_L": [
+        [
+          0,
+          0
+        ],
+        [
+          1.24,
+          -9
+        ],
+        [
+          1.8,
+          7
+        ],
+        [
+          2.5,
+          -5
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E03"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "open",
+          "L": "open"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Preparación, extensión y dos rebotes con las botas apoyadas."
+  },
+  "D05": {
+    "kind": "fixie-dynamic",
+    "id": "D05",
+    "name": "Piensa y encuentra",
+    "legacy": "A05",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          4
+        ],
+        [
+          0.95,
+          -17
+        ],
+        [
+          2.2,
+          -12
+        ],
+        [
+          3.25,
+          3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.32,
+          13
+        ],
+        [
+          1.0,
+          11
+        ],
+        [
+          2.2,
+          16
+        ],
+        [
+          3.1,
+          9
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.32,
+          0.7
+        ],
+        [
+          0.9,
+          -2.1
+        ],
+        [
+          2.4,
+          -1.4
+        ],
+        [
+          3.3,
+          0.5
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.47,
+          -1.5
+        ],
+        [
+          1.15,
+          8
+        ],
+        [
+          2.13,
+          5
+        ],
+        [
+          2.7,
+          8
+        ],
+        [
+          3.6,
+          -0.8
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "gaze_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          -1
+        ],
+        [
+          1.2,
+          -0.6
+        ],
+        [
+          2.22,
+          0.8
+        ],
+        [
+          3.1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "gaze_y": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          2.45,
+          -0.3
+        ],
+        [
+          3.25,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.34,
+          30
+        ],
+        [
+          0.85,
+          -38
+        ],
+        [
+          1.12,
+          -34
+        ],
+        [
+          2.7,
+          -35
+        ],
+        [
+          3.5,
+          26
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.4,
+          -7
+        ],
+        [
+          1.02,
+          -131
+        ],
+        [
+          1.4,
+          -124
+        ],
+        [
+          2.7,
+          -127
+        ],
+        [
+          3.6,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "wrist_R": [
+        [
+          0,
+          0
+        ],
+        [
+          0.65,
+          3
+        ],
+        [
+          1.25,
+          -13
+        ],
+        [
+          2.65,
+          -7
+        ],
+        [
+          3.6,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.9,
+          -23
+        ],
+        [
+          2.6,
+          -19
+        ],
+        [
+          4,
+          -16
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E05"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "fist",
+          "L": "relaxed"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "La mirada empieza antes de que la mano llegue al mentón."
+  },
+  "D06": {
+    "kind": "fixie-dynamic",
+    "id": "D06",
+    "name": "Presenta con ambas",
+    "legacy": "A06",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          -6
+        ],
+        [
+          0.95,
+          10
+        ],
+        [
+          1.85,
+          -12
+        ],
+        [
+          2.7,
+          13
+        ],
+        [
+          3.4,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.28,
+          18
+        ],
+        [
+          0.86,
+          8
+        ],
+        [
+          1.8,
+          14
+        ],
+        [
+          2.6,
+          9
+        ],
+        [
+          3.4,
+          11
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.3,
+          -1.2
+        ],
+        [
+          0.9,
+          1.8
+        ],
+        [
+          1.8,
+          -1.8
+        ],
+        [
+          2.7,
+          2
+        ],
+        [
+          3.5,
+          -0.4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.42,
+          1.4
+        ],
+        [
+          1.15,
+          -3.4
+        ],
+        [
+          2.08,
+          3.3
+        ],
+        [
+          2.95,
+          -2.6
+        ],
+        [
+          3.7,
+          0.3
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "gaze_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          -1.2
+        ],
+        [
+          1.45,
+          1.2
+        ],
+        [
+          2.8,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.32,
+          30
+        ],
+        [
+          0.79,
+          11
+        ],
+        [
+          1.17,
+          16
+        ],
+        [
+          2.7,
+          15
+        ],
+        [
+          3.5,
+          26
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.34,
+          -30
+        ],
+        [
+          0.9,
+          -10
+        ],
+        [
+          1.27,
+          -16
+        ],
+        [
+          2.65,
+          -15
+        ],
+        [
+          3.5,
+          -26
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.4,
+          -23
+        ],
+        [
+          0.93,
+          105
+        ],
+        [
+          1.4,
+          90
+        ],
+        [
+          2.6,
+          99
+        ],
+        [
+          3.6,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.45,
+          -23
+        ],
+        [
+          1.05,
+          104
+        ],
+        [
+          1.5,
+          91
+        ],
+        [
+          2.75,
+          99
+        ],
+        [
+          3.65,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "wrist_R": [
+        [
+          0,
+          0
+        ],
+        [
+          1.14,
+          -11
+        ],
+        [
+          1.85,
+          -3
+        ],
+        [
+          2.8,
+          -8
+        ],
+        [
+          3.7,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "wrist_L": [
+        [
+          0,
+          0
+        ],
+        [
+          1.26,
+          11
+        ],
+        [
+          2.0,
+          3
+        ],
+        [
+          2.8,
+          8
+        ],
+        [
+          3.7,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E02"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "open",
+          "L": "open"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Los dos brazos llegan con un pequeño desfase y el cuerpo acompaña."
+  },
+  "D07": {
+    "kind": "fixie-dynamic",
+    "id": "D07",
+    "name": "Asiente con el cuerpo",
+    "legacy": "A07",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.6,
+          -6
+        ],
+        [
+          1.45,
+          4
+        ],
+        [
+          2.25,
+          -3
+        ],
+        [
+          3.1,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.55,
+          10
+        ],
+        [
+          0.95,
+          16
+        ],
+        [
+          1.3,
+          8
+        ],
+        [
+          1.75,
+          14
+        ],
+        [
+          2.1,
+          8
+        ],
+        [
+          3.25,
+          10
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.6,
+          -0.7
+        ],
+        [
+          1.0,
+          1.5
+        ],
+        [
+          1.37,
+          -0.6
+        ],
+        [
+          1.8,
+          1.2
+        ],
+        [
+          2.3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.6,
+          -4
+        ],
+        [
+          1.12,
+          8
+        ],
+        [
+          1.48,
+          -3.4
+        ],
+        [
+          1.94,
+          6
+        ],
+        [
+          2.42,
+          -1.5
+        ],
+        [
+          3.2,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.85,
+          -12
+        ],
+        [
+          1.8,
+          -18
+        ],
+        [
+          2.8,
+          -14
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.95,
+          -12
+        ],
+        [
+          1.85,
+          -18
+        ],
+        [
+          2.85,
+          -14
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "gaze_y": [
+        [
+          0,
+          0
+        ],
+        [
+          0.92,
+          0.4
+        ],
+        [
+          1.4,
+          0
+        ],
+        [
+          1.78,
+          0.25
+        ],
+        [
+          2.3,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E08"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Dos acentos de asentimiento acompañados por rodillas y torso."
+  },
+  "D08": {
+    "kind": "fixie-dynamic",
+    "id": "D08",
+    "name": "Despedida cálida",
+    "legacy": "A08",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.25,
+          -4
+        ],
+        [
+          0.88,
+          16
+        ],
+        [
+          1.75,
+          11
+        ],
+        [
+          2.5,
+          17
+        ],
+        [
+          3.3,
+          -2
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.28,
+          15
+        ],
+        [
+          0.84,
+          8
+        ],
+        [
+          1.65,
+          12
+        ],
+        [
+          2.4,
+          9
+        ],
+        [
+          3.4,
+          11
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.27,
+          -1
+        ],
+        [
+          0.82,
+          2.3
+        ],
+        [
+          1.8,
+          1.3
+        ],
+        [
+          2.55,
+          2
+        ],
+        [
+          3.4,
+          -0.4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.46,
+          -1
+        ],
+        [
+          1.08,
+          5.4
+        ],
+        [
+          1.95,
+          3.5
+        ],
+        [
+          2.8,
+          4
+        ],
+        [
+          3.65,
+          -0.5
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.3,
+          -30
+        ],
+        [
+          0.75,
+          -15
+        ],
+        [
+          1.05,
+          -20
+        ],
+        [
+          2.8,
+          -20
+        ],
+        [
+          3.5,
+          -26
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.35,
+          -23
+        ],
+        [
+          0.93,
+          124
+        ],
+        [
+          1.3,
+          113
+        ],
+        [
+          2.7,
+          117
+        ],
+        [
+          3.6,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "wrist_L": [
+        [
+          0,
+          0
+        ],
+        [
+          0.6,
+          3
+        ],
+        [
+          1.12,
+          20
+        ],
+        [
+          1.58,
+          -17
+        ],
+        [
+          2.02,
+          20
+        ],
+        [
+          2.5,
+          -13
+        ],
+        [
+          2.95,
+          7
+        ],
+        [
+          3.65,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.95,
+          28
+        ],
+        [
+          2.45,
+          24
+        ],
+        [
+          4,
+          26
+        ]
+      ]
+    },
+    "feet": {},
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E03"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "relaxed",
+          "L": "open"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Saludo más pequeño, con transferencia de peso y cierre progresivo."
+  },
+  "D09": {
+    "kind": "fixie-dynamic",
+    "id": "D09",
+    "name": "Pasos en el lugar",
+    "legacy": "A01",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.45,
+          -21
+        ],
+        [
+          1.12,
+          -17
+        ],
+        [
+          1.9,
+          21
+        ],
+        [
+          2.65,
+          16
+        ],
+        [
+          3.4,
+          -8
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.4,
+          12
+        ],
+        [
+          1.0,
+          8
+        ],
+        [
+          1.55,
+          14
+        ],
+        [
+          2.2,
+          8
+        ],
+        [
+          2.95,
+          14
+        ],
+        [
+          3.5,
+          9
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          -2
+        ],
+        [
+          1.2,
+          -1
+        ],
+        [
+          1.95,
+          2
+        ],
+        [
+          2.7,
+          1
+        ],
+        [
+          3.45,
+          -0.8
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.7,
+          2
+        ],
+        [
+          1.45,
+          0.3
+        ],
+        [
+          2.15,
+          -2
+        ],
+        [
+          2.9,
+          -0.3
+        ],
+        [
+          3.6,
+          0.8
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.85,
+          34
+        ],
+        [
+          1.5,
+          25
+        ],
+        [
+          2.3,
+          18
+        ],
+        [
+          3.15,
+          28
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.85,
+          -18
+        ],
+        [
+          1.5,
+          -25
+        ],
+        [
+          2.3,
+          -34
+        ],
+        [
+          3.15,
+          -24
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          1.05,
+          -24
+        ],
+        [
+          2.5,
+          -8
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          1.05,
+          -8
+        ],
+        [
+          2.5,
+          -24
+        ],
+        [
+          4,
+          -16
+        ]
+      ]
+    },
+    "feet": {
+      "L": {
+        "x": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ],
+          [
+            0.94,
+            24
+          ],
+          [
+            1.4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0
+          ],
+          [
+            0.94,
+            -28
+          ],
+          [
+            1.4,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "R": {
+        "x": [
+          [
+            0,
+            0
+          ],
+          [
+            1.95,
+            0
+          ],
+          [
+            2.4,
+            -24
+          ],
+          [
+            2.9,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            1.95,
+            0
+          ],
+          [
+            2.4,
+            -28
+          ],
+          [
+            2.9,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E02"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Dos pasos frontales alternos. El pie de apoyo queda fijo; cada pie vuelve a su sitio."
+  },
+  "D10": {
+    "kind": "fixie-dynamic",
+    "id": "D10",
+    "name": "Saltito con aterrizaje",
+    "legacy": "A04",
+    "seconds": 4,
+    "fps": 30,
+    "tracks": {
+      "root_y": [
+        [
+          0,
+          8
+        ],
+        [
+          0.43,
+          27
+        ],
+        [
+          0.76,
+          11
+        ],
+        [
+          1.12,
+          -56
+        ],
+        [
+          1.38,
+          -56
+        ],
+        [
+          1.79,
+          29
+        ],
+        [
+          2.08,
+          8
+        ],
+        [
+          2.4,
+          15
+        ],
+        [
+          2.9,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "root_x": [
+        [
+          0,
+          0
+        ],
+        [
+          0.45,
+          -3
+        ],
+        [
+          1.2,
+          2
+        ],
+        [
+          1.82,
+          -2
+        ],
+        [
+          2.4,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "body": [
+        [
+          0,
+          0
+        ],
+        [
+          0.45,
+          -1.6
+        ],
+        [
+          1.05,
+          1.4
+        ],
+        [
+          1.5,
+          -0.8
+        ],
+        [
+          1.85,
+          1.3
+        ],
+        [
+          2.4,
+          -0.4
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "head": [
+        [
+          0,
+          0
+        ],
+        [
+          0.56,
+          3
+        ],
+        [
+          1.2,
+          -3
+        ],
+        [
+          1.9,
+          2.5
+        ],
+        [
+          2.5,
+          -1
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "shoulder_R": [
+        [
+          0,
+          26
+        ],
+        [
+          0.46,
+          10
+        ],
+        [
+          1.12,
+          52
+        ],
+        [
+          1.5,
+          47
+        ],
+        [
+          2.05,
+          22
+        ],
+        [
+          2.6,
+          28
+        ],
+        [
+          4,
+          26
+        ]
+      ],
+      "shoulder_L": [
+        [
+          0,
+          -26
+        ],
+        [
+          0.46,
+          -10
+        ],
+        [
+          1.12,
+          -52
+        ],
+        [
+          1.5,
+          -47
+        ],
+        [
+          2.05,
+          -22
+        ],
+        [
+          2.6,
+          -28
+        ],
+        [
+          4,
+          -26
+        ]
+      ],
+      "elbow_R": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.5,
+          -27
+        ],
+        [
+          1.2,
+          122
+        ],
+        [
+          1.5,
+          115
+        ],
+        [
+          2.15,
+          -25
+        ],
+        [
+          2.8,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ],
+      "elbow_L": [
+        [
+          0,
+          -16
+        ],
+        [
+          0.5,
+          -27
+        ],
+        [
+          1.2,
+          122
+        ],
+        [
+          1.5,
+          115
+        ],
+        [
+          2.15,
+          -25
+        ],
+        [
+          2.8,
+          -16
+        ],
+        [
+          4,
+          -16
+        ]
+      ]
+    },
+    "feet": {
+      "R": {
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            0.77,
+            0
+          ],
+          [
+            1.12,
+            -67
+          ],
+          [
+            1.38,
+            -67
+          ],
+          [
+            1.76,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      },
+      "L": {
+        "y": [
+          [
+            0,
+            0
+          ],
+          [
+            0.77,
+            0
+          ],
+          [
+            1.12,
+            -67
+          ],
+          [
+            1.38,
+            -67
+          ],
+          [
+            1.76,
+            0
+          ],
+          [
+            4,
+            0
+          ]
+        ]
+      }
+    },
+    "expressions": [
+      [
+        0,
+        "E01"
+      ],
+      [
+        0.58,
+        "E03"
+      ],
+      [
+        3.48,
+        "E01"
+      ],
+      [
+        4,
+        "E01"
+      ]
+    ],
+    "hands": [
+      [
+        0,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        0.32,
+        {
+          "R": "fist",
+          "L": "fist"
+        }
+      ],
+      [
+        3.55,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ],
+      [
+        4,
+        {
+          "R": "relaxed",
+          "L": "relaxed"
+        }
+      ]
+    ],
+    "blinks": [
+      [
+        0.49,
+        0.67
+      ],
+      [
+        2.55,
+        2.73
+      ],
+      [
+        3.39,
+        3.57
+      ]
+    ],
+    "note": "Preparación, despegue, vuelo y absorción del impacto sin escalar las carcasas."
+  }
+}
+
+},
+"lib/acciones.cjs":function(module,require){
+const D=require("lib/fixie-dynamics.js"),S=require("lib/fixie-stickers.js");
+const data=D.prepareData(S.prepare(require("lib/fixie-data.js")));
+const clips=S.actions(data,require("lib/acciones.json"));
+const normalized=Object.fromEntries(Object.entries(clips).map(([k,v])=>[k,D.normalizeAction(v,data)]));
+const at=(id,u)=>D.sampleAction(normalized[id],clips[id].seconds*u,data);
+module.exports={D,S,data,at};
+
+},
+"lib/dibujo.cjs":function(module,require){
+// Fixie F13 v2. Las variantes se dibujan con las mismas piezas y ajustes.
+const rig=require("rig.json"),{at,D,S,data}=require("lib/acciones.cjs");
+const {cabeza:H0,brazos:B0,piernas:P,marcha:G,paleta:color}=rig;
+const {linea:K,marfil:C,luz:H,sombra:S1,metal:S2,tinta:N,visor:V,naranja:A,naranjaOscuro:Bcolor,brillo:Y}=color;
+const B=Bcolor;
+module.exports=function dibujar(job,u,width,ctrl){
+ const BRA=B0;
+const tr=(tf,content)=>'<g transform="'+tf+'">'+content+'</g>',T=(x,y,s)=>tr('translate('+x+' '+y+')',s),R=(a,s)=>tr('rotate('+a+')',s),M=(x,y,s)=>tr('scale('+x+' '+y+')',s);
+const path=(d,fill=C,w=15,stroke=K)=>'<path fill="'+fill+'" stroke="'+(w?stroke:'none')+'" stroke-width="'+w+'" d="'+d+'"/>';
+const line=(d,w=7,col=K)=>path(d,'none',w,col),patch=(d,c)=>path(d,c,0),cel=(d,shade,fill=C,sh=S1,w=15,extra='')=>patch(d,fill)+patch(shade,sh)+extra+line(d,w);
+const ell=(x,y,rx,ry,f=C,w=10,c=K)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+(w?c:'none')+'" stroke-width="'+w+'"/>';
+const rect=(x,y,w,h,r,fill=C,sw=10)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+(sw?K:'none')+'" stroke-width="'+sw+'"/>';
+const pin=(x,y,r=10)=>ell(x,y,r,r,S2,6)+ell(x-2,y-2,r*.42,r*.42,H,0);
+const {cos,sin,PI}=Math,rad=PI/180;
+const sat=a=>Math.max(0,Math.min(1,a)),ease=a=>(a=sat(a),a*a*(3-2*a)),mix=(x,y,k)=>x+(y-x)*k,pulse=(u,a,b,c,d)=>ease((u-a)/(b-a))*ease((d-u)/(d-c));
+function joint(x,y,r){return ell(x,y,r,r,N,12)+ell(x,y,r*.64,r*.64,V,7)+ell(x,y,r*.27,r*.27,K,0)+line('M'+(x-.65*r)+' '+(y-.52*r)+'q'+(.18*r)+' '+(-.29*r)+' '+(.55*r)+' '+(-.29*r),6,S2)}
+function face(p,expression,n,u){
+ const tilt=p.nod, turn=p.turn, yaw=turn*.48, pitch=tilt*.27, dx=79*sin(yaw), dy=101*sin(pitch);
+ const fin=cel('M-6 -133L33 -211 Q40 -225 56 -225H101Q123 -225 130 -200L158 -111Z',
+   'M96 -225Q123 -225 130 -200L158 -111L103 -126Z',A,B,15,line('M30 -172 L49 -206 H81',8,Y));
+ let ears='';
+ for(let m of [-1,1]){
+  const d=1-m*.54*turn;
+  ears+=T(m*(204-14*Math.abs(turn)),11-tilt*13,M(m*d,1,ell(20,0,33,61,S1,15)+rect(-33,-75,56,149,20,C,0)+patch('M-18 38 Q10 38 23 4V52Q23 74 4 74H-25Z',S1)+rect(-33,-75,56,149,20,'none',13)+line('M-4 43H22',7)));
+ }
+ const hull='M-186 48V-39C-186 -121 -129 -157 -54 -157H54C138 -157 186 -114 186 -39V48C186 117 141 146 71 146H-71C-145 146 -186 115 -186 48Z';
+ const shade='M109 -146Q189 -118 186 -39V48C186 117 141 146 71 146H-71Q-160 146 -181 86Q-135 112 -66 112H67Q147 112 147 44V-56Q147 -112 109 -146Z';
+ let head=T(dx*.54,-dy*.12,fin)+ears+cel(hull,shade,C,S1,16,line('M-156 -71 Q-138 -129 -66 -132',9,H));
+ if(Math.abs(turn)>.015){
+  let q=Math.abs(turn);
+  head+=M(Math.sign(turn),1,patch('M-178 -38Q-169 -99 '+(-165+70*q)+' -132Q'+(-175+53*q)+' -92 '+(-175+53*q)+' -22V58Q'+(-174+53*q)+' 107 '+(-152+67*q)+' 130Q-178 119 -178 45Z',S1)+line('M'+(-170+70*q)+' -127Q'+(-176+54*q)+' -86 '+(-176+54*q)+' -22V58Q'+(-176+54*q)+' 96 '+(-147+62*q)+' 126',6));
+ }
+ const w=153*cos(yaw),fh=63*cos(pitch),centerY=dy+10;
+ const vx=dx,vy=centerY;
+ let mask=rect(-w,-fh,2*w,2*fh,46,S2,9)+rect(-w+10,-fh+10,2*w-20,2*fh-21,37,N,8);
+ mask+=patch('M'+(-w+15)+' 8V-13Q'+(-w+15)+' -47 '+(-w+49)+' -47H'+(w-49)+'Q'+(w-22)+' -47 '+(w-16)+' -24Q12 -49 '+(-w+15)+' 8Z',V);
+ mask+=line('M'+(-w+25)+' -21 q6 -16 25 -16 h12',6,'#7393AA');
+ const expr=data.expressions[expression].eyes;
+ for(let ix=0;ix<2;ix++){
+  const sign=ix===0?-1:1;
+  let e=expr[ix],f=1-turn*sign*.1,x=sign*61*cos(yaw)+p.gaze_x*6,y=p.gaze_y*6+(e.cy-44.7)*4;
+  const eyeH=Math.max(6,e.h*4.9*(1-p.blink))*f,eyeW=e.w*5.65*f*(n===19&&expression==="E04"?1.36:1);
+  mask+=T(x,y,R(expression==="E07"?e.rot*1.97:e.rot, e.kind==='arc'?
+    line('M-23 9 Q0 '+(9-(1-p.blink)*57)+' 23 9',15,C):
+    rect(-eyeW/2,-eyeH/2,eyeW,eyeH,Math.min(eyeH,eyeW)*.5,C,0)));
+ }
+ let face=T(vx,vy,mask);
+ for(const m of [-1,1]){
+  let px=m*91*cos(yaw)+dx*.93;
+  face+=pin(px,-92+dy*.83,8)+pin(px,103+dy*.78,8);
+  const xx=m*116*cos(yaw)+dx*.98;
+  face+=line('M'+(m*59+dx*.65)+' -154 Q'+xx+' -143 '+xx+' '+(vy-60),6);
+ }
+ return head+face+line(hull,15);
+}
+function body(){
+ const d='M-180 -143 Q-174 -209 -121 -278 Q-94 -310 -46 -310H46Q96 -310 122 -278Q177 -211 180 -143Q182 -90 126 -59H-126Q-182 -91 -180 -143Z';
+ return rect(-108,-87,216,100,28,N,14)+line('M-101 -31H100',10,K)+line('M-73 -19H40',6,V)+
+ cel(d,'M67 -305 Q112 -296 132 -261Q174 -202 180 -143Q182 -90 126 -59H-126L-153 -81Q140 -69 124 -183Q110 -245 67 -305Z',C,S1,15)+
+ patch('M-134 -261Q-179 -188 -174 -144Q-171 -123 -155 -115Q-152 -190 -103 -276ZM134 -261Q179 -188 174 -144Q171 -123 155 -115Q152 -190 103 -276Z',N)+
+ cel('M-109 -155L-68 -224Q-63 -233 -48 -233H48Q62 -233 68 -224L109 -155Z','M47 -232Q65 -232 68 -224L109 -155H-107L-94 -176H45Q69 -176 47 -232Z',A,B,11,line('M-74 -185L-54 -217H-15',8,Y))+
+ cel('M-164 -99L-135 -145Q-126 -163 -103 -163H103Q126 -163 135 -145L164 -99Q143 -61 102 -58H-102Q-145 -61 -164 -99Z',
+ 'M113 -160Q135 -147 163 -99Q143 -61 102 -58H-102Q-141 -62 -164 -99Q-119 -87 -70 -89H62Q109 -90 113 -160Z',C,S1,12)+pin(-92,-117,9)+pin(92,-117,9)+pin(-85,-263,8)+pin(85,-263,8);
+}
+const pelvis=cel('M-120 -4Q0 16 120 -4L146 40Q89 70 39 122Q0 131 -39 122Q-89 70 -146 40Z','M-139 34Q0 63 114 12L146 40Q89 70 39 122Q0 131 -39 122Z',C,S1,14);
+function leg(p,m){
+ const s=m===1?'R':'L',a=p['hip_'+s],k=p['knee_'+s],b=p['ankle_'+s];
+ return T(-P.caderaX*m,P.caderaY,R(a,M(m,1,thigh+T(...P.muslo,R(k,shin+T(...P.tibia,R(b,boot)))+joint(0,0,47)))));
+}
+// Anatomical right hand, on screen left. Local fingers point up for palm views.
+const cuff=rect(-49,-21,98,44,19,N,11)+line('M-27 1H22',6,V);
+function finger(x,y,w,h,a=0){
+ const l=w/2;
+ return T(x,y,R(a,rect(-l,-h,w,h,l,C,0)+patch('M'+(l-7)+' '+(-h+10)+'Q'+(l+1)+' '+(-h+15)+' '+l+' '+(-h+24)+'V-15Q'+(l-1)+' 6 '+(-l+2)+' -2L'+(-l)+' -16Q'+(l-10)+' -7 '+(l-7)+' '+(-h+10)+'Z',S1)+rect(-l,-h,w,h,l,'none',9)));
+}
+const glove=cel('M-44 -3Q-64 -40 -58 -85Q-47 -111 37 -97Q65 -82 52 -22Q41 12 -2 9Z','M-56 -81Q-33 -21 52 -38Q43 11 -2 9L-44 -3Q-65 -51 -56 -81Z',C,S1,11);
+function open(fold=0){
+ const l=1-fold;
+ const digits=finger(-36,-64,39,53+45*l,-17*l)+finger(-3,-70,40,54+60*l,-4*l)+finger(31,-65,40,56+46*l,9*l);
+ return cuff+digits+glove+line('M-29 -69Q-2 -84 31 -68',6)+
+ T(33,-21,R(12*fold,cel('M-6 -5Q-21 -40 31 -83Q54 -101 66 -78Q71 -66 51 -46L26 -11Q12 4 -6 -5Z','M-7 -10Q6 -16 21 -32L62 -80Q75 -66 51 -46L26 -11Q12 4 -6 -5Z',C,S1,11)))+
+ line('M-16 -42Q-4 -49 13 -49',6,S2);
+}
+function rest(){
+ return cuff+cel('M-61 58Q-57 7 -15 3H25Q58 9 56 66L26 96H-44Z','M-57 26Q-32 53 53 37L56 66L26 96H-44L-61 58Z',C,S1,10)+
+ T(-34,61,R(-16,cel('M-19 3Q-29 54 2 79Q16 91 30 75Q40 63 25 46L16 3Z','M-21 13Q-21 66 33 65Q30 93 3 80Q-24 57 -21 13Z',C,S1,10)))+
+ T(-3,60,R(-15,cel('M-18 1Q-24 48 6 73Q20 82 30 70Q42 56 24 42L16 -2Z','M-19 21Q-11 60 34 59Q31 85 5 73Q-18 54 -19 21Z',C,S1,9)))+
+ T(29,63,R(-13,cel('M-17 -2Q-24 44 9 63Q24 71 32 54Q34 46 20 33L16 -3Z','M-17 14Q-11 49 32 52Q26 73 8 63Q-18 44 -17 14Z',C,S1,9)))+
+ cel('M44 16Q83 17 79 74Q75 104 52 94Q40 90 43 70L26 47Z','M52 28Q74 56 45 87Q65 110 79 74Q85 34 52 28Z',C,S1,10)+
+ cel('M-46 10Q-5 -7 33 11L46 48Q41 79 -33 73L-59 54Z','M22 9L33 11L46 48Q41 79 -33 73L-59 54Q8 65 22 9Z',C,S1,11);
+}
+function fist(k=0){
+ return cuff+glove+[-38,-5,28].map((x,i)=>finger(x,-48,39,73+6*(i===1),0)).join('')+
+ cel('M46 -13Q71 -22 60 -61Q46 -86 -4 -71Q-25 -58 -7 -39L20 -30L20 -19Z','M60 -56Q56 -21 20 -33L-12 -54Q-19 -41 20 -30L20 -19L46 -13Q66 -22 60 -56Z',C,S1,11);
+}
+function up(){
+ // right thumb projects on the radial, screen-right side of this raised palm
+ return cuff+cel('M-51 -6L-70 -72Q-67 -123 -17 -121L15 -139L29 -191Q34 -209 54 -206Q76 -203 73 -177L67 -123Q96 -92 66 -40Q52 -9 21 1Z',
+ 'M49 -205Q76 -203 73 -177L67 -123Q96 -92 66 -40Q52 -9 21 1L-51 -6L-59 -40Q38 -16 45 -89L54 -155Q62 -187 49 -205Z',C,S1,12)+
+ [-119,-83,-47].map((y,i)=>T(i*4,y,R(3,rect(-81,-18,91-6*i,39,18,C,0)+patch('M-80 -1Q-46 13 7 0Q0 25 -56 21Q-80 19 -80 -1Z',S1)+rect(-81,-18,91-6*i,39,18,'none',10)))).join('')+
+ line('M22 -115 Q40 -106 49 -111',7);
+}
+function point(curl){
+ return cuff+finger(27,-62,43,150-curl*88,1)+glove+
+ finger(-40,-49,42,72,-5)+finger(-4,-58,41,72,0)+
+ cel('M45 -14 Q79 -25 61 -76 Q45 -95 -6 -82 Q-28 -71 -11 -49L15 -42L20 -27Z','M-11 -49L-15 -63Q37 -38 64 -68Q81 -31 45 -14L20 -27L15 -42Z',C,S1,10);
+}
+// Supinated palm, hand extending outwards to viewer left.
+function offer(){
+ return cuff+cel('M-1 -29Q-35 -56 -82 -74Q-105 -82 -111 -62Q-113 -46 -90 -35L-73 -9Z','M-100 -65L-33 -43L-72 -10L-91 -35Q-116 -50 -100 -65Z',C,S1,10)+
+ cel('M10 -26Q-23 -45 -60 -28L-129 -46Q-169 -52 -157 -24L-109 12Q-50 42 6 24Z','M-158 -30Q-89 7 9 0L6 24Q-51 43 -109 12L-157 -24Z',C,S1,11)+
+ cel('M6 -17Q-19 -29 -56 -13L-127 -21Q-158 -23 -145 2L-90 32Q-35 57 10 22Z','M-146 -6Q-105 11 -53 20Q-21 20 9 9L10 22Q-35 57 -90 32L-145 2Z',C,S1,10)+line('M-86 -5Q-42 -6 -21 -14',6);
+}
+function tool(type){
+ const metal=cel('M-20 39V-177Q-87 -215 -45 -277L-21 -234L17 -236L33 -285Q90 -224 20 -177V39A35 35 0 1 1 -20 39Z',
+ 'M34 -277Q65 -222 6 -189L5 52Q24 81 -22 91Q43 111 20 39V-177Q92 -232 34 -277Z',S1,S2,12)+line('M-3 -170V-127',6,H)+ell(0,67,13,13,N,6);
+ const drive=cel('M-11 -147V-266L-18 -299H18L11 -266V-147Z','M0 -146V-298H18L11 -266V-147Z',S1,S2,9)+cel('M-35 43Q0 66 35 43L29 -121L42 -145Q0 -163 -42 -145L-29 -121Z','M14 -147L42 -145L29 -121L35 43Q0 66 -35 43L9 35Z',A,B,10)+line('M-12 -123V-97 M-12 0V29',7,Y);
+ return cuff+glove+(type==='wrench'?metal:drive)+
+ [-91,-56,-21].map((y,i)=>T(-13,y,rect(-59,-23,82,39,17,C,0)+patch('M-59 -7Q-9 9 23 -9Q21 19 -17 16H-44Q-61 10 -59 -7Z',S1)+rect(-59,-23,82,39,17,'none',10))).join('')+
+ cel('M17 -9Q-2 -27 9 -46L22 -65Q4 -96 21 -112Q61 -126 65 -71L62 -32Q52 -8 17 -9Z','M14 -16L54 -72L44 -109Q68 -98 65 -71L62 -32Q52 -8 17 -9Z',C,S1,10);
+}
+function touch(){
+ return cuff+glove+finger(-36,-54,37,83,-7)+finger(-4,-59,37,92,-3)+finger(27,-56,37,81,4)+
+ cel('M-44 -7Q-85 -14 -86 -73Q-79 -100 -58 -84L-24 -39Z','M-81 -79L-44 -33L-36 -26L-44 -7Q-85 -14 -81 -79Z',C,S1,10)+
+ cel('M-43 -10Q-65 -41 -42 -72Q-10 -93 42 -78Q59 -46 42 -12Q2 11 -43 -10Z','M-49 -59Q-39 -14 47 -32L42 -12Q0 11 -43 -10Q-58 -32 -49 -59Z',C,S1,10);
+}
+function thinking(){
+ return cuff+glove+finger(-34,-48,40,112,-12)+finger(3,-56,39,67,-2)+finger(36,-48,38,61,-2)+
+ cel('M-48 -8Q-71 -27 -59 -61Q-45 -85 4 -64L18 -39L-7 -20Z','M-61 -52Q-46 -21 12 -44L18 -39L-7 -20L-48 -8Q-68 -24 -61 -52Z',C,S1,10);
+}
+function arm(s,p,m,n,u){
+ const id=m===1?'R':'L',lift=p['lift_'+id],a=p['shoulder_'+id]*m,b=a+p['elbow_'+id],c=b+p['wrist_'+id];
+ let mode=s.hands[id];const stage=pulse(u,.09,.32,.70,.90);
+ if([2,4,8,19].includes(n)&&(mode==='open'||mode==='touch')&&b<70)mode='half';
+ let hand='';
+ const angle=c-180+([4,19].includes(n)?17*pulse(b,65,97,114,154):0);
+ switch(mode){
+  case 'relaxed':hand=R(c,rest());break;
+  case 'half':hand=R(angle,fist());break;
+  case 'offer':hand=R(c-90,offer());break;
+  case 'open':
+    if([3,6].includes(n)){
+      const v=pulse(u,.14,.26,.75,.87);
+      hand=R(mix(c-95,(c-92)*.6,v),offer());
+    }else hand=R(angle,open(n===0?0:1-ease((b-70)/61)*pulse(u,.12,.25,.75,.87)));
+    break;
+  case 'touch':hand=R(angle,n===19?open(.32):touch());break;
+  case 'think':hand=R(angle+13,thinking());break;
+  case 'thumb':hand=R(angle,up());break;
+  case 'point':hand=R(angle,point(n===0?0:1-pulse(u,.23,.34,.65,.76)));break;
+  case 'wrench':case 'driver':hand=R(angle,tool(mode));break;
+  default:hand=R(angle,fist());
+ }
+ let foreshorten=1;
+ if([4,2,8,11,12,18,19,10].includes(n)&&b>0)foreshorten-=.34*Math.pow(Math.sin(Math.min(b,180)*rad),6)*ease((b-15)/50);
+ if([3,6].includes(n))foreshorten-=.08*ease((b-23)/54);
+ if(n===23&&id==='L')foreshorten-=.095;
+
+ const x=-BRA.hombroX,y=BRA.hombroY-lift;
+ const ex=x-BRA.brazo*sin(a*rad),ey=y+BRA.brazo*cos(a*rad);
+ const fx=ex-BRA.antebrazo*sin(b*rad)*foreshorten,fy=ey+BRA.antebrazo*cos(b*rad)*foreshorten;
+ const wrap=children=>M(m,1,children);
+ const close=mode==='think'||mode==='touch'||mode==='thumb'||mode==='point';
+ const size=1.03+(close?.10*stage:0);
+ return [wrap(T(x,y,R(a,upper))+T(x,y,shoulder)),wrap(T(ex,ey,R(b,M(1,foreshorten,fore))+joint(0,0,39))),wrap(T(fx,fy,M(size,size,gloved(hand))))];
+}
+function render(id,u,width,num){if(id==="D00")return extra(num,u,width);
+ let n=+id.slice(1),s=at(id,u),p={...s.params},v=pulse(u,.12,.34,.66,.9);
+ if(n===5){p.turn-=.19*v;p.nod+=.13*v;
+   const q=S.arm('R',62,-33,-127);
+   for(const key in q)p[key]=mix(p[key],q[key],v);
+ }
+ if(n===21)p.gaze_y-=.45*v;
+ if(n===4||n===19||n===10){p.lift_L+=6*v;p.lift_R+=6*v}
+ if(n===14||n===18||n===16)p.head+=1.3*v*sin((u-.17)*PI*4);
+ if(n===23||n===24)p.wrist_L+=7;
+ if(n===14){p.turn-=.27*v}
+ if(n===9||n===1){p.nod-=.11*sin(u*4*PI)}
+ if(n===22){p.turn*=1.19;p.gaze_x+=1.1*v;p.head+=3*v}
+ if(n===15){p.head-=3*v;p.gaze_x+=1.35*sin(4*PI*u)*v;p.nod+=.2*v}
+ if(n===7){p.nod*=1.34;p.head+=p.nod*2.3;}
+ if(n===11||n===12)p.turn*=1.22;
+ if(n===17)p.nod-=.14*v;
+ if(n===23)p.turn=.27*v;
+ if(n===10)p.nod+=.43*pulse(u,.47,.55,.56,.68);
+ if(n===13)p.nod+=.15*v;
+ if(n===19)p.head+=3*v;
+ return frontal(p,s,n,u,width,n===4?1470:1420);
+}
+function pieces(){
+ const thigh=cel('M-70 10Q-37 -43 32 -12 Q92 30 61 112L27 173H-56Q-107 90 -70 10Z','M-70 10Q-57 -8 -33 -12Q-62 96 49 131L27 173H-56Q-107 90 -70 10Z')+line('M-45 3Q-74 54 -47 126',7)+pin(-65,86,8);
+ const shin=cel('M-124 185Q-118 34 -57 23Q3 11 51 32Q91 80 81 175L55 249H-113Q-133 231 -124 185Z','M47 31Q91 80 81 175L55 249H-113Q-133 231 -124 185Q-81 218 -13 188Q51 155 47 31Z')+
+ line('M-105 94Q-22 51 70 91',9)+line('M-94 154Q-95 132 -90 118',9,H)+pin(-75,112,9)+pin(43,110,9)+pin(-85,177,8)+pin(35,176,8);
+ const boot=cel('M-179 132Q-173 3 -54 -8Q84 -17 99 127Q-22 169 -179 132Z','M40 12Q95 43 99 127Q-22 169 -179 132L-173 95Q-121 120 -10 96Q50 80 40 12Z')+line('M-157 94Q-137 31 -60 24Q43 16 69 98',8)+line('M-118 80Q-98 56 -72 54',9,H)+pin(40,83,9)+cel('M-182 116Q-51 139 103 116L108 164Q-27 190 -186 163Z','M-184 144Q-20 160 106 133L108 164Q-27 190 -186 163Z',V,N,14);
+ return {thigh,shin,boot};}
+function arms(){ const shoulder=cel('M-123 1C-109 -70 -59 -121 5 -119Q74 -120 111 -76Q58 -32 39 49Q-49 58 -123 1Z',
+ 'M-114 -26Q-45 21 15 4Q30 -57 76 -102L111 -76Q58 -32 39 49Q-49 58 -123 1Z',C,S1,15,line('M-80 -52Q-52 -91 -6 -94',9,H))+pin(-12,-34,11);
+ const upper=cel('M-49 -3Q0 -33 46 -6L55 111Q35 161 0 177Q-53 144 -58 105Z','M19 -10L46 -6L55 111Q35 161 0 177Q-53 144 -58 105Q12 141 19 -10Z')+path('M-54 29Q-12 60 49 41L52 71Q-3 91 -55 58Z',N,10);
+ const fore=cel('M-52 10Q-115 60 -78 167Q-7 144 61 170Q108 52 49 11Q-5 -15 -52 10Z','M31 3Q70 127 -86 128L-78 167Q-7 144 61 170Q112 48 49 11Z')+
+ line('M-81 66Q-20 32 75 64',8)+pin(32,94,11)+line('M-65 89L-64 107',8,H)+path('M-80 151Q-3 132 66 153L56 188Q-3 169 -67 186Z',N,12);
+return {shoulder,upper,fore}}
+const pieces0=pieces(),arms0=arms(),{boot}=pieces0,{shoulder}=arms0;
+const thigh=M(1,P.muslo[1]/180,pieces0.thigh),shin=M(1,P.tibia[1]/235,pieces0.shin);
+const upper=M(1,BRA.brazo/167,arms0.upper),fore=M(1,BRA.antebrazo/185,arms0.fore);
+function gloved(hand){return M(rig.manos.escala,rig.manos.escala,hand)}
+function frontal(p,s,n,u,width,w){
+ const right=arm(s,p,1,n,u),left=arm(s,p,-1,n,u);
+ const top=collar+body()+right[0]+left[0]+right[1]+left[1]+look(p,s.expression,n)+right[2]+left[2];
+ return media(T(p.root_x,p.root_y,leg(p,1)+leg(p,-1)+pelvis+R(p.body,top)),width,w);
+}
+const tau=PI*2, wave=(u,delay=0)=>sin(tau*(u-delay)), blink=(u,t,r=.036)=>Math.pow(cos(PI*.5*sat(Math.abs(u-t)/r)),2);
+function look(p,e,n=0){
+ const head={...p,head:p.head+ctrl.cabeza,turn:Math.max(-1.25,Math.min(1.25,p.turn+ctrl.giro)),nod:Math.max(-1.35,Math.min(1.5,p.nod+ctrl.asentir)),
+ gaze_x:p.gaze_x+ctrl.miradaX,gaze_y:p.gaze_y+ctrl.miradaY,blink:Math.max(p.blink,ctrl.parpadeo)};
+ return T(H0.giroX*head.turn,-H0.altura+H0.asentirY*head.nod,R(head.head,M(H0.escala,H0.escala,face(head,ctrl.ojos||e,n,0))));
+}
+const collar=rect(-78,-379,156,83,24,S1,13)+rect(-83,-347,166,40,21,C,11);
+function media(art,width,w=1420,cy=-36){
+ w*=rig.ancho/1420;cy+=rig.centroY+36;
+ const content=T(ctrl.x,ctrl.y,R(ctrl.inclinacion,M(ctrl.escala,ctrl.escala,art)));
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(-w/2)+' '+(cy-w*.625)+' '+w+' '+w*1.25+'" width="'+width+'" height="'+width*1.25+'" stroke-linecap="round" stroke-linejoin="round">'+content+'</svg>';
+}
+function legIK(p,m,x,y,angle=0){
+ const side=m===1?'R':'L';
+ const sol=D.solveLeg(p,side,{x:640+x,y:833+y,angle},data);
+ Object.assign(p,sol.params);return leg(p,m);
+}
+function swivel(m,v,amount=1){
+ let out={...v};for(const part of ['shoulder','wrist','elbow','lift']){
+  let c=part==='shoulder'?-1:1;
+  out[part+'_R']=c*v[part+'_L'];out[part+'_L']=c*v[part+'_R']
+ }
+ for(let key of ['gaze_x','head','turn','body','root_x','hip_R','hip_L'])out[key]*=-1;
+ for(const key of ['hip','ankle','knee'])[out[key+'_R'],out[key+'_L']]=[out[key+'_L'],out[key+'_R']];
+ return out
+}
+function reach(m,x,y,ang,hand,o={}){
+ const sx=o.sx??-BRA.hombroX*m,sy=o.sy??BRA.hombroY;
+ const xx=x-sx,yy=y-sy,dist=Math.hypot(xx,yy);
+ const d=Math.min(BRA.brazo+BRA.antebrazo-1,Math.max(Math.abs(BRA.brazo-BRA.antebrazo)+4,dist));
+ const k=m*(o.bend||-1)*Math.acos((d*d-BRA.brazo**2-BRA.antebrazo**2)/(2*BRA.brazo*BRA.antebrazo));
+ const a=Math.atan2(-xx,yy)-Math.atan2(BRA.antebrazo*sin(k),BRA.brazo+BRA.antebrazo*cos(k));
+ const ex=sx-BRA.brazo*sin(a),ey=sy+BRA.brazo*cos(a);
+ const b=Math.atan2(ex-x,y-ey)/rad;
+ const upperArm=T(sx,sy,R(a/rad,M(m,1,upper))+M(m,1,shoulder));
+ const sleeve=T(ex,ey,R(b,M(m,Math.hypot(ex-x,ey-y)/BRA.antebrazo,fore))+joint(0,0,40));
+ const fingers=T(x,y,R(ang,M(m,1,gloved(hand))));
+ return [upperArm,sleeve,fingers];
+}
+function simple(p,u,num){
+ let v=pulse(u,.08,.31,.7,.96),e='E01',s={hands:{R:'relaxed',L:'relaxed'}},n=1,cover='';
+ const w=wave(u),q=wave(u*2);
+ if(num===8){
+  e=v>.45?'E12':'E08';p.nod=.73*v;p.head=-4*v+.9*w;p.lift_L=p.lift_R=-10*v;p.blink=Math.max(blink(u,.184),blink(u,.84));
+  p.root_y+=13*v;p.shoulder_R-=4*v;p.shoulder_L+=4*v;
+ }else if(num===9){
+  e='E02';p.head=-10*v+2.3*q*v;p.body=-3.5*v;p.turn=-.55*v;p.gaze_x=-1.38*v;p.gaze_y=-.32*v;p.lift_R=9*v;p.nod=.22*v*q;
+  p.elbow_R-=12*v;p.shoulder_R+=6*v;p.root_x=-17*v;p.blink=blink(u,.19)+blink(u,.78);
+ }else if(num===11||num===18||num===28){
+  const a=at(num===28?'D24':'D03',u);
+  p=swivel(1,a.params);s.hands={R:num===28?'wrench':a.hands.L,L:a.hands.R};e=a.expression;n=3;
+  if(num===18){
+    p.head-=7*v;p.nod-=.5*v;p.turn=.25*v;p.gaze_x=.56*v;p.lift_R+=10*v;p.lift_L+=20*v;p.elbow_R+=18*v;p.shoulder_L-=6*v;p.elbow_L-=8*v;
+    e=v>.28?'E05':'E01';p.blink=blink(u,.15)+blink(u,.88);
+  }
+  if(num===28){p.wrist_R+=12;p.turn=-.64*v;p.head=5*v;p.nod=.2*q*v}
+ }else if(num===26){
+  // Vertical drop followed by a deep impact and a second, smaller recovery.
+  const t=sat((u-.095)/.46),height=171*4*t*(1-t);
+  const impact=pulse(u,.551,.632,.65,.809);
+  p.root_y=8+28*pulse(u,0,.059,.06,.095)-height+57*impact+6*pulse(u,.809,.87,.88,.97);
+  p.flight=height;p.head=-2*w;p.nod=impact-.4*height/171;
+  p.lift_R=p.lift_L=13*impact;
+  p.shoulder_R=26+24*height/171+13*impact;
+  p.shoulder_L=-p.shoulder_R;p.elbow_L=p.elbow_R=-16+43*height/171-8*impact;
+  e=impact>.45?'E06':'E02';p.blink=blink(u,.565,.031);s.hands={R:height>38?'fist':'relaxed',L:height>38?'fist':'relaxed'};
+ }
+ const ar=arm(s,p,1,n,u),al=arm(s,p,-1,n,u);
+ let legs='';
+ for(const m of [-1,1]){
+  let height=p.flight||0;
+  legs+=legIK(p,m,-m*(P.pieX+.25*height),P.pieY-height*1.24,-m*height*.05);
+ }
+ const upper=collar+body()+ar[0]+al[0]+ar[1]+al[1]+look(p,e)+ar[2]+al[2];
+ return T(p.root_x,p.root_y,legs+pelvis+R(p.body,upper))
+}
+// Local +X is the direction of travel. Leg order never changes at crossings.
+const shadowed=svg=>svg.replaceAll(C,'#C8D7E1').replaceAll(S1,'#8198B1').replaceAll(H,'#E7EFF3').replaceAll(V,'#20394D');
+const strideThigh=cel('M-73 23Q-68 -42 -8 -47Q51 -52 68 8C77 50 72 90 58 128L43 171Q0 188 -42 169L-63 113Q-80 70 -73 23Z',
+'M-73 23Q-68 -42 -8 -47Q-44 -15 -37 57Q-28 118 55 134L43 171Q0 188 -42 169L-63 113Q-80 70 -73 23Z')+
+line('M-34 -12 Q-60 20 -37 96',7)+pin(-44,58,8)+line('M24 -13Q42 2 44 29',8,H);
+const strideShin=cel('M-61 32Q0 8 55 29Q111 63 103 179L85 225Q-1 247 -85 226Q-112 171 -102 119Q-97 56 -61 32Z',
+'M-61 32Q-109 58 -102 151Q-102 198 -85 226Q-1 247 85 225L102 181Q30 198 -19 172Q-78 143 -61 32Z')+
+line('M-94 84Q-37 55 93 88',8)+pin(-57,105,8)+pin(61,111,8)+pin(-50,171,8)+pin(64,174,8)+line('M-29 90Q12 81 36 92',7,H);
+const strideShoe=cel('M-93 107Q-96 16 -43 -11Q9 -38 86 -5Q181 25 192 111Q59 141 -93 107Z',
+'M-48 -9Q-75 94 38 92L182 78Q192 93 192 111Q59 141 -93 107Q-98 15 -48 -9Z')+
+line('M-5 95Q4 35 80 21Q147 18 180 76',8)+line('M44 56Q76 33 112 42',9,H)+pin(-52,67,9)+
+cel('M-94 104Q43 114 189 99L196 138Q192 151 177 152H-79Q-96 151 -98 138Z','M-97 122Q-36 138 193 124L196 138Q192 151 177 152H-79Q-96 151 -98 138Z',V,N,14)+line('M-66 124H-24',6,S2);
+const basin=cel('M-102 -17 Q-62 -31 95 -17Q140 -7 136 49Q134 106 62 132Q-19 151 -102 107Q-154 49 -102 -17Z',
+'M-103 -11Q-155 54 -102 107Q-19 151 62 132Q105 118 124 89Q-24 136 -103 -11Z')+line('M-110 4Q17 36 120 9',10,N);
+const hub=cel('M-96 -82Q-110 -46 -99 -7Q-97 14 5 15Q99 15 102 -3L101 -79Z','M-96 -82Q-110 -46 -99 -7Q-97 14 5 15Q99 15 102 -3L101 -37Q63 -14 -62 -29L-65 -82Z',V,N,13)+line('M-97 -36 Q0 -12 97 -34',8,K);
+const strideChest=T(13,0,M(.88,1,body().replace(/^.*?(?=<path [^>]*M-180 -143)/,'')));
+function interpolateTrack(points,t){
+ let i=0;while(i<points.length-2&&points[i+1][0]<t)i++;
+ const a=points[i],b=points[i+1],dt=b[0]-a[0],f=sat((t-a[0])/dt);
+ return mix(a[1],b[1],ease(f))+dt*f*(1-f)*((1-f)*(a[2]||0)-f*(b[2]||0))
+}
+function contact(q,run,short){
+ const c=run?.34:.556, h=run?207:short?168:223, rate=run?1500:short?651:843;
+ const heel=run?-11:short?-11:-16,toe=run?30:short?14:18;
+ function planted(t){
+  const ramp=run?.148:.16;
+  const a=heel*Math.pow(Math.max(0,1-t/(run?.076:.126)),2)+toe*Math.pow(Math.max(0,(t-c+ramp)/ramp),1.75),k=a*rad;
+  const pivot=(a<0?-79:177)*G.anchoBota;
+  return [h-rate*t+pivot*(1-cos(k))+152*sin(k),152*(1-cos(k))-pivot*sin(k),a]
+ }
+ if(q<c)return planted(q);
+ const [bx,by]=planted(c),[ex,ey]=planted(0),s=(q-c)/(1-c);
+ const vel=(t,i)=>(planted(t+.00001)[i]-planted(t-.00001)[i])*50000*(1-c);
+ const spline=(i,vals)=>interpolateTrack([[0,planted(c)[i],vel(c,i)],...vals,[1,planted(0)[i],vel(0,i)]],s)
+ const dx=spline(0,run?[[.19,-302],[.55,-79,1090],[.875,202]]:[[.078,bx-3],[.44,-58,short?532:758],[.90,ex+6]]);
+ const dy=spline(1,run?[[.28,-214],[.64,-118,270]]:[[.32,short?-98:-108],[.68,short?-67:-78,171]]);
+ const ang=spline(2,run?[[.24,64],[.82,-19]]:[[.26,short?29:38],[.84,heel-4]]);
+ return [dx,dy,ang];
+}
+function walkingLeg(near,q,py,run,short){
+ const [delta,rise,rot]=contact(q,run,short);
+ const side=near?-1:1;
+ const x=side*G.caderaX+10*cos(q*tau),y=py+G.caderaY-side*G.profundidad;
+ const fx=side*G.pieX+delta,fy=G.pieY+rise-side*G.profundidad;
+ const dx=fx-x,dy=fy-y,d=Math.hypot(dx,dy);
+ const L=182*P.muslo[1]/180,B=233*P.tibia[1]/235;
+ const a=Math.atan2(dx,dy)+Math.acos(Math.max(-1,Math.min(1,(L*L+d*d-B*B)/(2*L*d))));
+ const kx=x+L*sin(a),ky=y+L*cos(a),b=Math.atan2(fx-kx,fy-ky);
+ const outer=T(x,y,joint(0,-6,66)+R(-a/rad,M(1,L/182,strideThigh)))+T(kx,ky,R(-b/rad,M(1,B/233,strideShin)))+T(kx,ky,joint(0,0,47))+
+  T(fx,fy,joint(0,0,47)+R(rot,M(G.anchoBota,1,strideShoe)));
+ if(typeof process!=="undefined"&&process.env.GAIT_LOG)console.error(JSON.stringify({near,q,py,x,y,fx,fy,kx,ky,d,rot,b:b/rad}));
+ return near?outer:shadowed(outer)
+}
+function walkingArm(near,q,run,short){
+ const m=near?1:-1,t=cos((q-.032)*tau),amp=short?.74:1;
+ const x=near?G.hombroR:G.hombroL,y=G.hombroY+7*t;
+ const a=run?(near?39:-21)+45*t:(near?24:-12)+amp*27*t,b=run?(near?-58:-97)+(near?49:39)*cos((q-.059)*tau):(near?2:-43)+amp*(near?17:20)*cos((q-.059)*tau);
+ const ex=x-162*BRA.brazo/167*sin(a*rad),ey=y+162*BRA.brazo/167*cos(a*rad),wx=ex-182*BRA.antebrazo/185*sin(b*rad),wy=ey+182*BRA.antebrazo/185*cos(b*rad);
+ const limb=T(x,y,R(a,M(m,1,upper)))+T(ex,ey,R(b,M(m,1,fore))+joint(0,0,40))+
+  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?fist():rest()))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
+ return near?limb:shadowed(limb);
+}
+function stride(num,u,p){
+ const run=num===24,short=num===23,phase=2*u+(num===22?.5:short?.25:0);
+ const q=phase%1,n=(q+.5)%1,phi=q*tau;
+ const py=run?66+31*cos(2*phi-1.94):(short?35:49)+(short?9:11)*cos(2*phi-1.5);
+ const pitch=run?12+1.7*sin(phi*2):3+1.1*sin(phi*2);
+ const x=run?-71:-25;
+ p.turn=1.17+.08*sin(phi);p.nod=.115*cos(2*phi-.5);p.gaze_x=1.2;p.head=(run?-5:-2)+1.6*sin(phi);p.blink=blink(u,.19)+blink(u,.805);
+ const rotate=art=>T(0,py,R(pitch,art));
+ return T(x,0,rotate(walkingArm(false,q,run,short))+walkingLeg(false,q,py,run,short)+
+   T(0,py,basin+hub)+walkingLeg(true,n,py,run,short)+
+   rotate(T(12,0,collar)+strideChest+walkingArm(true,n,run,short)+look(p,run?'E06':'E02')));
+}
+const housing=(x,y,w,h,r=22)=>rect(x,y,w,h,r,metalColor,12);
+const metalColor='#92AEC5';
+function grasp(){
+ return cuff+glove+[-43,-11,21].map((x,i)=>finger(x,-45,36,73+6*(i===1),0)).join('')+
+ cel('M42 -12 Q70 -23 62 -59Q57 -79 20 -76Q-6 -70 10 -47L21 -23Z','M60 -65Q56 -31 17 -43L21 -23L42 -12Q70 -23 60 -65Z',C,S1,10);
+}
+function seatedLeg(m){
+ const a=36-m*98,k=107-m*87;
+ return T(a,37,R(-53,M(m,.76,thigh)))+T(k,129,M(m,.91,shin)+joint(0,0,45))+T(k-13*m,341,M(m*.92,1,boot))
+}
+function shop(num,u,p){
+ const v=pulse(u,.06,.3,.7,.96),sw=wave(u),q=wave(u*2),tap=sin(6*PI*u);
+ let x=0,y=10+4*sw,bgArt='',behind='',front='',prop='',over='',legs='',under='',art='',e='E06',a,b;
+ let r=arm({hands:{R:'relaxed',L:'relaxed'}},p,1,1,u),l=arm({hands:{R:'relaxed',L:'relaxed'}},p,-1,1,u);
+ p.head=1.1*q;p.body=0;p.blink=blink(u,.142)+blink(u,.751);
+ if(num===32){
+  const tx=97+13*sw,ty=-124+14*q,rot=10-3*q;
+  x=-26;p.turn=.46+.16*q;p.nod=.5+.37*v;p.head=4+3*sw;p.gaze_y=.53;p.gaze_x=1.15*q;
+  const bodyTablet=rect(-133,-167,266,336,28,N,13)+rect(-139,-173,261,324,26,metalColor,12)+
+   patch('M-128 24L93 -166L112 -157L112 -125L-128 62Z','#B9D1E2')+
+   rect(-114,-151,73,38,17,N,7)+ell(-94,-132,10,10,S1,4)+ell(-65,-132,8,8,S2,4)+
+   line('M-42 128H30',7,N)+ell(-9,-8,25,25,S1,0);
+  const touchV=pulse(u,.16,.23,.27,.36)+pulse(u,.46,.5,.53,.58)+pulse(u,.6,.64,.66,.74);
+  const wx=tx-328+30*touchV,wy=ty+37+20*sw;
+  r=reach(1,wx,wy,83+5*sw, M(.85,.9,point(.32)),{bend:-1});
+  l=reach(-1,tx+210,ty+58, -83+rot,grasp());
+  prop=T(tx,ty,R(rot,bodyTablet));
+  e=u>.62&&u<.78?'E03':'E06';
+  p.blink=Math.max(p.blink,blink(u,.62),blink(u,.78));
+ }else if(num===33){
+  y=117+84*v+11*q;x=-44+24*sw;p.body=8+6*v;p.turn=.38+.44*v;
+  p.nod=.68+.3*v;p.head=6+4*sw;p.gaze_y=.76;p.gaze_x=1.45*q;
+  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,point(.22)));
+  l=reach(-1,232,4+12*q,-135,grasp());
+ }else if(num===34||num===35){
+  const tired=num===34,m=tired?-1:1;
+  y=12+12*v+4*q;
+  const h=pulse(u,.05,.315,.66,.954),rub=sin(12*PI*u)*h;
+  p.body=m*(-2.4*v);p.nod=(tired?.74:.19)*v;p.turn=m*.18*v;
+  p.head=(tired?8:-8)*v+1.2*q;
+  e=v>.5?(tired?'E10':'E05'):'E01';
+  p.blink=blink(u,.18)+blink(u,.83);
+  const ang=mix(11,180+(tired?47:24)+rub*6,h);
+  const ax=-(323+136*sin(h*PI)-h*(tired?175:117)+rub*18)*m;
+  const ay=110-(tired?643:601)*h+rub*11;
+  const hand=h<.13?R(180,rest()):h<.53?fist():touch();
+  const lifted=reach(m,ax,ay,m*(ang-180),hand,{bend:1,sy:BRA.hombroY-22*h});
+  if(tired)l=lifted;else r=lifted;
+  if(!tired){behind=r[2];r[2]=''}
+ }else if(num===37){
+  x=-125;y=151; p.turn=.81+.29*sw;p.nod=.35+.53*(1-q);p.head=5+4.4*q;p.gaze_y=.24+.79*sw;
+  bgArt=T(-153,-100,rect(-175,-164,250,323,62,N,14)+rect(-146,-165,220,306,53,V,14)+line('M-105 -129Q-128 -114 -124 -63',10,S2))+
+  rect(-79,196,42,209,10,S2,12)+rect(-93,272,71,119,12,V,12)+
+  path('M-57 375 L-269 417L-263 440L-55 412L155 440L160 410Z',V,12)+[-248,-58,142].map(cx=>ell(cx,448,28,27,N,11)).join('')+
+  rect(-278,112,448,94,36,N,13)+rect(-257,110,416,59,27,V,11);
+  legs=seatedLeg(-1)+seatedLeg(1);
+  const key=t=>Math.max(0,sin(16*PI*u+t))**2*43;
+  r=reach(1,-79+27*sw,6-key(0),102+.26*key(0)+3*q,M(.86,.8,touch()));
+  l=reach(-1,203+16*q,6-key(PI),-100-.20*key(PI),M(.89,.84,touch()));
+  under=rect(-270,116,43,383,7,metalColor,11)+rect(510,116,43,383,7,metalColor,11);
+  prop=path('M-281 81H569L512 0H-222Z',S1,12)+rect(-283,72,855,43,9,metalColor,13)+
+   path('M-54 48H446V77H-45Z',S2,10)+path('M-39 49L13 21H414L443 49Z',V,9)+line('M-10 36H293',5,S1);
+  over=cel('M158 61L236 -187Q239 -203 257 -203H536Q555 -203 548 -184L473 61Z',
+   'M528 -198Q553 -208 547 -183L472 61H156L163 40H449Z',metalColor,S2,12)+
+   path('M275 -188L211 23L319 -79L350 -188Z','#B5CDDE',0)+ell(354,-69,22,26,C,0)+
+   rect(146,53,335,20,8,V,9);
+ }else if(num===38){
+  p.turn=.55+.18*sw;p.nod=.22-.16*q;p.head=-2+q*2;p.gaze_x=sw;
+  x=-24+29*sw;y=20+11*q;
+  const cx=59+7*sw,cy=-72+9*q;
+  prop=T(cx,cy,path('M-194 -189L60 -168L183 -212L-76 -228Z',S1,12)+
+    path('M60 -168L183 -212V154L60 202Z',S2,13)+
+    path('M-194 -189L60 -168V202L-194 183Z',metalColor,14)+
+    rect(-161,-143,175,97,12,V,10)+line('M-139 -112H-12M-139 -80H-12',9,K)+
+    ell(-82,10,23,23,N,8)+ell(-82,10,10,10,A,0)+
+    [0,1,2,3,4,5].map(i=>line('M-146 '+(69+i*13)+' h126',6)+line('M93 '+(i*17-103)+' l58 -21',8,N)).join('')+pin(124,136,8));
+  r=reach(1,cx-232,cy+117,66,grasp());
+  l=reach(-1,cx+239,cy+89,-72,grasp());
+  p.root_x=x;p.root_y=y;legs=legIK(p,1,-151,P.pieY-22*Math.max(0,-sw)**2,0)+legIK(p,-1,151,P.pieY-22*Math.max(0,sw)**2,0);
+ }else if(num===39){
+  x=-8;y=215;p.turn=.71+.22*sw;p.nod=.55+.31*q;p.head=7+3*q;p.gaze_y=.47;
+  const push=pulse(u,.21,.45,.58,.81);
+  const cx=290+104*push,cy=-72+11*q;
+  legs=T(-88,65,R(14,M(1,1.36,thigh)))+T(-173,303,R(85,M(1,.84,shin))+joint(0,0,47))+T(-366,279,R(74,boot))+
+   T(93,63,R(-94,thigh))+T(258,44,M(-1,.96,shin)+joint(0,0,48))+T(270,271,M(-1,1,boot));
+  const cord='M-606 481C-381 436 -186 539 -79 217Q-39 93 43 64Q161 17 '+(cx-120)+' '+cy+' '+cx+' '+cy;
+  prop=line(cord,42,K)+line(cord,22,V)+T(cx,cy,rect(-92,-33,121,66,9,N,10)+rect(7,-51,90,102,12,metalColor,12)+rect(97,-31,60,62,6,S1,10)+
+  line('M21 -54L51 -70H93',9,N)+line('M119 -17V12',7,S2)+line('M-74 -26V22 M-54 -26V22',8,S2));
+  r=reach(1,-54,52,96,grasp());
+  l=reach(-1,cx+9,cy+79,-23,grasp());
+ }
+ p.root_x=x;p.root_y=y;
+ if(!legs)legs=legIK(p,1,num===33?-212:-P.pieX,P.pieY,0)+legIK(p,-1,num===33?225:P.pieX,P.pieY,0);
+ const back=collar+body()+r[0]+l[0]+r[1]+l[1]+behind+look(p,e);
+ const top=back+prop+r[2]+l[2]+over;
+ return T(x,y,bgArt+legs+pelvis+under+R(p.body,top))
+}
+function extra(num,u,width){
+ let p={...at('D01',u).params};
+ const art=num>=21&&num<=24?stride(num,u,p):num>=32?shop(num,u,p):simple(p,u,num);
+ return media(art,width,num===26?1490:1420,num===26?-96:-36);
+}
+
+// Pose frontal editable. Los pies se fijan en coordenadas de la escena.
+function libre(){
+ const p={...data.default,root_x:ctrl.peso,root_y:ctrl.flexion,body:ctrl.torso,
+   turn:0,head:0,nod:0,blink:0,gaze_x:0,gaze_y:0};
+ for(const side of ['R','L']){
+  const m=side==='R'?1:-1;
+  p['lift_'+side]=ctrl['elevar'+side];
+  p['shoulder_'+side]=m*ctrl['hombro'+side];
+  p['elbow_'+side]=ctrl['codo'+side];
+  p['wrist_'+side]=ctrl['muneca'+side];
+  const goal={x:640-m*P.pieX+ctrl['pieX'+side],y:833+P.pieY-ctrl['subirPie'+side],angle:ctrl['punta'+side]};
+  const sol=D.solveLeg(p,side,goal,data);
+  if(sol.error>0.01)throw Error('Pie '+side+' fuera de alcance por '+sol.error.toFixed(1)+' unidades. Aumentá flexion o acercá el pie.');
+  Object.assign(p,sol.params);
+ }
+ return frontal(p,{expression:'E01',hands:{R:ctrl.manoR,L:ctrl.manoL}},0,u,width,1420);
+}
+return job?render(job.accion,u,width,job.num):libre();
+};
+
+},
+"catalogo.json":function(module,require){
+module.exports={
+  "P01": {
+    "nombre": "Neutral",
+    "accion": "D01",
+    "cuadros": 132
+  },
+  "P02": {
+    "nombre": "Saludo",
+    "accion": "D02",
+    "cuadros": 78
+  },
+  "P03": {
+    "nombre": "Explica",
+    "accion": "D03",
+    "cuadros": 96
+  },
+  "P04": {
+    "nombre": "Señala",
+    "accion": "D11",
+    "cuadros": 84
+  },
+  "P05": {
+    "nombre": "Piensa",
+    "accion": "D05",
+    "cuadros": 108
+  },
+  "P06": {
+    "nombre": "Celebra",
+    "accion": "D04",
+    "cuadros": 72
+  },
+  "P07": {
+    "nombre": "Preocupado",
+    "accion": "D15",
+    "cuadros": 90
+  },
+  "P08": {
+    "nombre": "Reposo",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P09": {
+    "nombre": "Escucha",
+    "accion": "D00",
+    "cuadros": 90
+  },
+  "P10": {
+    "nombre": "Asiente",
+    "accion": "D07",
+    "cuadros": 60
+  },
+  "P11": {
+    "nombre": "Presenta a la izquierda",
+    "accion": "D00",
+    "cuadros": 96
+  },
+  "P12": {
+    "nombre": "Presenta con ambas manos",
+    "accion": "D06",
+    "cuadros": 90
+  },
+  "P13": {
+    "nombre": "Señala a la izquierda",
+    "accion": "D12",
+    "cuadros": 84
+  },
+  "P14": {
+    "nombre": "Señala abajo",
+    "accion": "D13",
+    "cuadros": 78
+  },
+  "P15": {
+    "nombre": "Mira hacia arriba",
+    "accion": "D21",
+    "cuadros": 78
+  },
+  "P16": {
+    "nombre": "Acompaña",
+    "accion": "D16",
+    "cuadros": 96
+  },
+  "P17": {
+    "nombre": "Listo para trabajar",
+    "accion": "D17",
+    "cuadros": 78
+  },
+  "P18": {
+    "nombre": "Pregunta",
+    "accion": "D00",
+    "cuadros": 84
+  },
+  "P19": {
+    "nombre": "Mira a la derecha",
+    "accion": "D22",
+    "cuadros": 72
+  },
+  "P20": {
+    "nombre": "Despedida",
+    "accion": "D08",
+    "cuadros": 102
+  },
+  "P21": {
+    "nombre": "Camina con pie izquierdo",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P22": {
+    "nombre": "Camina con pie derecho",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P23": {
+    "nombre": "Paso corto",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P24": {
+    "nombre": "Corre",
+    "accion": "D00",
+    "cuadros": 60
+  },
+  "P25": {
+    "nombre": "Salta",
+    "accion": "D10",
+    "cuadros": 66
+  },
+  "P26": {
+    "nombre": "Aterriza",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P27": {
+    "nombre": "Pulgar arriba",
+    "accion": "D14",
+    "cuadros": 66
+  },
+  "P28": {
+    "nombre": "Llave inglesa",
+    "accion": "D00",
+    "cuadros": 90
+  },
+  "P29": {
+    "nombre": "Destornillador",
+    "accion": "D24",
+    "cuadros": 84
+  },
+  "P30": {
+    "nombre": "Idea",
+    "accion": "D18",
+    "cuadros": 72
+  },
+  "P31": {
+    "nombre": "Sorpresa",
+    "accion": "D19",
+    "cuadros": 60
+  },
+  "P32": {
+    "nombre": "Revisa la tablet",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P33": {
+    "nombre": "Inspecciona",
+    "accion": "D00",
+    "cuadros": 102
+  },
+  "P34": {
+    "nombre": "Cansado",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P35": {
+    "nombre": "Disculpa",
+    "accion": "D00",
+    "cuadros": 90
+  },
+  "P36": {
+    "nombre": "¡Arreglado!",
+    "accion": "D23",
+    "cuadros": 72
+  },
+  "P37": {
+    "nombre": "En la computadora",
+    "accion": "D00",
+    "cuadros": 120
+  },
+  "P38": {
+    "nombre": "Carga el equipo",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P39": {
+    "nombre": "Conecta el cable",
+    "accion": "D00",
+    "cuadros": 102
+  },
+  "P40": {
+    "nombre": "Reverencia",
+    "accion": "D20",
+    "cuadros": 84
+  },
+  "P41": {
+    "nombre": "Pasos en el lugar",
+    "accion": "D09",
+    "cuadros": 72
+  }
+}
+
+},
+"maestro.cjs":function(module,require){
+'use strict';
+const draw=require("lib/dibujo.cjs");
+const catalogo=require("catalogo.json");
+const rig=require("rig.json");
+const {S,data}=require("lib/acciones.cjs");
+const fps=30;
+const manos=['relaxed','half','fist','open','offer','touch','think','thumb','point','wrench','driver'];
+// [mínimo, máximo, inicial]. Los controles simétricos se expresan en el sistema local del brazo.
+const globales={
+ x:[-590,590,0],y:[-700,700,0],escala:[.25,1.25,1],inclinacion:[-30,30,0],
+ cabeza:[-25,25,0],giro:[-1,1,0],asentir:[-1,1,0],miradaX:[-2,2,0],miradaY:[-1,1,0],parpadeo:[0,1,0],
+ ojos:['base',...Object.keys(data.expressions)]
+};
+const libre={peso:[-100,100,0],flexion:[0,170,8],torso:[-18,18,0]};
+for(const s of ['R','L']){
+ for(const [k,v] of Object.entries({hombro:[-75,115,26],codo:[-155,155,-16],muneca:[-100,100,0],elevar:[-20,35,0],mano:manos,
+ pieX:[-135,135,0],subirPie:[0,210,0],punta:[-35,35,0]}))libre[k+s]=v;
+}
+const campos={...globales,...libre};
+const objeto=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const enumerado=spec=>typeof spec[0]==='string';
+function error(msg){throw new Error(msg)}
+function validar(c){
+ if(!objeto(c))error('Se necesita un objeto JSON');
+ for(const key of Object.keys(c))if(!['version','nombre','base','segundos','bucle','curva','claves'].includes(key))error('Campo desconocido '+key);
+ if(c.version!==2)error('version debe valer 2');
+ if(typeof c.nombre!=='string'||!c.nombre.trim()||c.nombre.length>90)error('Escribí un nombre de 1 a 90 caracteres');
+ if(c.base!=='libre'&&!Object.hasOwn(catalogo,c.base))error('base debe ser libre o P01 a P41');
+ if(!Number.isFinite(c.segundos)||c.segundos<.5||c.segundos>30)error('segundos fuera de 0.5 a 30');
+ if(typeof c.bucle!=='boolean')error('bucle requiere true o false');
+ if(c.curva!==undefined&&!['suave','lineal'].includes(c.curva))error('curva debe ser suave o lineal');
+ if(!Array.isArray(c.claves)||c.claves.length<2||c.claves.length>240)error('Se necesitan de 2 a 240 claves');
+ const validos=c.base==='libre'?campos:globales;
+ let prev=-1;
+ for(const [i,k] of c.claves.entries()){
+  if(!objeto(k)||!Number.isFinite(k.t)||k.t<0||k.t>1||k.t<=prev)error('Tiempo inválido o repetido en clave '+i);
+  prev=k.t;
+  for(const [canal,v] of Object.entries(k)){
+   if(canal==='t')continue;
+   if(!Object.hasOwn(validos,canal))error('Control '+canal+' no permitido para '+c.base);
+   const a=validos[canal];
+   if(enumerado(a)?!a.includes(v):!Number.isFinite(v)||v<a[0]||v>a[1])
+    error('Clave '+i+' · '+canal+' admite '+(enumerado(a)?a.join(', '):a[0]+' a '+a[1]));
+  }
+ }
+ if(c.claves[0].t!==0||c.claves.at(-1).t!==1)error('Las claves deben empezar en 0 y terminar en 1');
+}
+function preparar(c){
+ validar(c);
+ const job=c.base==='libre'?null:{...catalogo[c.base],num:Number(c.base.slice(1))};
+ const pistas=Object.entries(job?globales:campos).map(([key,spec])=>{
+  const disc=enumerado(spec),initial=disc?spec[0]:spec[2];
+  const keys=c.claves.filter(k=>Object.hasOwn(k,key)).map(k=>[k.t,k[key]]);
+  if(!keys.length||keys[0][0]!==0)keys.unshift([0,initial]);
+  if(c.bucle&&keys.at(-1)[1]!==keys[0][1])error('Al cerrar el bucle, '+key+' debe volver a '+keys[0][1]);
+  if(c.bucle&&disc&&keys.length>1&&keys.at(-1)[0]===1&&keys.at(-2)[1]!==keys[0][1])
+    error('Restablecé '+key+' antes de t=1 para que se vea en el último cuadro.');
+  return {key,disc,keys};
+ });
+ const cuadros=Math.round(c.segundos*fps);
+ function estado(t){
+  if(!Number.isFinite(t)||t<0||t>1)error('t debe estar entre 0 y 1');
+  const ctrl={};
+  for(const {key,disc,keys} of pistas){
+   let i=0;
+   while(i+1<keys.length&&keys[i+1][0]<=t)i++;
+   const [a,x]=keys[i];
+   let value=x;
+   if(!disc&&keys[i+1]){
+    const [b,y]=keys[i+1],r=(t-a)/(b-a);
+    value=x+(y-x)*(c.curva==='lineal'?r:r*r*(3-2*r));
+   }
+   ctrl[key]=value;
+  }
+  if(ctrl.ojos==='base')ctrl.ojos=null;
+  return ctrl;
+ }
+ function svg(t,ancho=1080){
+  if(!Number.isInteger(ancho)||ancho<64||ancho>4320||ancho%4)error('Ancho múltiplo de 4, entre 64 y 4320');
+  const ctrl=estado(t);
+  return draw(job,t,ancho,ctrl);
+ }
+ function cuadro(i,ancho=1080){
+  if(!Number.isInteger(i)||i<0||i>=cuadros)error('Cuadro fuera del clip');
+  try{return svg(i/(c.bucle?cuadros:cuadros-1),ancho)}
+  catch(e){error('Cuadro '+i+' · '+e.message)}
+ }
+ return {estado,svg,cuadro,cuadros,fps,duracion:cuadros/fps};
+}
+function preset(base){
+ if(!Object.hasOwn(catalogo,base))error('Código de catálogo inválido');
+ const p=catalogo[base];
+ return {version:2,nombre:p.nombre,base,segundos:p.cuadros/fps,bucle:true,claves:[{t:0},{t:1}]};
+}
+// Convierte una meta en coordenadas locales desde el hombro a una clave de brazo.
+function alcanzar(lado,x,y,angulo,rama=-1){
+ const a=S.arm(lado,x,y,angulo,rama);
+ return {['hombro'+lado]:a['shoulder_'+lado]*(lado==='R'?1:-1),['codo'+lado]:a['elbow_'+lado],['muneca'+lado]:a['wrist_'+lado]};
+}
+module.exports={rig,catalogo,preparar,preset,alcanzar,globales,libre,validar};
+
+}},cache={};function require(id){if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](m,require)}return cache[id].exports}const F=require("maestro.cjs"),examples=[{"version":2,"base":"P04","nombre":"Mirá arriba","segundos":2.8,"bucle":false,"claves":[{"t":0,"escala":0.87,"x":-58},{"t":0.22,"ojos":"E04","miradaY":-0.5,"cabeza":-5},{"t":0.5,"ojos":"E03","cabeza":3},{"t":0.76,"ojos":"base","miradaY":0},{"t":1,"cabeza":0}]},{"version":2,"nombre":"¡Todo listo!","base":"libre","segundos":3,"bucle":true,"claves":[{"t":0},{"t":0.1,"flexion":36,"asentir":0.55,"hombroR":33,"hombroL":33,"codoR":0,"codoL":0,"parpadeo":0},{"t":0.13,"parpadeo":1,"manoR":"fist","manoL":"fist"},{"t":0.17,"parpadeo":0,"ojos":"E03","hombroR":52,"hombroL":52,"codoR":30,"codoL":30,"munecaR":0,"munecaL":0},{"t":0.3,"flexion":5,"asentir":-0.4,"hombroR":43,"hombroL":43,"codoR":109,"codoL":109,"munecaR":25,"munecaL":25,"elevarL":14,"elevarR":14,"manoR":"thumb","manoL":"thumb"},{"t":0.4,"hombroR":38,"hombroL":38,"codoR":105,"codoL":105,"munecaR":35,"munecaL":35,"elevarL":4,"elevarR":4,"asentir":0.55,"flexion":17},{"t":0.53,"cabeza":-5,"asentir":-0.21,"flexion":10,"elevarR":15,"elevarL":15},{"t":0.68,"hombroR":38,"hombroL":38,"codoR":105,"codoL":105,"munecaR":35,"munecaL":35,"elevarR":7,"elevarL":7},{"t":0.74,"manoR":"fist","manoL":"fist","ojos":"base","parpadeo":0},{"t":0.79,"hombroR":52,"hombroL":52,"codoR":30,"codoL":30,"munecaR":0,"munecaL":0,"parpadeo":1},{"t":0.83,"parpadeo":0,"cabeza":0,"asentir":0,"flexion":19},{"t":0.88,"manoR":"relaxed","manoL":"relaxed"},{"t":1,"hombroR":26,"hombroL":26,"codoR":-16,"codoL":-16,"flexion":8,"elevarL":0,"elevarR":0}]},{"version":2,"base":"libre","nombre":"Busca la falla","segundos":3.6,"bucle":true,"claves":[{"t":0},{"t":0.14,"miradaX":-1.5,"giro":-0.32,"ojos":"E06","flexion":18,"peso":-16},{"t":0.28,"miradaX":-1.5,"giro":-0.9,"cabeza":-8,"asentir":0.6,"torso":-5,"peso":-28,"flexion":27,"elevarR":15},{"t":0.41,"parpadeo":0,"miradaX":-0.7,"giro":-0.8},{"t":0.44,"parpadeo":1},{"t":0.48,"parpadeo":0,"miradaX":1.5,"torso":0,"peso":0,"flexion":19},{"t":0.64,"giro":1,"cabeza":6,"torso":4,"peso":30,"flexion":28,"elevarR":0,"elevarL":9},{"t":0.7,"ojos":"E04","asentir":-0.6,"flexion":13},{"t":0.78,"miradaX":1.3,"giro":1,"ojos":"E03"},{"t":0.94,"ojos":"base","peso":0,"torso":0},{"t":1,"miradaX":0,"giro":0,"cabeza":0,"asentir":0,"flexion":8,"elevarL":0}]},{"version":2,"nombre":"Levanta la bota y saluda","base":"libre","segundos":3.2,"bucle":true,"claves":[{"t":0},{"t":0.16,"peso":-58,"flexion":29,"subirPieL":0,"cabeza":-3,"manoL":"half","hombroL":43,"codoL":16},{"t":0.32,"peso":-78,"flexion":15,"subirPieL":78,"pieXL":35,"puntaL":8,"hombroL":65,"codoL":91,"munecaL":20,"manoL":"open","ojos":"E03","torso":-4},{"t":0.42,"munecaL":42},{"t":0.52,"munecaL":11},{"t":0.63,"munecaL":34,"hombroL":65,"codoL":91,"peso":-75,"subirPieL":77,"flexion":15,"torso":-4},{"t":0.76,"subirPieL":0,"pieXL":0,"puntaL":0,"peso":-48,"flexion":37,"manoL":"half","ojos":"base","hombroL":48,"codoL":23,"munecaL":0},{"t":0.86,"manoL":"relaxed","torso":0},{"t":1,"peso":0,"flexion":8,"cabeza":0,"hombroL":26,"codoL":-16}]}];
+const $=id=>document.getElementById(id),sel=$('pose'),txt=$('code'),scrub=$('scrub');
+const library=[...examples,{...F.preset('P01'),nombre:'Libre',base:'libre'},...Object.keys(F.catalogo).map(F.preset)];
+library.forEach((c,i)=>sel.add(new Option((i<examples.length?'Ejemplo':c.base==='libre'?'Nuevo':c.base)+' · '+c.nombre,i)));
+let a,source,idx=0,tick=0,running=true,prevTime=0,shade=0;
+function status(text,bad=false){$('msg').textContent=text;$('msg').className=bad?'bad':''}
+function play(on){running=on;$('play').textContent=running?'Pausar':'Reproducir'}
+function show(i){idx=i;$('board').innerHTML=a.cuadro(i);scrub.value=i;$('count').textContent=i+' / '+(a.cuadros-1)}
+function seek(i){play(false);tick=(i+a.cuadros)%a.cuadros;show(tick)}
+function compile(){
+ try{
+  const c=JSON.parse(txt.value),candidate=F.preparar(c);
+  for(let i=0;i<candidate.cuadros;i++)candidate.cuadro(i);
+  source=c;a=candidate;scrub.max=a.cuadros-1;tick=0;show(0);play(true);
+  $('time').textContent=a.duracion.toFixed(2)+' s · 30 fps';
+  status('✓ '+source.nombre+' · '+a.cuadros+' cuadros');
+  return true;
+ }catch(e){status('Revisá el JSON. '+e.message,true);return false}
+}
+function select(){txt.value=JSON.stringify(library[sel.selectedIndex],null,2);compile()}
+function frame(time){
+ if(running&&a){
+  tick+=Math.min(90,time-prevTime)*.03*Number($('speed').value);
+  if(tick>=a.cuadros){if(source.bucle)tick%=a.cuadros;else{tick=a.cuadros-1;play(false)}}
+  if(Math.floor(tick)!==idx)show(Math.floor(tick));
+ }
+ prevTime=time;requestAnimationFrame(frame)
+}
+function download(name,b){const link=document.createElement('a');link.href=URL.createObjectURL(b);link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2500)}
+sel.onchange=select;$('reset').onclick=select;$('apply').onclick=compile;
+$('open').onchange=async e=>{const f=e.target.files[0];if(!f)return;txt.value=await f.text();compile();e.target.value=''};
+$('save').onclick=()=>{try{const c=JSON.parse(txt.value),q=F.preparar(c);for(let i=0;i<q.cuadros;i++)q.cuadro(i);download('fixie.json',new Blob([JSON.stringify(c,null,2)],{type:'application/json'}))}catch(e){status(e.message,true)}};
+$('play').onclick=()=>{if(!running&&idx===a.cuadros-1)tick=0;play(!running)};
+scrub.oninput=()=>seek(+scrub.value);$('prev').onclick=()=>seek(idx-1);$('next').onclick=()=>seek(idx+1);
+$('bg').onclick=()=>{shade=(shade+1)%4;$('board').classList.toggle('grid',shade===3);$('board').style.backgroundColor=['#f7f4ed','#345169','#f08a25','#cfdae1'][shade]};
+const svg=()=>new Blob([a.cuadro(idx)],{type:'image/svg+xml;charset=utf-8'});
+$('svg').onclick=()=>download('fixie_'+idx+'.svg',svg());
+$('png').onclick=async()=>{const i=idx,img=new Image();img.src=URL.createObjectURL(svg());try{await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('fixie_'+i+'.png',b))}finally{URL.revokeObjectURL(img.src)}};
+sel.selectedIndex=1;select();requestAnimationFrame(frame);
+</script></html>

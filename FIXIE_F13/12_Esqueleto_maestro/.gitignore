@@ -1,0 +1,4 @@
+node_modules/
+salidas/
+*.tmp.mov
+*.tmp.webm
