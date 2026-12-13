@@ -1,6 +1,6 @@
 # Crear una animación para Fixie F13 de TECNOFIX
 
-Este documento contiene las reglas de animación y el contrato del motor 2.0. Con él podés producir una acción nueva sin tener el dibujo ni el resto del proyecto.
+Este documento contiene las reglas de animación y el contrato del motor 2.1. Con él podés producir una acción nueva sin tener el dibujo ni el resto del proyecto.
 
 ## Instrucción para copiar junto con tu pedido
 
@@ -53,6 +53,8 @@ Reemplazá la S final de la tabla por R o L. Por ejemplo, codoL, pieXR y subirPi
 | pieXS | −135 a 135 | 0, desplaza el tobillo en X |
 | subirPieS | 0 a 210 | 0, levanta el tobillo |
 | puntaS | −35 a 35 | 0, giro horario de bota |
+
+Usá tres dedos y un pulgar por mano. El motor ya refleja el brazo izquierdo. En un saludo con dedos arriba, open muestra la palma y el pulgar apunta al centro. Para apoyar la mano sobre el pecho elegí touch, con el dorso visible. En reposo usá relaxed. Antes de cambiar a thumb o point, usá half durante el giro. Para teclear o tocar la pantalla, empleá las bases P37 y P32, que sincronizan los dedos con el objeto.
 
 El motor admite relaxed relajada, half semicerrada, fist puño, open palma abierta, offer presenta, touch contacto, think pensar, thumb pulgar arriba, point señala, wrench llave y driver destornillador. Usalas como cadenas. Para señalar a la derecha de pantalla probá hombroL=50, codoL=110, munecaL=−24, manoL="point". Para mostrar aprobación probá hombroR=38, codoR=105, munecaR=35, manoR="thumb".
 

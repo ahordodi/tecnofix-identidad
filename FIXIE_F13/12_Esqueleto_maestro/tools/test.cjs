@@ -8,6 +8,7 @@ function probar(c){
   const v=a.cuadro(i);
   assert(v.startsWith('<svg')&&v.endsWith('</svg>'));
   assert(!/NaN|Infinity|undefined|<script|<image/.test(v));
+  for(const lado of ["R","L"])assert.equal(v.split('data-mano="'+lado+'"').length,2,c.nombre+" · muñeca "+lado+" · cuadro "+i);
   assert.equal(v.match(/<g /g).length,v.match(/<\/g>/g).length);
   total++;
  }

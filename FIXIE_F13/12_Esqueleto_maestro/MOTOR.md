@@ -1,4 +1,4 @@
-# Esqueleto maestro 2.0 · integración y extensiones
+# Esqueleto maestro 2.1 · integración y extensiones
 
 ## Qué se comparte
 
@@ -9,7 +9,8 @@ Todas las acciones pasan por maestro.cjs, los controles de la toma, lib/dibujo.c
 | rig.json | Calibración común de pivotes y medidas, proporciones y colores |
 | maestro.cjs | API pública, límites, validación, claves y reproducción |
 | catalogo.json | P01–P41, asociación de acciones y duración en cuadros |
-| lib/dibujo.cjs | Piezas SVG, manos, expresiones, capas y composición |
+| lib/dibujo.cjs | Piezas SVG, rotación de muñeca, expresiones, capas y composición |
+| lib/manos.cjs | Siluetas de mano, dedos, sombras y herramientas |
 | lib/acciones.cjs | Adaptador de las acciones parametrizadas anteriores |
 | lib/fixie-data.js, lib/fixie-engine.js | Datos originales y cálculo base |
 | lib/fixie-dynamics.js, lib/acciones.json | Trayectorias, cinemática inversa y acciones de referencia |
@@ -41,9 +42,15 @@ En rig.json, las distancias de referencia del brazo y antebrazo son 167 y 185. L
 
 Para probar una corrección compartida, cambiá levemente manos.escala o cabeza.escala, reiniciá Node y regenerá el visor. Revisá P01, P02, P21, P24, P32, P37, P39 y libre antes de conservarla. Si ajustás longitudes, revisá las metas de manos y pies. Los accesorios y los apoyos de rodilla en P37 y P39 pueden requerir retoque en seatedLeg o shop.
 
+## Mano y orientación
+
+La mano de referencia es la derecha de Fixie. Tiene tres dedos y un pulgar. Con los dedos hacia arriba, el pulgar aparece en +X si se ve la palma y en −X si se ve el dorso. El brazo izquierdo refleja el conjunto una sola vez. Al bajar el brazo con el dorso visible, el pulgar queda hacia la cadera. Para pasar de dorso a palma, arm usa una vista de canto en gestos como señalar y levantar el puño. En la reverencia una mano se superpone a la otra de forma intencional.
+
+En lib/manos.cjs, open muestra la palma y touch muestra el dorso. Las vistas typing y grasp dependen de los accesorios del taller. P32 oculta la punta del índice al tocar la pantalla del lado de Fixie. P37 alterna la flexión de los dedos con la altura de cada muñeca. El visor encuentra el origen local de cada grupo SVG por el atributo data-mano. Al revisar un objeto, controlá el contacto también en la vista de cuerpo completo.
+
 ## Agregar una mano o herramienta
 
-1. Dibujá la pieza en coordenadas locales de la muñeca. El origen coincide con el puño. Partí de la función tool o de una mano existente. Conservá el orden palma, accesorio y dedos cuando la herramienta esté agarrada.
+1. Dibujá la pieza en coordenadas locales de la muñeca. El origen coincide con el puño. En lib/manos.cjs partí de la función tool o de una mano existente. Conservá el orden palma, accesorio y dedos cuando la herramienta esté agarrada.
 2. Agregá la opción a manos en maestro.cjs y su caso en arm dentro de lib/dibujo.cjs. Evitá reflejar la cabeza o el personaje completo.
 3. Para un accesorio compartido entre manos, tomá como modelo shop en P32 y P38. Definí la transformación del objeto, calculá las dos muñecas desde esa referencia y dibujá las falanges encima.
 4. Añadí una prueba JSON, actualizá la guía para IA, ejecutá node tools/build.cjs y volvé a probar el editor y las exportaciones.
@@ -53,3 +60,7 @@ Para probar una corrección compartida, cambiá levemente manos.escala o cabeza.
 Para una acción nueva con los canales disponibles, guardá un JSON en ejemplos y ejecutá node tools/build.cjs. Quedará en el selector al abrir de nuevo ABRIR_FIXIE.html. Si necesitás un canal nuevo, definí su tipo y valor inicial en maestro.cjs, aplicalo en lib/dibujo.cjs y documentalo. Los controles globales afectan todas las bases. Los controles de libre solo se aceptan en esa base.
 
 No edites directamente el HTML generado. El constructor vuelve a empaquetar las dependencias locales y los ejemplos. El campo de entrada interpreta JSON. No acepta expresiones de JavaScript. Si una IA entrega un programa en vez de datos, revisá el código antes de ejecutarlo.
+
+## Pruebas de las manos
+
+Ejecutá `node tools/test.cjs` para comprobar que cada cuadro tenga una muñeca R y una L. Si tenés instalado sharp, ejecutá `node tools/verificar_manos.cjs` para comparar las dos máscaras de opacidad en todos los cuadros de la biblioteca y de los ejemplos. La prueba trabaja a escala reducida para detectar intersecciones y admite el cruce de P40. Si agregás otro gesto con las manos juntas, revisalo antes de añadir una excepción. Para evaluar la dirección de los pulgares y el contacto con los objetos, usá el seguimiento de cada mano en el visor a ¼×.

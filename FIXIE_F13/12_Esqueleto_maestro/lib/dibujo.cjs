@@ -67,93 +67,44 @@ function leg(p,m){
  const s=m===1?'R':'L',a=p['hip_'+s],k=p['knee_'+s],b=p['ankle_'+s];
  return T(-P.caderaX*m,P.caderaY,R(a,M(m,1,thigh+T(...P.muslo,R(k,shin+T(...P.tibia,R(b,boot)))+joint(0,0,47)))));
 }
-// Anatomical right hand, on screen left. Local fingers point up for palm views.
-const cuff=rect(-49,-21,98,44,19,N,11)+line('M-27 1H22',6,V);
-function finger(x,y,w,h,a=0){
- const l=w/2;
- return T(x,y,R(a,rect(-l,-h,w,h,l,C,0)+patch('M'+(l-7)+' '+(-h+10)+'Q'+(l+1)+' '+(-h+15)+' '+l+' '+(-h+24)+'V-15Q'+(l-1)+' 6 '+(-l+2)+' -2L'+(-l)+' -16Q'+(l-10)+' -7 '+(l-7)+' '+(-h+10)+'Z',S1)+rect(-l,-h,w,h,l,'none',9)));
-}
-const glove=cel('M-44 -3Q-64 -40 -58 -85Q-47 -111 37 -97Q65 -82 52 -22Q41 12 -2 9Z','M-56 -81Q-33 -21 52 -38Q43 11 -2 9L-44 -3Q-65 -51 -56 -81Z',C,S1,11);
-function open(fold=0){
- const l=1-fold;
- const digits=finger(-36,-64,39,53+45*l,-17*l)+finger(-3,-70,40,54+60*l,-4*l)+finger(31,-65,40,56+46*l,9*l);
- return cuff+digits+glove+line('M-29 -69Q-2 -84 31 -68',6)+
- T(33,-21,R(12*fold,cel('M-6 -5Q-21 -40 31 -83Q54 -101 66 -78Q71 -66 51 -46L26 -11Q12 4 -6 -5Z','M-7 -10Q6 -16 21 -32L62 -80Q75 -66 51 -46L26 -11Q12 4 -6 -5Z',C,S1,11)))+
- line('M-16 -42Q-4 -49 13 -49',6,S2);
-}
-function rest(){
- return cuff+cel('M-61 58Q-57 7 -15 3H25Q58 9 56 66L26 96H-44Z','M-57 26Q-32 53 53 37L56 66L26 96H-44L-61 58Z',C,S1,10)+
- T(-34,61,R(-16,cel('M-19 3Q-29 54 2 79Q16 91 30 75Q40 63 25 46L16 3Z','M-21 13Q-21 66 33 65Q30 93 3 80Q-24 57 -21 13Z',C,S1,10)))+
- T(-3,60,R(-15,cel('M-18 1Q-24 48 6 73Q20 82 30 70Q42 56 24 42L16 -2Z','M-19 21Q-11 60 34 59Q31 85 5 73Q-18 54 -19 21Z',C,S1,9)))+
- T(29,63,R(-13,cel('M-17 -2Q-24 44 9 63Q24 71 32 54Q34 46 20 33L16 -3Z','M-17 14Q-11 49 32 52Q26 73 8 63Q-18 44 -17 14Z',C,S1,9)))+
- cel('M44 16Q83 17 79 74Q75 104 52 94Q40 90 43 70L26 47Z','M52 28Q74 56 45 87Q65 110 79 74Q85 34 52 28Z',C,S1,10)+
- cel('M-46 10Q-5 -7 33 11L46 48Q41 79 -33 73L-59 54Z','M22 9L33 11L46 48Q41 79 -33 73L-59 54Q8 65 22 9Z',C,S1,11);
-}
-function fist(k=0){
- return cuff+glove+[-38,-5,28].map((x,i)=>finger(x,-48,39,73+6*(i===1),0)).join('')+
- cel('M46 -13Q71 -22 60 -61Q46 -86 -4 -71Q-25 -58 -7 -39L20 -30L20 -19Z','M60 -56Q56 -21 20 -33L-12 -54Q-19 -41 20 -30L20 -19L46 -13Q66 -22 60 -56Z',C,S1,11);
-}
-function up(){
- // right thumb projects on the radial, screen-right side of this raised palm
- return cuff+cel('M-51 -6L-70 -72Q-67 -123 -17 -121L15 -139L29 -191Q34 -209 54 -206Q76 -203 73 -177L67 -123Q96 -92 66 -40Q52 -9 21 1Z',
- 'M49 -205Q76 -203 73 -177L67 -123Q96 -92 66 -40Q52 -9 21 1L-51 -6L-59 -40Q38 -16 45 -89L54 -155Q62 -187 49 -205Z',C,S1,12)+
- [-119,-83,-47].map((y,i)=>T(i*4,y,R(3,rect(-81,-18,91-6*i,39,18,C,0)+patch('M-80 -1Q-46 13 7 0Q0 25 -56 21Q-80 19 -80 -1Z',S1)+rect(-81,-18,91-6*i,39,18,'none',10)))).join('')+
- line('M22 -115 Q40 -106 49 -111',7);
-}
-function point(curl){
- return cuff+finger(27,-62,43,150-curl*88,1)+glove+
- finger(-40,-49,42,72,-5)+finger(-4,-58,41,72,0)+
- cel('M45 -14 Q79 -25 61 -76 Q45 -95 -6 -82 Q-28 -71 -11 -49L15 -42L20 -27Z','M-11 -49L-15 -63Q37 -38 64 -68Q81 -31 45 -14L20 -27L15 -42Z',C,S1,10);
-}
-// Supinated palm, hand extending outwards to viewer left.
-function offer(){
- return cuff+cel('M-1 -29Q-35 -56 -82 -74Q-105 -82 -111 -62Q-113 -46 -90 -35L-73 -9Z','M-100 -65L-33 -43L-72 -10L-91 -35Q-116 -50 -100 -65Z',C,S1,10)+
- cel('M10 -26Q-23 -45 -60 -28L-129 -46Q-169 -52 -157 -24L-109 12Q-50 42 6 24Z','M-158 -30Q-89 7 9 0L6 24Q-51 43 -109 12L-157 -24Z',C,S1,11)+
- cel('M6 -17Q-19 -29 -56 -13L-127 -21Q-158 -23 -145 2L-90 32Q-35 57 10 22Z','M-146 -6Q-105 11 -53 20Q-21 20 9 9L10 22Q-35 57 -90 32L-145 2Z',C,S1,10)+line('M-86 -5Q-42 -6 -21 -14',6);
-}
-function tool(type){
- const metal=cel('M-20 39V-177Q-87 -215 -45 -277L-21 -234L17 -236L33 -285Q90 -224 20 -177V39A35 35 0 1 1 -20 39Z',
- 'M34 -277Q65 -222 6 -189L5 52Q24 81 -22 91Q43 111 20 39V-177Q92 -232 34 -277Z',S1,S2,12)+line('M-3 -170V-127',6,H)+ell(0,67,13,13,N,6);
- const drive=cel('M-11 -147V-266L-18 -299H18L11 -266V-147Z','M0 -146V-298H18L11 -266V-147Z',S1,S2,9)+cel('M-35 43Q0 66 35 43L29 -121L42 -145Q0 -163 -42 -145L-29 -121Z','M14 -147L42 -145L29 -121L35 43Q0 66 -35 43L9 35Z',A,B,10)+line('M-12 -123V-97 M-12 0V29',7,Y);
- return cuff+glove+(type==='wrench'?metal:drive)+
- [-91,-56,-21].map((y,i)=>T(-13,y,rect(-59,-23,82,39,17,C,0)+patch('M-59 -7Q-9 9 23 -9Q21 19 -17 16H-44Q-61 10 -59 -7Z',S1)+rect(-59,-23,82,39,17,'none',10))).join('')+
- cel('M17 -9Q-2 -27 9 -46L22 -65Q4 -96 21 -112Q61 -126 65 -71L62 -32Q52 -8 17 -9Z','M14 -16L54 -72L44 -109Q68 -98 65 -71L62 -32Q52 -8 17 -9Z',C,S1,10);
-}
-function touch(){
- return cuff+glove+finger(-36,-54,37,83,-7)+finger(-4,-59,37,92,-3)+finger(27,-56,37,81,4)+
- cel('M-44 -7Q-85 -14 -86 -73Q-79 -100 -58 -84L-24 -39Z','M-81 -79L-44 -33L-36 -26L-44 -7Q-85 -14 -81 -79Z',C,S1,10)+
- cel('M-43 -10Q-65 -41 -42 -72Q-10 -93 42 -78Q59 -46 42 -12Q2 11 -43 -10Z','M-49 -59Q-39 -14 47 -32L42 -12Q0 11 -43 -10Q-58 -32 -49 -59Z',C,S1,10);
-}
-function thinking(){
- return cuff+glove+finger(-34,-48,40,112,-12)+finger(3,-56,39,67,-2)+finger(36,-48,38,61,-2)+
- cel('M-48 -8Q-71 -27 -59 -61Q-45 -85 4 -64L18 -39L-7 -20Z','M-61 -52Q-46 -21 12 -44L18 -39L-7 -20L-48 -8Q-68 -24 -61 -52Z',C,S1,10);
-}
+const {perfil,typing,open,rest,half,fist,point,dorsalPoint,up,offer,touch,thinking,tool,grasp}=
+ require('./manos.cjs')({T,R,M,cel,line,rect,ell,path,patch,C,H,S1,S2,N,V,A,B,Y,K});
 function arm(s,p,m,n,u){
  const id=m===1?'R':'L',lift=p['lift_'+id],a=p['shoulder_'+id]*m,b=a+p['elbow_'+id],c=b+p['wrist_'+id];
  let mode=s.hands[id];const stage=pulse(u,.09,.32,.70,.90);
  if([2,4,8,19].includes(n)&&(mode==='open'||mode==='touch')&&b<70)mode='half';
  let hand='';
+ // La mano gira de canto entre el dorso y la palma. El pulgar queda
+ // oculto durante el cruce y el índice se despliega al terminar el giro.
+ const giro=Math.acos(Math.max(-1,Math.min(1,cos(c*rad))))/rad;
+ const deCanto=giro>=60&&giro<99;
  const angle=c-180+([4,19].includes(n)?17*pulse(b,65,97,114,154):0);
  switch(mode){
   case 'relaxed':hand=R(c,rest());break;
-  case 'half':hand=R(angle,fist());break;
+  case 'half':hand=R(angle,deCanto?perfil(giro):half(giro<60));break;
   case 'offer':hand=R(c-90,offer());break;
   case 'open':
     if([3,6].includes(n)){
       const v=pulse(u,.14,.26,.75,.87);
       hand=R(mix(c-95,(c-92)*.6,v),offer());
-    }else hand=R(angle,open(n===0?0:1-ease((b-70)/61)*pulse(u,.12,.25,.75,.87)));
+    }else hand=R(angle,n!==0&&deCanto?perfil(giro):open(n===0?0:1-ease((b-70)/61)*pulse(u,.12,.25,.75,.87)));
     break;
-  case 'touch':hand=R(angle,n===19?open(.32):touch());break;
+  case 'touch':hand=R(angle,n===19?(deCanto?perfil(giro):open(.32)):touch());break;
   case 'think':hand=R(angle+13,thinking());break;
   case 'thumb':hand=R(angle,up());break;
-  case 'point':hand=R(angle,point(n===0?0:1-pulse(u,.23,.34,.65,.76)));break;
+  case 'point':{
+    const plegado=n===0?0:1-pulse(u,.23,.34,.65,.76);
+    const indice=giro<80?dorsalPoint:point;
+    hand=R(angle,deCanto&&plegado>.50?perfil(giro):indice(plegado));
+    break;
+  }
   case 'wrench':case 'driver':hand=R(angle,tool(mode));break;
-  default:hand=R(angle,fist());
+  default:hand=R(angle,deCanto?perfil(giro):fist(giro<60));
  }
  let foreshorten=1;
  if([4,2,8,11,12,18,19,10].includes(n)&&b>0)foreshorten-=.34*Math.pow(Math.sin(Math.min(b,180)*rad),6)*ease((b-15)/50);
  if([3,6].includes(n))foreshorten-=.08*ease((b-23)/54);
+ if(n===15)foreshorten-=.35*pulse(u,.15,.265,.755,.86);
  if(n===23&&id==='L')foreshorten-=.095;
 
  const x=-BRA.hombroX,y=BRA.hombroY-lift;
@@ -162,7 +113,7 @@ function arm(s,p,m,n,u){
  const wrap=children=>M(m,1,children);
  const close=mode==='think'||mode==='touch'||mode==='thumb'||mode==='point';
  const size=1.03+(close?.10*stage:0);
- return [wrap(T(x,y,R(a,upper))+T(x,y,shoulder)),wrap(T(ex,ey,R(b,M(1,foreshorten,fore))+joint(0,0,39))),wrap(T(fx,fy,M(size,size,gloved(hand))))];
+ return [wrap(T(x,y,R(a,upper))+T(x,y,shoulder)),wrap(T(ex,ey,R(b,M(1,foreshorten,fore))+joint(0,0,39))),wrap(T(fx,fy,M(size,size,gloved(hand,m))))];
 }
 function render(id,u,width,num){if(id==="D00")return extra(num,u,width);
  let n=+id.slice(1),s=at(id,u),p={...s.params},v=pulse(u,.12,.34,.66,.9);
@@ -202,7 +153,10 @@ return {shoulder,upper,fore}}
 const pieces0=pieces(),arms0=arms(),{boot}=pieces0,{shoulder}=arms0;
 const thigh=M(1,P.muslo[1]/180,pieces0.thigh),shin=M(1,P.tibia[1]/235,pieces0.shin);
 const upper=M(1,BRA.brazo/167,arms0.upper),fore=M(1,BRA.antebrazo/185,arms0.fore);
-function gloved(hand){return M(rig.manos.escala,rig.manos.escala,hand)}
+function gloved(hand,m){
+ const k=rig.manos.escala;
+ return '<g data-mano="'+(m===1?'R':'L')+'">'+M(k,k,hand)+'</g>';
+}
 function frontal(p,s,n,u,width,w){
  const right=arm(s,p,1,n,u),left=arm(s,p,-1,n,u);
  const top=collar+body()+right[0]+left[0]+right[1]+left[1]+look(p,s.expression,n)+right[2]+left[2];
@@ -244,7 +198,7 @@ function reach(m,x,y,ang,hand,o={}){
  const b=Math.atan2(ex-x,y-ey)/rad;
  const upperArm=T(sx,sy,R(a/rad,M(m,1,upper))+M(m,1,shoulder));
  const sleeve=T(ex,ey,R(b,M(m,Math.hypot(ex-x,ey-y)/BRA.antebrazo,fore))+joint(0,0,40));
- const fingers=T(x,y,R(ang,M(m,1,gloved(hand))));
+ const fingers=T(x,y,R(ang,M(m,1,gloved(hand,m))));
  return [upperArm,sleeve,fingers];
 }
 function simple(p,u,num){
@@ -343,7 +297,7 @@ function walkingArm(near,q,run,short){
  const a=run?(near?39:-21)+45*t:(near?24:-12)+amp*27*t,b=run?(near?-58:-97)+(near?49:39)*cos((q-.059)*tau):(near?2:-43)+amp*(near?17:20)*cos((q-.059)*tau);
  const ex=x-162*BRA.brazo/167*sin(a*rad),ey=y+162*BRA.brazo/167*cos(a*rad),wx=ex-182*BRA.antebrazo/185*sin(b*rad),wy=ey+182*BRA.antebrazo/185*cos(b*rad);
  const limb=T(x,y,R(a,M(m,1,upper)))+T(ex,ey,R(b,M(m,1,fore))+joint(0,0,40))+
-  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?fist():rest()))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
+  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?fist():rest(),m))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
  return near?limb:shadowed(limb);
 }
 function stride(num,u,p){
@@ -360,10 +314,6 @@ function stride(num,u,p){
 }
 const housing=(x,y,w,h,r=22)=>rect(x,y,w,h,r,metalColor,12);
 const metalColor='#92AEC5';
-function grasp(){
- return cuff+glove+[-43,-11,21].map((x,i)=>finger(x,-45,36,73+6*(i===1),0)).join('')+
- cel('M42 -12 Q70 -23 62 -59Q57 -79 20 -76Q-6 -70 10 -47L21 -23Z','M60 -65Q56 -31 17 -43L21 -23L42 -12Q70 -23 60 -65Z',C,S1,10);
-}
 function seatedLeg(m){
  const a=36-m*98,k=107-m*87;
  return T(a,37,R(-53,M(m,.76,thigh)))+T(k,129,M(m,.91,shin)+joint(0,0,45))+T(k-13*m,341,M(m*.92,1,boot))
@@ -381,8 +331,10 @@ function shop(num,u,p){
    rect(-114,-151,73,38,17,N,7)+ell(-94,-132,10,10,S1,4)+ell(-65,-132,8,8,S2,4)+
    line('M-42 128H30',7,N)+ell(-9,-8,25,25,S1,0);
   const touchV=pulse(u,.16,.23,.27,.36)+pulse(u,.46,.5,.53,.58)+pulse(u,.6,.64,.66,.74);
-  const wx=tx-328+30*touchV,wy=ty+37+20*sw;
+  // La pantalla mira a Fixie. La punta pasa detrás del borde visible.
+  const wx=tx-325+62*touchV,wy=ty+37+20*sw;
   r=reach(1,wx,wy,83+5*sw, M(.85,.9,point(.32)),{bend:-1});
+  behind=r[2];r[2]='';
   l=reach(-1,tx+210,ty+58, -83+rot,grasp());
   prop=T(tx,ty,R(rot,bodyTablet));
   e=u>.62&&u<.78?'E03':'E06';
@@ -390,7 +342,7 @@ function shop(num,u,p){
  }else if(num===33){
   y=117+84*v+11*q;x=-44+24*sw;p.body=8+6*v;p.turn=.38+.44*v;
   p.nod=.68+.3*v;p.head=6+4*sw;p.gaze_y=.76;p.gaze_x=1.45*q;
-  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,point(.22)));
+  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,dorsalPoint(.22)));
   l=reach(-1,232,4+12*q,-135,grasp());
  }else if(num===34||num===35){
   const tired=num===34,m=tired?-1:1;
@@ -403,7 +355,7 @@ function shop(num,u,p){
   const ang=mix(11,180+(tired?47:24)+rub*6,h);
   const ax=-(323+136*sin(h*PI)-h*(tired?175:117)+rub*18)*m;
   const ay=110-(tired?643:601)*h+rub*11;
-  const hand=h<.13?R(180,rest()):h<.53?fist():touch();
+  const hand=h<.13?R(180,rest()):h<.53?half(true):touch();
   const lifted=reach(m,ax,ay,m*(ang-180),hand,{bend:1,sy:BRA.hombroY-22*h});
   if(tired)l=lifted;else r=lifted;
   if(!tired){behind=r[2];r[2]=''}
@@ -414,9 +366,9 @@ function shop(num,u,p){
   path('M-57 375 L-269 417L-263 440L-55 412L155 440L160 410Z',V,12)+[-248,-58,142].map(cx=>ell(cx,448,28,27,N,11)).join('')+
   rect(-278,112,448,94,36,N,13)+rect(-257,110,416,59,27,V,11);
   legs=seatedLeg(-1)+seatedLeg(1);
-  const key=t=>Math.max(0,sin(16*PI*u+t))**2*43;
-  r=reach(1,-79+27*sw,6-key(0),102+.26*key(0)+3*q,M(.86,.8,touch()));
-  l=reach(-1,203+16*q,6-key(PI),-100-.20*key(PI),M(.89,.84,touch()));
+  const press=.5+.5*sin(16*PI*u);
+  r=reach(1,-92+10*sw,-20+17*press,1,typing(press));
+  l=reach(-1,205+9*q,-3-17*press,-1,typing(1-press));
   under=rect(-270,116,43,383,7,metalColor,11)+rect(510,116,43,383,7,metalColor,11);
   prop=path('M-281 81H569L512 0H-222Z',S1,12)+rect(-283,72,855,43,9,metalColor,13)+
    path('M-54 48H446V77H-45Z',S2,10)+path('M-39 49L13 21H414L443 49Z',V,9)+line('M-10 36H293',5,S1);
@@ -443,11 +395,11 @@ function shop(num,u,p){
   const cx=290+104*push,cy=-72+11*q;
   legs=T(-88,65,R(14,M(1,1.36,thigh)))+T(-173,303,R(85,M(1,.84,shin))+joint(0,0,47))+T(-366,279,R(74,boot))+
    T(93,63,R(-94,thigh))+T(258,44,M(-1,.96,shin)+joint(0,0,48))+T(270,271,M(-1,1,boot));
-  const cord='M-606 481C-381 436 -186 539 -79 217Q-39 93 43 64Q161 17 '+(cx-120)+' '+cy+' '+cx+' '+cy;
+  const cord='M-606 481C-381 436 -186 539 -79 217Q-39 93 43 64C161 17 '+(cx-120)+' '+cy+' '+cx+' '+cy;
   prop=line(cord,42,K)+line(cord,22,V)+T(cx,cy,rect(-92,-33,121,66,9,N,10)+rect(7,-51,90,102,12,metalColor,12)+rect(97,-31,60,62,6,S1,10)+
   line('M21 -54L51 -70H93',9,N)+line('M119 -17V12',7,S2)+line('M-74 -26V22 M-54 -26V22',8,S2));
-  r=reach(1,-54,52,96,grasp());
-  l=reach(-1,cx+9,cy+79,-23,grasp());
+  r=reach(1,-36,61,85,grasp());
+  l=reach(-1,cx+13,cy+76,-7,grasp());
  }
  p.root_x=x;p.root_y=y;
  if(!legs)legs=legIK(p,1,num===33?-212:-P.pieX,P.pieY,0)+legIK(p,-1,num===33?225:P.pieX,P.pieY,0);

@@ -4,10 +4,11 @@
 *{box-sizing:border-box}body{margin:0;background:#101f2b;color:#f7f4ed;font:15px system-ui,sans-serif}main{width:min(94%,1180px);margin:auto;padding:22px 0}header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{padding:0 0 19px;border-bottom:1px solid #395164}strong{font-size:21px}small,.faint{color:#b9cfdd}b{color:#ff9f45}h1{margin:4px 0;font-size:clamp(20px,2vw,29px)}section{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;padding-top:20px}button,select,.button{font:inherit;font-weight:600;background:#263f50;color:#fff;border:1px solid #406174;border-radius:9px;padding:10px 12px;cursor:pointer}button:hover,.button:hover,select:hover{border-color:#ffab51}select{max-width:100%;min-width:0}.wide{flex:1;width:100%}.accent{background:#ff9b38;color:#102331;border-color:#ff9b38}#board{background-color:#f7f4ed;border-radius:15px;height:clamp(310px,56vh,660px);margin:12px 0;overflow:hidden;position:relative}#board svg{width:100%;height:100%;display:block}#board.grid{background-image:conic-gradient(#aab9c5 25%,#cfdae1 0 50%,#aab9c5 0 75%,#cfdae1 0);background-size:32px 32px}input{min-width:0;accent-color:#f08a25}#count{font-variant-numeric:tabular-nums}textarea{display:block;width:100%;height:clamp(250px,44vh,580px);padding:16px;background:#091620;border:1px solid #3b5b70;color:#e3f3ff;line-height:1.52;font:14px/1.55 monospace;border-radius:12px;resize:vertical;tab-size:2}#msg{min-height:39px;padding:10px 0;color:#96e2c3}#msg.bad{color:#ffb487}aside{display:flex;flex-direction:column;gap:10px}footer{margin:16px 0}summary{cursor:pointer;color:#ffb46a}p{line-height:1.52;margin:7px 0}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.group{margin-top:12px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff9b38}@media(max-width:800px){section{grid-template-columns:100%;gap:16px}#board{height:44vh}button,.button,select{padding:9px}main{padding:12px 0}.row{gap:6px}header{padding-bottom:12px}}
 </style>
 <main>
-<header><strong><b>TECNOFIX</b>　/　FIXIE F13</strong><small>Estudio de animación　·　v2.0</small></header>
+<header><strong><b>TECNOFIX</b>　/　FIXIE F13</strong><small>Estudio de animación　·　v2.1</small></header>
 <section><div>
 <div class="row"><select id="pose" class="wide" aria-label="Animación"></select><button id="bg">Fondo</button></div>
 <div id="board"></div>
+<div class="row"><label for="focusHand">Vista</label><select id="focusHand" class="wide"><option value="">Cuerpo completo</option><option value="R">Mano derecha de Fixie</option><option value="L">Mano izquierda de Fixie</option></select></div>
 <div class="row"><button id="play" class="accent">Pausar</button><button id="prev" aria-label="Cuadro anterior">−1</button><button id="next" aria-label="Cuadro siguiente">+1</button><input type="range" class="wide" min="0" value="0" id="scrub" aria-label="Cuadro"><span id="count"></span><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div>
 <footer><span class="faint" id="time"></span><div class="row"><button id="svg">SVG</button><button id="png">PNG</button></div></footer>
 </div>
@@ -16,7 +17,7 @@
 <textarea spellcheck="false" id="code" aria-label="Código JSON"></textarea>
 <div class="row"><button id="apply" class="accent">Probar animación</button><button id="save">Guardar JSON</button><button id="reset">Restaurar</button></div>
 <div id="msg" role="status"></div>
-<details><summary>Cómo crear un gesto</summary><p>Elegí «Libre» o una animación. Usá tiempos de 0 a 1 en orden creciente. Los números se interpolan y las manos cambian en la clave. R es la derecha de Fixie, a tu izquierda. Los cuadros se numeran desde cero.</p><p>Descargá el JSON para conservarlo. SVG y PNG guardan el cuadro actual sin fondo. Para video, usá el exportador del paquete de código.</p></details>
+<details><summary>Cómo crear un gesto</summary><p>Elegí «Libre» o una animación. Usá tiempos de 0 a 1 en orden creciente. Los números se interpolan y las manos cambian en la clave. R es la derecha de Fixie, a tu izquierda. Los cuadros se numeran desde cero.</p><p>Descargá el JSON para conservarlo. La vista de mano sigue la muñeca. SVG y PNG guardan el cuadro completo sin fondo. Para video, usá el exportador del paquete de código.</p></details>
 </aside></section></main>
 <script>
 'use strict';
@@ -27,7 +28,20 @@ library.forEach((c,i)=>sel.add(new Option((i<examples.length?'Ejemplo':c.base===
 let a,source,idx=0,tick=0,running=true,prevTime=0,shade=0;
 function status(text,bad=false){$('msg').textContent=text;$('msg').className=bad?'bad':''}
 function play(on){running=on;$('play').textContent=running?'Pausar':'Reproducir'}
-function show(i){idx=i;$('board').innerHTML=a.cuadro(i);scrub.value=i;$('count').textContent=i+' / '+(a.cuadros-1)}
+function show(i){
+ idx=i;
+ const board=$('board'),side=$('focusHand').value;
+ board.innerHTML=a.cuadro(i);
+ if(side){
+  const root=board.querySelector('svg'),hand=root.querySelector('[data-mano="'+side+'"]');
+  // Seguimiento en coordenadas del personaje, independiente del tamaño del visor.
+  const p=root.getCTM().inverse().multiply(hand.getCTM());
+  const w=550*Math.hypot(p.a,p.b);
+  root.setAttribute('viewBox',[p.e-w/2,p.f-w*.625,w,w*1.25].join(' '));
+ }
+ scrub.value=i;$('count').textContent=i+' / '+(a.cuadros-1);
+}
+$('focusHand').onchange=()=>show(idx);
 function seek(i){play(false);tick=(i+a.cuadros)%a.cuadros;show(tick)}
 function compile(){
  try{

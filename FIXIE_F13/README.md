@@ -2,7 +2,7 @@
 
 **F13 · Robusto es el modelo elegido.** Fixie se expresa con los dos sensores del visor, la cabeza, las manos y el cuerpo. Se mantienen los hombros anchos, las pantorrillas voluminosas y las botas grandes.
 
-## Esqueleto maestro · v2.0
+## Esqueleto maestro · v2.1
 
 [Inicio y archivos](12_Esqueleto_maestro/README.md) · [Abrir estudio de animación](12_Esqueleto_maestro/ABRIR_FIXIE.html) · [Instrucciones para otra IA](12_Esqueleto_maestro/PARA_OTRA_IA.md)
 
