@@ -1,0 +1,92 @@
+{
+ "version": "1.0-es",
+ "total": 100,
+ "origen": "Adaptado a un taller local desde rubric.json de instagram-agent-skill (c) 2026 Jake Schincariol, licencia MIT (ver LICENCIA_ORIGEN.txt).",
+ "nota": "Doce puntos. Puntuá cada uno con honestidad: un puntaje generoso no le sirve a nadie, y la mayoría de los perfiles quedan entre 30 y 50 en la primera pasada. Para un taller local pesan más qué hacen, dónde están y cómo se los contacta que la foto: quien llega desde un reel decide en tres segundos si es para él y si le queda cerca.",
+ "items": [
+  {
+   "id": "nombre",
+   "nombre": "Campo de nombre",
+   "puntos": 12,
+   "completo": "La línea en negrita (30 caracteres, no el @) dice la marca y lo que hacen, con las palabras que la gente busca: 'TECNOFIX | Service PC y consolas'. El buscador de Instagram lee este campo.",
+   "falla_comun": "Solo 'TECNOFIX', o el nombre con un emoji."
+  },
+  {
+   "id": "bio_linea1",
+   "nombre": "Bio, primera línea",
+   "puntos": 12,
+   "completo": "Dice qué arreglan y para quién, en palabras del cliente: 'Reparamos PC, notebooks, consolas e impresoras en Villa Ángela'. Sin títulos ni listas separadas por barras.",
+   "falla_comun": "'Servicio técnico | Calidad | Confianza' o una frase de marca que no dice qué hacen."
+  },
+  {
+   "id": "bio_resto",
+   "nombre": "Bio, el resto",
+   "puntos": 8,
+   "completo": "El resto de los 150 caracteres trae una sola prueba o una oferta clara, y cómo empezar: 'Escribinos por WhatsApp y te decimos qué tiene'. Sin datos ni promesas sin confirmar.",
+   "falla_comun": "Palabras sueltas, horarios viejos o espacio vacío."
+  },
+  {
+   "id": "local",
+   "nombre": "Dirección, zona y horario",
+   "puntos": 10,
+   "completo": "Dirección o zona (Villa Ángela, Chaco) visible en el perfil o con el botón de cómo llegar, y horario de atención actualizado. Un cliente local decide si le queda cerca.",
+   "falla_comun": "No se sabe dónde queda el taller ni cuándo atiende."
+  },
+  {
+   "id": "contacto",
+   "nombre": "Botones de contacto",
+   "puntos": 10,
+   "completo": "Cuenta profesional con la categoría que corresponde (servicio de reparación de computadoras o parecido) y botón de WhatsApp o mensaje que funcione y que alguien conteste.",
+   "falla_comun": "Cuenta personal, sin botones, o un número que no contesta."
+  },
+  {
+   "id": "fijados",
+   "nombre": "Los tres fijados",
+   "puntos": 10,
+   "completo": "Tres reels fijados arriba, con tres trabajos distintos: el mejor caso real (antes y después), el que mejor explica qué hacen (presentación con Fixie) y el que más ayudó a la gente (consejo útil).",
+   "falla_comun": "Nada fijado: arriba queda lo último que se subió, que es al azar."
+  },
+  {
+   "id": "destacadas",
+   "nombre": "Historias destacadas",
+   "puntos": 8,
+   "completo": "De 4 a 6, con los nombres de las preguntas que hace un cliente: Trabajos, Antes y después, Cómo trabajamos, Ubicación, Opiniones. Portadas con la paleta de la marca.",
+   "falla_comun": "'Varios', 'Fotos', o ninguna."
+  },
+  {
+   "id": "grilla",
+   "nombre": "Grilla legible",
+   "puntos": 8,
+   "completo": "Las primeras 9 portadas se leen en miniatura y dicen de qué es la cuenta sin tocar nada: portadas elegidas, con 2 a 4 palabras y el equipo a la vista.",
+   "falla_comun": "Portadas que son el primer cuadro del video, sin texto."
+  },
+  {
+   "id": "foto",
+   "nombre": "Foto de perfil",
+   "puntos": 6,
+   "completo": "El logo o Fixie, grande y legible en un círculo de unos 40 píxeles, con contraste. El mismo que en WhatsApp y en el local.",
+   "falla_comun": "Un logo con letras chiquitas que en el círculo no se leen."
+  },
+  {
+   "id": "usuario",
+   "nombre": "Nombre de usuario (@)",
+   "puntos": 4,
+   "completo": "Fácil de decir y de escribir después de escucharlo, y el mismo en WhatsApp, Facebook y el cartel.",
+   "falla_comun": "Guiones bajos o letras que nadie adivina al dictarlo."
+  },
+  {
+   "id": "actividad",
+   "nombre": "Actividad reciente",
+   "puntos": 8,
+   "completo": "Publicó en los últimos 7 días y contestó los comentarios de la última publicación.",
+   "falla_comun": "Semanas sin publicar, o comentarios sin respuesta."
+  },
+  {
+   "id": "historias",
+   "nombre": "Historias",
+   "puntos": 4,
+   "completo": "Una historia arriba hoy, o casi todos los días: equipos que entran, trabajos listos, el taller.",
+   "falla_comun": "Nunca hay círculo de historia."
+  }
+ ]
+}

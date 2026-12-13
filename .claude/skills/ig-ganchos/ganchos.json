@@ -1,0 +1,315 @@
+{
+ "version": "1.0-es",
+ "origen": "Adaptado al español rioplatense y a TECNOFIX desde instagram-agent-skill (c) 2026 Jake Schincariol, licencia MIT (ver LICENCIA_ORIGEN.txt).",
+ "nota": "Fórmulas de gancho para reels. Un reel tiene dos ganchos al mismo tiempo y no son la misma frase: lo primero que se dice y lo primero que se lee en pantalla. Cada fórmula trae plantilla, ejemplo, versión en pantalla, para qué sirve, la trampa en la que cae, y una expresión 'match' para reconocerla en ganchos ya escritos. Para clasificar, recorrelas en 'orden_clasificacion' (de la más específica a la más general). Los {{N}} y {{fecha}} son datos que hay que confirmar en el taller: nunca se reemplazan por un número inventado.",
+ "reglas": [
+  "La frase hablada y el texto en pantalla se escriben por separado. En pantalla: 6 palabras o menos, en mayúsculas, sin puntuación que no haga falta.",
+  "Sin presentación: el video arranca en la frase a la que normalmente llegarías en el segundo seis. Nada de 'hola', 'hoy les voy a contar' ni logo al principio.",
+  "El gancho tiene que estar en el primer segundo, hablado y en pantalla.",
+  "Nombrá el equipo y el síntoma concreto: 'la Play 3 se apaga a los 20 minutos' le gana a 'tu consola anda mal'.",
+  "Ningún dato, precio, plazo ni porcentaje que no esté confirmado. Si falta, queda {{dato}} y se pregunta.",
+  "Lo que el gancho promete se muestra antes de la mitad del video.",
+  "Voseo siempre: 'tenés', 'mirá', 'escribinos'."
+ ],
+ "ganchos": [
+  {
+   "id": 1,
+   "nombre": "Lo que te cuesta",
+   "plantilla": "{Un error común} te puede costar {algo concreto}.",
+   "ejemplo": "Apagar la compu manteniendo el botón te puede costar el disco.",
+   "en_pantalla": "TE PUEDE COSTAR EL DISCO",
+   "sirve_para": "Confianza rápida: el espectador ve qué pierde si no mira.",
+   "trampa": "Un costo inventado o exagerado. Si no sabés que cuesta eso, no lo digas.",
+   "match": "\\bte (?:puede |va a )?cost(?:ar|ó)\\b|\\bpagaste\\b|\\bperdiste\\b|\\bte sale caro\\b"
+  },
+  {
+   "id": 2,
+   "nombre": "Orden negativa",
+   "plantilla": "No {acción común}. {Lo que hay que hacer}.",
+   "ejemplo": "No soples el joystick. Así se limpia de verdad.",
+   "en_pantalla": "NO LO SOPLES",
+   "sirve_para": "Corregir un hábito que casi todos tienen.",
+   "trampa": "Retar al espectador. La orden es sobre la acción, no sobre la persona.",
+   "match": "^(?:no (?:soples|uses|tires|compres|apagues|hagas|cambies|abras|toques)|dejá de|pará de)\\b"
+  },
+  {
+   "id": 3,
+   "nombre": "Nadie te dice",
+   "plantilla": "Nadie te dice que {verdad incómoda sobre lo que quiere}.",
+   "ejemplo": "Nadie te dice que la pasta térmica se seca con los años.",
+   "en_pantalla": "LA PASTA SE SECA",
+   "sirve_para": "Información que el cliente no sabe y le sirve.",
+   "trampa": "Que sea algo que en realidad todos dicen.",
+   "match": "\\bnadie te (?:dice|cuenta|avisa|explica)\\b"
+  },
+  {
+   "id": 4,
+   "nombre": "El reemplazo",
+   "plantilla": "{Esto} en vez de {lo caro}.",
+   "ejemplo": "Un SSD en vez de una notebook nueva.",
+   "en_pantalla": "SSD EN VEZ DE NOTEBOOK NUEVA",
+   "sirve_para": "Mostrar que hay una salida más barata que la que el cliente imagina.",
+   "trampa": "Prometer que siempre alcanza. Solo si el caso lo confirma.",
+   "match": "\\ben (?:vez|lugar) de\\b|\\breemplaz"
+  },
+  {
+   "id": 5,
+   "nombre": "Antes tardaba, ahora no",
+   "plantilla": "Antes {tardaba mucho}. Ahora {poco}.",
+   "ejemplo": "Antes tardaba {{N}} minutos en prender. Ahora, {{N}} segundos.",
+   "en_pantalla": "{{N}} MIN → {{N}} SEG",
+   "sirve_para": "Mejoras medibles: disco a SSD, limpieza, memoria.",
+   "trampa": "Números sin medir. Cronometralo en el taller antes de decirlo.",
+   "match": "\\bantes\\b[^.?!]{0,40}\\bahora\\b|\\btardaba\\b"
+  },
+  {
+   "id": 6,
+   "nombre": "Los números reales",
+   "plantilla": "{Hicimos esto}. Estos son los números reales.",
+   "ejemplo": "Le cambiamos la pasta térmica. Medimos antes y después.",
+   "en_pantalla": "ANTES Y DESPUÉS, MEDIDO",
+   "sirve_para": "Pruebas del taller: temperaturas, tiempos de arranque, duración de batería.",
+   "trampa": "Mostrar números que no se midieron.",
+   "match": "\\blos números\\b|\\bmedimos\\b|\\bcronometramos\\b"
+  },
+  {
+   "id": 7,
+   "nombre": "Lo estás haciendo mal",
+   "plantilla": "Estás {haciendo algo} mal, y no es tu culpa.",
+   "ejemplo": "Estás apagando mal la compu, y no es tu culpa.",
+   "en_pantalla": "LA APAGÁS MAL",
+   "sirve_para": "Un error común con una solución fácil.",
+   "trampa": "Que suene a reto. El 'no es tu culpa' es lo que lo salva.",
+   "match": "\\bestás \\w+ mal\\b|\\bno es tu culpa\\b|\\blo hacés mal\\b"
+  },
+  {
+   "id": 8,
+   "nombre": "Lo que vemos en el taller",
+   "plantilla": "Esto es lo que vemos en el taller todas las semanas.",
+   "ejemplo": "Abrimos consolas todas las semanas. Casi siempre encontramos esto.",
+   "en_pantalla": "LO QUE ENCONTRAMOS ADENTRO",
+   "sirve_para": "Mostrar experiencia sin presumir.",
+   "trampa": "Decir 'todas' o 'casi todas' sin que sea cierto.",
+   "match": "\\ben el taller\\b|\\bvemos (?:siempre|todas las semanas|todos los días)\\b|\\bcasi siempre encontramos\\b"
+  },
+  {
+   "id": 9,
+   "nombre": "Guardalo",
+   "plantilla": "Guardá esto antes de {situación}.",
+   "ejemplo": "Guardá esto antes de comprar una notebook usada.",
+   "en_pantalla": "ANTES DE COMPRAR USADA",
+   "sirve_para": "Listas y consejos que se vuelven a mirar. Suma guardados.",
+   "trampa": "Pedir que lo guarden si no hay nada que valga la pena guardar.",
+   "match": "^guard(?:á|alo|ate)\\b"
+  },
+  {
+   "id": 10,
+   "nombre": "Si te pasa esto",
+   "plantilla": "Si tu {equipo} {síntoma}, mirá esto.",
+   "ejemplo": "Si tu notebook se apaga sola, mirá esto.",
+   "en_pantalla": "¿SE APAGA SOLA?",
+   "sirve_para": "Hablarle directo a quien tiene el problema hoy.",
+   "trampa": "Un síntoma vago ('anda mal'). Tiene que ser algo que la persona reconozca.",
+   "match": "^si (?:tu|tus|te|la|el)\\b"
+  },
+  {
+   "id": 11,
+   "nombre": "Lista con favorito",
+   "plantilla": "{N} señales de que {resultado}. La {k} es la que nadie ve.",
+   "ejemplo": "3 señales de que tu notebook necesita limpieza.",
+   "en_pantalla": "3 SEÑALES",
+   "sirve_para": "Diagnóstico casero que termina en 'escribinos'.",
+   "trampa": "Listas largas. Más de 3 o 4 en un reel no se recuerdan.",
+   "match": "^\\s*(?:\\d+|dos|tres|cuatro|cinco)\\s+(?:señales|cosas|errores|razones|formas|trucos|consejos|fallas)\\b"
+  },
+  {
+   "id": 12,
+   "nombre": "La objeción",
+   "plantilla": "“{Lo que dice el cliente}”. {Por qué igual conviene}.",
+   "ejemplo": "“Si anda, no la toco.” Hasta que se apaga en plena partida.",
+   "en_pantalla": "“SI ANDA, NO LA TOCO”",
+   "sirve_para": "Responder la excusa real que escuchás en el mostrador.",
+   "trampa": "Inventar una objeción que nadie dice.",
+   "match": "^[\\\"“«].+[\\\"”»]"
+  },
+  {
+   "id": 13,
+   "nombre": "Así llegó, así se fue",
+   "plantilla": "{Así llegó}. {Así quedó}. {Una frase con la clave}.",
+   "ejemplo": "Así llegó. Así se fue. La diferencia: pasta nueva y limpieza.",
+   "en_pantalla": "ASÍ LLEGÓ / ASÍ SE FUE",
+   "sirve_para": "Trabajos reales con fotos del antes y el después.",
+   "trampa": "Fotos que no son del mismo equipo.",
+   "match": "\\bantes y después\\b|\\basí (?:llegó|estaba|quedó|se fue)\\b"
+  },
+  {
+   "id": 14,
+   "nombre": "El llamado",
+   "plantilla": "{Grupo concreto}: esto es para vos.",
+   "ejemplo": "Si jugás online con joystick, esto es para vos.",
+   "en_pantalla": "SI JUGÁS ONLINE",
+   "sirve_para": "Segmentar: gamers, estudiantes, oficinas.",
+   "trampa": "Un grupo tan amplio que no llama a nadie ('si tenés compu').",
+   "match": "\\besto es para vos\\b"
+  },
+  {
+   "id": 15,
+   "nombre": "El que no funcionó",
+   "plantilla": "Probamos {lo obvio} y seguía. El problema era otro.",
+   "ejemplo": "Lo limpiamos y seguía apagándose. El problema era otro.",
+   "en_pantalla": "EL PROBLEMA ERA OTRO",
+   "sirve_para": "Casos difíciles que muestran oficio.",
+   "trampa": "Exagerar el misterio si el caso fue simple.",
+   "match": "\\bseguía (?:igual|fallando|apagándose)\\b|\\bel problema era otro\\b|\\bno funcionó\\b"
+  },
+  {
+   "id": 16,
+   "nombre": "La pregunta de siempre",
+   "plantilla": "“{Pregunta tal como la hacen}”. Nos la hacen todas las semanas.",
+   "ejemplo": "“¿Cada cuánto hay que cambiar la pasta térmica?” Nos lo preguntan siempre.",
+   "en_pantalla": "¿CADA CUÁNTO?",
+   "sirve_para": "Preguntas de WhatsApp y del mostrador, tal cual.",
+   "trampa": "Corregir la pregunta. Va con las palabras del cliente.",
+   "match": "\\bnos (?:la |lo )?preguntan\\b|\\bme (?:la |lo )?preguntan\\b|\\bsiempre nos preguntan\\b"
+  },
+  {
+   "id": 17,
+   "nombre": "Cara a cara",
+   "plantilla": "{A} contra {B}. {Qué pasó}.",
+   "ejemplo": "Disco común contra SSD, en la misma notebook.",
+   "en_pantalla": "HDD vs SSD",
+   "sirve_para": "Comparaciones que se puedan mostrar en el taller.",
+   "trampa": "Comparar sin haber probado las dos cosas.",
+   "match": "\\b(?:contra|vs\\.?|versus)\\b"
+  },
+  {
+   "id": 18,
+   "nombre": "Arranque en acción",
+   "plantilla": "{Ya en plena acción}. Mirá lo que pasa.",
+   "ejemplo": "Abrimos esta Play 3 y mirá lo que encontramos.",
+   "en_pantalla": "MIRÁ LO QUE HABÍA",
+   "sirve_para": "Videos del taller: el primer cuadro ya es el equipo abierto.",
+   "trampa": "Arrancar con el equipo cerrado y tardar en abrirlo.",
+   "match": "\\bmirá (?:lo que|esto|cómo)\\b|^abrimos\\b"
+  },
+  {
+   "id": 19,
+   "nombre": "Fecha límite",
+   "plantilla": "{Algo} cambia el {fecha}. Hacé {esto} antes.",
+   "ejemplo": "El {{fecha}} pasa {{algo}}. Revisá tu equipo antes.",
+   "en_pantalla": "ANTES DEL {{FECHA}}",
+   "sirve_para": "Cambios reales con fecha confirmada (fin de soporte, temporada de calor).",
+   "trampa": "Una fecha que no está confirmada por la fuente oficial.",
+   "match": "\\b(?:antes del|a partir del|desde el|hasta el)\\s+\\d"
+  },
+  {
+   "id": 20,
+   "nombre": "Permiso",
+   "plantilla": "No necesitás {lo que todos creen}.",
+   "ejemplo": "No necesitás una compu nueva para que ande más rápido.",
+   "en_pantalla": "NO NECESITÁS UNA NUEVA",
+   "sirve_para": "Sacarle un peso de encima al cliente.",
+   "trampa": "Prometerlo en general. Va 'en muchos casos' si no es siempre.",
+   "match": "\\bno necesitás\\b|\\bno hace falta\\b"
+  },
+  {
+   "id": 21,
+   "nombre": "Arranque a mitad de frase",
+   "plantilla": "…y ahí {el giro}.",
+   "ejemplo": "…y ahí la consola se apagó de nuevo.",
+   "en_pantalla": "SE APAGÓ DE NUEVO",
+   "sirve_para": "Historias de casos: el video arranca en el momento del problema.",
+   "trampa": "Que se entienda poco. El giro tiene que leerse solo.",
+   "match": "^\\s*(?:\\.\\.\\.|…)|^y (?:ahí|entonces)\\b"
+  },
+  {
+   "id": 22,
+   "nombre": "Dicho dado vuelta",
+   "plantilla": "{Dicho conocido, al revés}.",
+   "ejemplo": "Si anda, no la toques… hasta que deja de andar.",
+   "en_pantalla": "SI ANDA, NO LA TOQUES…",
+   "sirve_para": "Romper una creencia común sobre el mantenimiento.",
+   "trampa": "Un juego de palabras que obliga a pensar demasiado.",
+   "match": "\\bsi anda\\b|\\bmás vale\\b"
+  },
+  {
+   "id": 23,
+   "nombre": "El dato",
+   "plantilla": "{N} de cada {M} {equipos} {dato}.",
+   "ejemplo": "{{N}} de cada 10 joysticks que llegan al taller tienen drift.",
+   "en_pantalla": "{{N}} DE CADA 10",
+   "sirve_para": "Solo con datos propios del taller o con fuente.",
+   "trampa": "Un porcentaje inventado. Es lo primero que se nota.",
+   "match": "\\b\\d+\\s?%|\\b\\d+ de cada \\d+\\b|\\bpor ciento\\b"
+  },
+  {
+   "id": 24,
+   "nombre": "La revelación",
+   "plantilla": "Esto es {lo nuevo}.",
+   "ejemplo": "Esto es un módulo de efecto Hall.",
+   "en_pantalla": "EFECTO HALL",
+   "sirve_para": "Piezas o mejoras que el cliente no conoce.",
+   "trampa": "Que no se vea qué tiene de especial en el primer segundo.",
+   "match": "^est[oea]s? (?:es|son)\\b"
+  },
+  {
+   "id": 25,
+   "nombre": "El caso de un cliente",
+   "plantilla": "Este cliente {problema concreto}. {Qué hicimos}.",
+   "ejemplo": "Esta Play 3 se apagaba a los 20 minutos de juego.",
+   "en_pantalla": "SE APAGABA A LOS 20 MIN",
+   "sirve_para": "Casos reales con el dato que contó el cliente.",
+   "trampa": "Datos del cliente sin su permiso o inventados.",
+   "match": "\\b(?:un|este|una|esta) client[ea]\\b|\\bnos trajo\\b|\\bllegó al taller\\b"
+  },
+  {
+   "id": 26,
+   "nombre": "El superlativo",
+   "plantilla": "Lo {más común / único} que {…} es {…}.",
+   "ejemplo": "La falla de joystick que más vemos tiene nombre: drift.",
+   "en_pantalla": "TIENE NOMBRE: DRIFT",
+   "sirve_para": "Nombrar algo que el cliente no sabía cómo se llamaba.",
+   "trampa": "'El más' o 'el único' sin poder probarlo. Bajalo a 'la que más vemos'.",
+   "match": "\\b(?:el|la|lo) más (?:común|rápido|barato|importante)\\b|\\b(?:el|la) únic[oa]\\b|\\bque más vemos\\b"
+  },
+  {
+   "id": 27,
+   "nombre": "Pregunta de síntoma",
+   "plantilla": "¿Tu {equipo} {síntoma}?",
+   "ejemplo": "¿Tu consola suena como un avión?",
+   "en_pantalla": "¿SUENA COMO UN AVIÓN?",
+   "sirve_para": "El gancho de casi todos los reels de TECNOFIX. La auditoría dice si sigue funcionando.",
+   "trampa": "Usarlo siempre. Si todos los reels arrancan igual, el público lo saltea.",
+   "match": "^¿\\s*(?:tu|tus|te|tenés|sabías|alguna vez)\\b"
+  }
+ ],
+ "orden_clasificacion": [
+  1,
+  23,
+  5,
+  4,
+  3,
+  15,
+  20,
+  7,
+  9,
+  25,
+  26,
+  24,
+  18,
+  17,
+  8,
+  6,
+  16,
+  12,
+  10,
+  2,
+  13,
+  19,
+  21,
+  22,
+  11,
+  14,
+  27
+ ]
+}
