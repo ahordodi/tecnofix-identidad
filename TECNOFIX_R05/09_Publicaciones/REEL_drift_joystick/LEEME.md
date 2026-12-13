@@ -5,7 +5,7 @@ Explica por qué el personaje camina solo aunque no toques la palanca: los poten
 - **Video:** `TECNOFIX_REEL_drift_vox.mp4`: 57,8 s, 1080×1920, 30 fps, audio estéreo a 48 kHz, −14,2 LUFS, pico −1,7 dBTP.
 - **Portada:** `TECNOFIX_REEL_drift_vox_portada.png` (cuadro 96: la tele con Fixie caminando, "¿CAMINA SOLO?" y el joystick). Entra entera en el recorte 4:5 de la grilla.
 - **Guion:** `guion.txt` (con las etiquetas de ElevenLabs).
-- **Publicación:** lunes 14/12/2026.
+- **Publicación:** como reel de prueba (Trial Reel de Instagram: primero lo ven solo los que no siguen la cuenta), domingo 13/12/2026 a las 19:48.
 
 ## Cómo se hizo
 
