@@ -67,12 +67,13 @@ Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de el
 | `preparar.sh` | copia scripts, fuentes de marca, Permanent Marker y geojson a la carpeta de trabajo | nada |
 | `timing.py` | palabras → frames (`timing.json`). `tiempos.json` de alinear.py o `--estimar guion.txt` | nada |
 | `atlas.py` | dibuja y cachea el mapa (≈15 s la primera vez, `atlas_cache/`) | ventana, `CITIES`, `REGIONES`, `ETIQUETAS` |
-| `figures.py` | recortes dibujados: consola, chip (PPE + 8 SPE), bolsa de plata, reloj, documentos… | agregar utilería |
+| `figures.py` | recortes dibujados: consola, chip (PPE + 8 SPE), bolsa de plata, reloj, documentos, notebook, chip de costado, disipador, ventilador, termómetro, lupa… | agregar utilería |
 | `lib.py` | paleta, papel, trama, tinta, letras de rescate (se achican solas si no entran) | normalmente nada |
-| `scene.py` | `cue()`, fichas, etiquetas, recortes de diario, `foto_piece`, `color_piece` | normalmente nada |
+| `scene.py` | `cue()`, fichas, etiquetas, recortes de diario, `foto_piece`, `color_piece`, `fixie_seq()`; piezas con `seq` (animación cuadro a cuadro) y `spin` (grados/frame, ej. ventilador) | normalmente nada |
 | `mapscene.py` | cámara + elementos de cada beat (la historia) | todo |
 | `tablero.py` | demo modo tablero: `hoja 30,70 h.png` o `video out.mp4` (variable `FOTOS`) | todo |
-| `render.py` | 4 procesos → ffmpeg, mezcla voz + SFX reales → `out/mapa.mp4` | `NPROC` |
+| `pastascene.py` | ejemplo completo modo tablero (reel pasta térmica, 8 beats): diagrama en zoom de superficies rugosas, barrido de pasta, grietas, ventilador + termómetro, fotos reales, CTA con Fixie animado | copiar como base |
+| `render.py` | 4 procesos → ffmpeg, mezcla voz + SFX reales → `out/mapa.mp4`. `ESCENA=pastascene` renderiza otra escena | `NPROC`, `ESCENA` |
 | `sheet.py` | hoja de control: `python3 sheet.py 60,200,400 hoja.png` | nada |
 
 ## 5. Flujo
@@ -84,7 +85,7 @@ Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de el
 4. Voz aprobada: `python3 herramientas/generar_voz.py guion_voz.txt voz.mp3 --voz Vihan` (en el archivo para la voz conviene escribir
    "Play tres" e "I B M") → `alinear.py` de becario-reels (`--motor asr --cola 1.5`) → `voz.wav` + `tiempos.json` →
    `python3 timing.py tiempos.json`. Los `cue(beat, "palabra", ±frames)` se reacomodan solos; volver a revisar hojas.
-5. `VOZ=voz.wav python3 render.py`, después música con `herramientas/mezclar_reel.sh` (sidechain, −14 LUFS, 48 kHz).
+5. `VOZ=voz.wav python3 render.py` (tablero: `ESCENA=pastascene VOZ=voz.wav python3 render.py`), después música con `herramientas/mezclar_reel.sh` (sidechain, −14 LUFS, 48 kHz).
 6. Entrega final a crf 22-24 (el grano del papel infla el bitrate a crf 17), portada y LEEME en
    `TECNOFIX_R05/09_Publicaciones/REEL_<tema>/`.
 

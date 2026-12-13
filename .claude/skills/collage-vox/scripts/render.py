@@ -21,8 +21,11 @@ MAPA_SFX = {"slap": "papel/rolled_paper_slapping_8_fs131359.mp3", "marker": "mar
             "whoosh": "whoosh/swoosh_fs169867.mp3", "slide": "papel/paperslide_fs464302.mp3"}
 
 
+ESCENA = os.environ.get("ESCENA", "mapscene")   # mapscene (mapa) o el módulo de una escena de tablero
+
+
 def worker(i, a, b):
-    import mapscene as scene
+    import importlib; scene = importlib.import_module(ESCENA)
     scene.setup()
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", f"{OUT}/seg{i}.mp4"], stdin=subprocess.PIPE)
@@ -61,7 +64,7 @@ def mix(events, dur_frames, vo_start):
 
 
 if __name__ == "__main__":
-    import mapscene as scene, scene as base
+    import importlib, scene as base; scene = importlib.import_module(ESCENA)
     scene.setup(); D = scene.DUR
     if "--audio" not in sys.argv:
         cortes = [round(D * k / NPROC / 2) * 2 for k in range(NPROC)] + [D]

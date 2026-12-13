@@ -170,8 +170,10 @@ def draw_el(el, cv, f, b):
         elif k == "sheet": img = plain_sheet(el["w"], el["h"], el.get("seed", 3), el.get("color", "beige"))
         elif k == "clip": img = clipping(el["head"], el["dek"], el["body"], el.get("w", 400), el.get("seed", 4))
         elif k == "fig": img = fig_tag(el["text"], el.get("size", 24))
+        elif el.get("seq"): img = P[el["seq"][min(t // 2, len(el["seq"]) - 1)]]["img"]
         else: img = P[el["name"]]["img"]
         sc = slap(t) if el.get("slap", True) else 1.0
+        if el.get("spin"): br += el["spin"] * t
         dx = el.get("slide_from", 0) * (1 - ease_out(t / el.get("slide_len", 10))) if el.get("slide_from") else 0
         place(cv, img, el["x"] + bx + dx, el["y"] + by, el.get("ang", 0) + br, sc)
     elif k == "title":     # typed serif line(s)
@@ -206,6 +208,22 @@ def add_sfx_for(els):
         elif k == "ransom":
             for i, c in enumerate(el["text"]):
                 if c != " ": sfx("slap", at + i * el.get("every", 3), 0.4)
+
+
+def fixie_seq(fixie_dir, scale=0.78, vaivenes=4):
+    """Fixie animado para el CTA (nunca tieso): salta (P25) -> pulgar arriba (P27) -> vaivén del pulgar, en dos.
+    Cuadros de `node fixie.cjs png P25 DIR` y `png P27 DIR` (1080x1350). Devuelve [] si no están."""
+    if not os.path.exists(os.path.join(fixie_dir, "Fixie_P27_0036.png")): return []
+    pasos = [("P25", i) for i in range(0, 57, 2)] + [("P27", i) for i in range(8, 37, 2)]
+    pasos += [("P27", i) for i in (38, 40, 42, 44, 46, 44, 42, 40, 38, 36)] * vaivenes
+    nombres = []
+    for clip, i in pasos:
+        n = f"fx_{clip}_{i}"
+        if n not in P:
+            im = cv2.imread(os.path.join(fixie_dir, f"Fixie_{clip}_{i:04d}.png"), cv2.IMREAD_UNCHANGED)[87:1212, 41:998]
+            P[n] = color_piece(np.ascontiguousarray(im), scale)
+        nombres.append(n)
+    return nombres
 
 
 def circle(cx, cy, rx, ry, seed=1, rot=-6):

@@ -491,3 +491,87 @@ def chip():
         p.poly([(x0 + 14, y0 + 16), (x0 + 72, y0 + 16), (x0 + 72, y0 + 50), (x0 + 14, y0 + 50)], 0.4, into_mask=False)
         pts[f"spe{i}"] = (x0 + 43, y0 + 62)
     g, m = p.done(); return g, m, pts
+
+
+# =============================================================== TECNOFIX: piezas para explicar temperatura (sin logos)
+def notebook():
+    """Notebook abierta, vista 3/4 de frente. Genérica."""
+    w, h = 560, 420; p = Pic(w, h)
+    p.poly([(70, 20), (490, 20), (500, 270), (60, 270)], lin(0, 20, 0, 270, 0.3, 0.14))          # tapa
+    p.poly([(88, 38), (472, 38), (480, 252), (80, 252)], lin(88, 38, 480, 252, 0.72, 0.45))       # pantalla
+    p.line([(110, 70), (300, 60)], 9, 0.95, opacity=0.5, blur=4)
+    p.poly([(60, 270), (500, 270), (550, 380), (10, 380)], lin(0, 270, 0, 380, 0.62, 0.38))       # base
+    for r in range(4):                                                                              # teclas
+        y = 288 + r * 18; x0 = 70 - r * 9; x1 = 490 + r * 9
+        for k in range(12):
+            xa = x0 + (x1 - x0) * k / 12 + 3; xb = x0 + (x1 - x0) * (k + 1) / 12 - 3
+            p.poly([(xa, y), (xb, y), (xb, y + 12), (xa, y + 12)], 0.2, into_mask=False)
+    p.poly([(225, 362), (335, 362), (338, 376), (222, 376)], 0.5, into_mask=False)                # touchpad
+    p.poly([(10, 380), (550, 380), (540, 398), (20, 398)], 0.12)
+    g, m = p.done(); return g, m, {}
+
+
+def chip_side():
+    """Placa + procesador vistos de costado (corte)."""
+    w, h = 720, 190; p = Pic(w, h)
+    p.poly([(0, 120), (720, 120), (720, 175), (0, 175)], lin(0, 120, 0, 175, 0.42, 0.22))          # placa
+    for x in range(30, 720, 70): p.poly([(x, 132), (x + 26, 132), (x + 26, 146), (x, 146)], 0.75, into_mask=False)
+    p.poly([(190, 88), (530, 88), (530, 122), (190, 122)], lin(0, 88, 0, 122, 0.55, 0.35))         # sustrato
+    for x in range(198, 525, 16): p.ell(x, 124, 5, 4, 0.8)                                       # bolitas
+    p.poly([(255, 30), (465, 30), (465, 90), (255, 90)], lin(255, 30, 465, 90, 0.3, 0.12))         # die
+    p.line([(262, 40), (420, 38)], 5, 0.8, opacity=0.5, blur=2)
+    g, m = p.done(); return g, m, {"top": (360, 30)}
+
+
+def heatsink():
+    """Disipador de aluminio de costado: base gruesa y aletas hacia arriba."""
+    w, h = 640, 330; p = Pic(w, h)
+    p.poly([(40, 250), (600, 250), (600, 320), (40, 320)], lin(0, 250, 0, 320, 0.78, 0.5))          # base
+    for k in range(13):
+        x = 52 + k * 42
+        p.poly([(x, 20), (x + 20, 20), (x + 20, 252), (x, 252)], lin(x, 0, x + 20, 0, 0.86, 0.5))
+    p.line([(60, 262), (420, 258)], 6, 0.95, opacity=0.6, blur=2)
+    g, m = p.done(); return g, m, {"bottom": (320, 320)}
+
+
+def fan():
+    """Ventilador (rotor) visto de frente; se hace girar al colocarlo."""
+    w, h = 340, 340; p = Pic(w, h); c = 170
+    p.ell(c, c, 160, 160, lin(0, 0, 340, 340, 0.4, 0.2))
+    p.ell(c, c, 140, 140, 0.9)
+    for k in range(7):
+        a = k * 2 * math.pi / 7
+        pts = []
+        for t in np.linspace(0, 1, 12):
+            r = 40 + 96 * t; aa = a + 0.9 * t
+            pts.append((c + math.cos(aa) * r, c + math.sin(aa) * r))
+        for t in np.linspace(1, 0, 12):
+            r = 40 + 96 * t; aa = a + 0.9 * t + 0.42 + 0.12 * t
+            pts.append((c + math.cos(aa) * r, c + math.sin(aa) * r))
+        p.poly(pts, lin(c - 140, c - 140, c + 140, c + 140, 0.55, 0.3))
+    p.ell(c, c, 44, 44, rad(c - 10, c - 10, 44, 0.7, 0.25))
+    g, m = p.done(); return g, m, {}
+
+
+def thermometer():
+    """Termómetro vertical: tubo y bulbo. La columna naranja se dibuja aparte (pts: base y tope)."""
+    w, h = 150, 560; p = Pic(w, h)
+    p.poly([(45, 20), (105, 20), (105, 440), (45, 440)], 0.95)
+    p.ell(75, 20, 30, 18, 0.95)
+    p.ell(75, 480, 62, 62, 0.95)
+    p.shape(lambda d, s: d.rounded_rectangle([45 * s, 4 * s, 105 * s, 450 * s], radius=30 * s, outline=255, width=int(7 * s)), 0.15, into_mask=False)
+    p.shape(lambda d, s: d.ellipse([13 * s, 418 * s, 137 * s, 542 * s], outline=255, width=int(7 * s)), 0.15, into_mask=False)
+    for k in range(9): p.line([(105, 70 + k * 42), (88, 70 + k * 42)], 4, 0.2)
+    g, m = p.done(); return g, m, {"base": (75, 480), "top": (75, 40)}
+
+
+def magnifier():
+    """Lupa: aro y mango. El centro queda transparente."""
+    w, h = 420, 420; p = Pic(w, h)
+    p.ell(170, 170, 150, 150, lin(0, 0, 340, 340, 0.45, 0.15))
+    p.line([(278, 278), (395, 395)], 46, 0.18, into_mask=True)
+    g, m = p.done()
+    yy, xx = np.mgrid[0:h, 0:w]
+    hole = np.hypot(xx - 170, yy - 170) < 126
+    m = m.copy(); m[hole] = 0
+    return g, m, {"centro": (170, 170)}
