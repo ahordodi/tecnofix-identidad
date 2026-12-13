@@ -3,7 +3,7 @@
 Primer reel con la skill **collage-vox** (`.claude/skills/collage-vox`), en **modo mapa**: edición estilo Vox
 (papel, recortes con trama, marcador, letras recortadas) sobre un mapa grabado que viaja Tokio → Austin → Japón → Villa Ángela.
 
-- **Video:** `TECNOFIX_REEL_cerebro_ps3.mp4`: 38,7 s, 1080×1920, 30 fps, −14 LUFS, audio a 48 kHz.
+- **Video:** `TECNOFIX_REEL_cerebro_ps3.mp4`: 38,8 s (43 MB), 1080×1920, 30 fps, −14 LUFS, audio a 48 kHz.
 - **Portada:** `TECNOFIX_REEL_cerebro_ps3_portada.png` (cuadro del gancho: Japón pintado, la consola y «¿TEXAS?»).
 - **Voz:** Vihan (ElevenLabs, eleven_v4), texto en `proyecto/voz_texto.txt` (con «Play tres» e «I B M» escritos para la voz).
   Alineada con `alinear.py` de becario-reels (`--motor asr --cola 1.5`): `proyecto/tiempos.json`.

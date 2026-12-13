@@ -147,7 +147,7 @@ def draw_el(el, cv, f, c):
         ink(cv, st, frac, f, weight=el.get("w", 5), key=key, color=el.get("color", INK), kind=el.get("style", "marker"), dashed=el.get("dashed", False))
     elif k == "ransom":
         x, y = anchor(el, c)
-        ransom(cv, el["text"], x, y, el["size"], f, at, seed=el.get("seed", 3), every=el.get("every", 3))
+        ransom(cv, el["text"], x, y, el["size"], f, at, seed=el.get("seed", 3), every=el.get("every", 3), maxw=el.get("maxw", 900))
 
 
 def card(b, lines, until, note=None, fig=None, size=78):
@@ -167,7 +167,7 @@ def build():
     global MIPS, CAPAS
     base.build_pieces()
     for name, pic, sc, kw in [("consola", fg.console(), 0.72, {}), ("consola_s", fg.console(), 0.42, {}),
-                              ("chip", fg.chip(), 0.86, {}), ("bolsa", fg.money_bag(False), 0.7, {})]:
+                              ("chip", fg.chip(), 0.86, {}), ("bolsa", fg.money_bag(False), 1.1, {})]:
         P[name] = base.piece_from(pic, sc, **kw)
     P["fixie"] = base.color_piece(os.environ.get("FIXIE_PNG", os.path.join(HERE, "fixie_pulgar.png")), 0.78)
     MIPS, CAPAS = atlas.build()
@@ -177,11 +177,11 @@ def build():
     e1 = STARTS[1]
     els += card(0, [("El cerebro", 4), ("de la Play 3...", cue(0, "play", -4))], e1)
     els += [
-        E("piece", cue(0, "play", -2), name="consola", ll=TOK, dx=-60, dy=420, ang=-4, until=e1 + 6),
+        E("piece", 3, name="consola", ll=TOK, dx=-60, dy=420, ang=-4, until=e1 + 16),
         E("fig", 10, ll=TOK, dx=150, dy=40, text="TOKIO", size=30, until=e1),
         E("note", cue(0, "diseno", -6), ll=TOK, dx=-470, dy=-170, text="¿japonesa?", size=70, ang=-6, until=e1),
-        E("sheet", cue(0, "texas", -8), x=540, y=1460, w=820, h=210, seed=31, ang=1.2, until=e1 + 10),
-        E("ransom", cue(0, "texas", -4), x=540, y=1460, text="¿TEXAS?", size=140, seed=5, every=3, until=e1 + 10),
+        E("sheet", cue(0, "texas", -12), x=540, y=1460, w=820, h=210, seed=31, ang=1.2, until=e1 + 16),
+        E("ransom", cue(0, "texas", -8), x=540, y=1460, text="¿TEXAS?", size=140, seed=5, every=2, until=e1 + 16),
     ]
     # ---- beat 2: 2001, Sony, Toshiba e IBM en Austin, a 10.540 km de Tokio
     e2 = STARTS[2]; s2 = STARTS[1]
@@ -200,9 +200,9 @@ def build():
     e3 = STARTS[3]; s3 = STARTS[2]
     els += card(2, [("US$ 400 millones", cue(2, "cuatrocientos", -6)), ("para un chip.", cue(2, "chip", -6))], e3)
     els += [
-        E("piece", cue(2, "dolares", -4), name="bolsa", ll=AUS, dx=230, dy=260, ang=6, until=cue(2, "chip", 0)),
+        E("piece", cue(2, "dolares", -4), name="bolsa", ll=AUS, dx=250, dy=240, ang=6, until=cue(2, "chip", 0)),
         E("sheet", cue(2, "cuatrocientos", -8), x=540, y=1460, w=940, h=200, seed=55, ang=-1.0, until=cue(2, "chip", 0)),
-        E("ransom", cue(2, "cuatrocientos", -4), x=540, y=1460, text="US$400.000.000", size=96, seed=4, every=2, until=cue(2, "chip", 0)),
+        E("ransom", cue(2, "cuatrocientos", -4), x=540, y=1460, text="US$400.000.000", size=96, seed=4, every=2, maxw=820, until=cue(2, "chip", 0)),
         E("piece", cue(2, "chip", -2), name="chip", x=540, y=1000, ang=-2, boil=0.8, until=STARTS[4]),
         E("fig", cue(2, "cell", -2), x=540, y=650, text="EL  CELL", size=44, ang=2, until=STARTS[4]),
     ]
@@ -220,7 +220,7 @@ def build():
         E("fig", cue(3, "sistema", -2), x=300, y=1340, text="SISTEMA", size=30, ang=-3, until=e4),
         E("sheet", cue(3, "seis", -8), x=540, y=1520, w=760, h=190, seed=56, ang=1.0, until=e4),
         E("ransom", cue(3, "seis", -4), x=540, y=1520, text="6 PARA JUGAR", size=86, seed=7, every=2, until=e4),
-        E("note", cue(3, "fabrica", 2), x=640, y=600, text="de fábrica", size=56, ang=-5, until=cue(3, "sistema", -8)),
+        E("note", cue(3, "fabrica", 2), x=730, y=1420, text="de fábrica", size=56, ang=-5, until=cue(3, "sistema", -8)),
     ]
     # ---- beat 5: noviembre de 2006 en Japón, más de 87 millones
     e5 = STARTS[5]; s5 = STARTS[4]
