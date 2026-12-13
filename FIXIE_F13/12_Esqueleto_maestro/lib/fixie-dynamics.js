@@ -102,6 +102,7 @@
     if (time>=p[p.length-1][0]) return p[p.length-1][1];
     let i=0;while(i<p.length-2 && p[i+1][0]<time)i++;
     const h=p[i+1][0]-p[i][0],u=(time-p[i][0])/h;
+    if(p[i][1]===p[i+1][1])return p[i][1]; // Evita redondeos fuera de rango en mesetas.
     return (2*u**3-3*u*u+1)*p[i][1]+(u**3-2*u*u+u)*h*track.slopes[i]
       +(-2*u**3+3*u*u)*p[i+1][1]+(u**3-u*u)*h*track.slopes[i+1];
   }

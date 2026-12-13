@@ -1,4 +1,4 @@
-# Esqueleto maestro 2.1 · integración y extensiones
+# Esqueleto maestro 2.2 · integración y extensiones
 
 ## Qué se comparte
 
@@ -23,7 +23,7 @@ La carpeta lib incluye las dependencias internas necesarias. No hace falta insta
 ## Jerarquía y capas
 
 - La transformación final coloca, rota y escala el personaje completo. La pelvis es la raíz local. El torso lleva cuello, cabeza, hombros y brazos.
-- La función look aplica las señales compartidas de cabeza y ojos. El frontal dibuja piernas, pelvis, cuello, torso, brazos, cabeza y manos. La expresión y los gestos discretos se seleccionan en el momento de muestreo.
+- La función look aplica las señales compartidas de cabeza y ojos. El frontal dibuja piernas, pelvis, cuello, torso, brazos, cabeza y manos. Los ojos se eligen en la clave. Las manos libres se dibujan con pesos interpolados.
 - pieces y arms construyen las piezas frontales una vez por dibujo. arm ensambla los dos lados y gloved aplica la escala de mano. La cinemática inversa de taller usa reach para llevar una mano al accesorio. Algunas poses proyectan el antebrazo para conservar el contacto.
 - La función stride compone de atrás hacia adelante el brazo lejano, la pierna lejana, la pelvis, el acople de cintura, la pierna cercana y el torso. walkingLeg usa contact para alternar talón, planta, punta y fase aérea. El sombreado separa los dos lados.
 - La función extra selecciona ajustes especializados. simple se ocupa de P08, P09, P11, P18, P26 y P28. stride controla P21–P24. shop controla P32–P35 y P37–P39. Las otras 24 entradas usan una acción D y ajustes de dibujo. D00 indica selección de adaptador, no una pose para el usuario.
@@ -44,7 +44,7 @@ Para probar una corrección compartida, cambiá levemente manos.escala o cabeza.
 
 ## Mano y orientación
 
-La mano de referencia es la derecha de Fixie. Tiene tres dedos y un pulgar. Con los dedos hacia arriba, el pulgar aparece en +X si se ve la palma y en −X si se ve el dorso. El brazo izquierdo refleja el conjunto una sola vez. Al bajar el brazo con el dorso visible, el pulgar queda hacia la cadera. Para pasar de dorso a palma, arm usa una vista de canto en gestos como señalar y levantar el puño. En la reverencia una mano se superpone a la otra de forma intencional.
+La mano de referencia es la derecha de Fixie. Tiene tres dedos y un pulgar. Con los dedos hacia arriba, el pulgar aparece en +X si se ve la palma y en −X si se ve el dorso. El brazo izquierdo refleja el conjunto una sola vez. Al bajar el brazo con el dorso visible, el pulgar queda hacia la cadera. En articulada, la rotación de la palma depende del gesto. Al girar de canto se proyectan las posiciones de los dedos con seno y coseno. El ángulo del antebrazo sigue una pista independiente. En la reverencia una mano se superpone a la otra de forma intencional.
 
 En lib/manos.cjs, open muestra la palma y touch muestra el dorso. Las vistas typing y grasp dependen de los accesorios del taller. P32 oculta la punta del índice al tocar la pantalla del lado de Fixie. P37 alterna la flexión de los dedos con la altura de cada muñeca. El visor encuentra el origen local de cada grupo SVG por el atributo data-mano. Al revisar un objeto, controlá el contacto también en la vista de cuerpo completo.
 

@@ -1,8 +1,10 @@
-# Tecnofix · Fixie F13 · Esqueleto maestro 2.1
+# Tecnofix · Fixie F13 · Esqueleto maestro 2.2
 
 **Para animar hoy**, abrí [ABRIR_FIXIE.html](ABRIR_FIXIE.html) en Chrome o Edge. Funciona localmente y contiene el motor, 41 movimientos, cuatro ejemplos editables y la plantilla Libre. Si lo descargaste de GitHub, abrí el archivo descargado en el navegador.
 
-**Para revisar las manos**, elegí una mano de Fixie en **Vista**. La cámara sigue su muñeca incluso al cruzar el pecho. Probá P02 para el saludo, P07 para el contacto en el pecho, P27 para el pulgar, P32 para la tablet y P37 para el tecleo. SVG y PNG siempre exportan el cuadro completo. La versión 2.1 acepta los mismos archivos JSON de versión 2.
+**[Guía del corto de 30 segundos](corto/GUIA.md)** · El visor inicia con la toma «Alerta en el taller». Desactivá **Taller** para aislar al personaje.
+
+**Para revisar las manos**, elegí una mano de Fixie en **Vista**. La cámara sigue su muñeca incluso al cruzar el pecho. Probá P02 para el saludo, P07 para el contacto en el pecho, P27 para el pulgar, P32 para la tablet y P37 para el tecleo. SVG y PNG siempre exportan el cuadro completo. La versión 2.2 acepta los mismos archivos JSON de versión 2.
 
 ## Primera animación con otra IA
 

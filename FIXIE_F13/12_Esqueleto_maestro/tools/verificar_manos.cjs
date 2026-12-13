@@ -44,6 +44,7 @@ async function probar(id,clip){
 async function main(){
  let total=0;
  for(const id of Object.keys(F.catalogo))total+=await probar(id,F.preset(id));
+ total+=await probar('taller',require('../corto/taller.json'));
  const dir=path.join(__dirname,'../ejemplos');
  for(const name of fs.readdirSync(dir).filter(n=>n.endsWith('.json'))){
   total+=await probar(name,require(path.join(dir,name)));

@@ -22,7 +22,7 @@ function load(id){
  });
  modules[id]=JSON.stringify(id)+':function(module,require){\n'+body+'\n}';
 }
-load('maestro.cjs');
+load('maestro.cjs');load('corto/escena.cjs');load('corto/taller.json');
 const examples=fs.readdirSync('ejemplos').filter(f=>f.endsWith('.json')).map(f=>require('../ejemplos/'+f));
 const bundle='const modules={'+Object.values(modules).join(',\n')+'},cache={};function require(id){if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](m,require)}return cache[id].exports}const F=require("maestro.cjs"),examples='+JSON.stringify(examples)+';';
 fs.writeFileSync('ABRIR_FIXIE.html',fs.readFileSync('tools/visor.html','utf8').replace('/*APP*/',()=>bundle.replace(/<\/script/gi,'<\\/script')));

@@ -4,9 +4,9 @@
 *{box-sizing:border-box}body{margin:0;background:#101f2b;color:#f7f4ed;font:15px system-ui,sans-serif}main{width:min(94%,1180px);margin:auto;padding:22px 0}header,footer,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{padding:0 0 19px;border-bottom:1px solid #395164}strong{font-size:21px}small,.faint{color:#b9cfdd}b{color:#ff9f45}h1{margin:4px 0;font-size:clamp(20px,2vw,29px)}section{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;padding-top:20px}button,select,.button{font:inherit;font-weight:600;background:#263f50;color:#fff;border:1px solid #406174;border-radius:9px;padding:10px 12px;cursor:pointer}button:hover,.button:hover,select:hover{border-color:#ffab51}select{max-width:100%;min-width:0}.wide{flex:1;width:100%}.accent{background:#ff9b38;color:#102331;border-color:#ff9b38}#board{background-color:#f7f4ed;border-radius:15px;height:clamp(310px,56vh,660px);margin:12px 0;overflow:hidden;position:relative}#board svg{width:100%;height:100%;display:block}#board.grid{background-image:conic-gradient(#aab9c5 25%,#cfdae1 0 50%,#aab9c5 0 75%,#cfdae1 0);background-size:32px 32px}input{min-width:0;accent-color:#f08a25}#count{font-variant-numeric:tabular-nums}textarea{display:block;width:100%;height:clamp(250px,44vh,580px);padding:16px;background:#091620;border:1px solid #3b5b70;color:#e3f3ff;line-height:1.52;font:14px/1.55 monospace;border-radius:12px;resize:vertical;tab-size:2}#msg{min-height:39px;padding:10px 0;color:#96e2c3}#msg.bad{color:#ffb487}aside{display:flex;flex-direction:column;gap:10px}footer{margin:16px 0}summary{cursor:pointer;color:#ffb46a}p{line-height:1.52;margin:7px 0}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.group{margin-top:12px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ff9b38}@media(max-width:800px){section{grid-template-columns:100%;gap:16px}#board{height:44vh}button,.button,select{padding:9px}main{padding:12px 0}.row{gap:6px}header{padding-bottom:12px}}
 </style>
 <main>
-<header><strong><b>TECNOFIX</b>　/　FIXIE F13</strong><small>Estudio de animación　·　v2.1</small></header>
+<header><strong><b>TECNOFIX</b>　/　FIXIE F13</strong><small>Estudio de animación　·　v2.2</small></header>
 <section><div>
-<div class="row"><select id="pose" class="wide" aria-label="Animación"></select><button id="bg">Fondo</button></div>
+<div class="row"><select id="pose" class="wide" aria-label="Animación"></select><button id="scene" aria-pressed="true">Taller ✓</button><button id="bg">Fondo</button></div>
 <div id="board"></div>
 <div class="row"><label for="focusHand">Vista</label><select id="focusHand" class="wide"><option value="">Cuerpo completo</option><option value="R">Mano derecha de Fixie</option><option value="L">Mano izquierda de Fixie</option></select></div>
 <div class="row"><button id="play" class="accent">Pausar</button><button id="prev" aria-label="Cuadro anterior">−1</button><button id="next" aria-label="Cuadro siguiente">+1</button><input type="range" class="wide" min="0" value="0" id="scrub" aria-label="Cuadro"><span id="count"></span><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></div>
@@ -17,7 +17,7 @@
 <textarea spellcheck="false" id="code" aria-label="Código JSON"></textarea>
 <div class="row"><button id="apply" class="accent">Probar animación</button><button id="save">Guardar JSON</button><button id="reset">Restaurar</button></div>
 <div id="msg" role="status"></div>
-<details><summary>Cómo crear un gesto</summary><p>Elegí «Libre» o una animación. Usá tiempos de 0 a 1 en orden creciente. Los números se interpolan y las manos cambian en la clave. R es la derecha de Fixie, a tu izquierda. Los cuadros se numeran desde cero.</p><p>Descargá el JSON para conservarlo. La vista de mano sigue la muñeca. SVG y PNG guardan el cuadro completo sin fondo. Para video, usá el exportador del paquete de código.</p></details>
+<details><summary>Cómo crear un gesto</summary><p>Elegí «Libre» o una animación. Usá tiempos de 0 a 1 en orden creciente. Los dedos se preparan antes de la clave. El botón Taller activa el decorado del corto. R es la derecha de Fixie, a tu izquierda. Los cuadros se numeran desde cero.</p><p>Descargá el JSON para conservarlo. La vista de mano sigue la muñeca. SVG y PNG guardan el cuadro completo sin fondo. Para video, usá el exportador del paquete de código.</p></details>
 </aside></section></main>
 <script>
 'use strict';
@@ -379,6 +379,7 @@ module.exports={
     if (time>=p[p.length-1][0]) return p[p.length-1][1];
     let i=0;while(i<p.length-2 && p[i+1][0]<time)i++;
     const h=p[i+1][0]-p[i][0],u=(time-p[i][0])/h;
+    if(p[i][1]===p[i+1][1])return p[i][1]; // Evita redondeos fuera de rango en mesetas.
     return (2*u**3-3*u*u+1)*p[i][1]+(u**3-2*u*u+u)*h*track.slopes[i]
       +(-2*u**3+3*u*u)*p[i+1][1]+(u**3-u*u)*h*track.slopes[i+1];
   }
@@ -4159,71 +4160,43 @@ module.exports=function manos({T,R,M,cel,line,rect,ell,path,patch,C,H,S1,S2,N,V,
    line('M'+(-r+7)+' '+(-h+19)+' V-21 Q'+(-r+7)+' -10 0 -10H'+(r-7),8,S1)+
    rect(-r,-h,w,h,r,'none',9)));
  }
- const pad=cap('M40 -19Q9 -23 7 -44Q6 -63 26 -72L51 -77Q71 -77 70 -57Q67 -25 40 -19Z',
-  'M9 -43Q28 -37 62 -65Q73 -52 52 -26Q33 -10 9 -43Z');
- function open(fold=0){
-  const f=1-fold;
-  const fingers=digit(-39,-64,40,62+36*f,-14*f)+digit(0,-71,42,64+49*f,0)+digit(38,-65,41,63+41*f,13*f);
-  // Base ancha del pulgar unida al borde de la palma.
-  const body=cap('M-40 3Q-67 -24 -61 -89Q-21 -102 20 -94Q54 -91 56 -70L56 -57Q86 -95 105 -78Q121 -63 103 -44L64 -8Q29 19 -40 3Z',
-   'M-60 -88Q-71 -26 -40 3Q36 20 64 -8L104 -45Q119 -65 103 -76Q101 -58 73 -47Q51 -24 28 -25Q-39 -11 -60 -88Z',11);
-  return socket+fingers+body+line('M56 -57 Q31 -44 28 -25',8)+line('M-35 -63Q-11 -72 11 -63',6,S2);
- }
- function relaxed(curl=0){
-  // Dorso. Al bajar el brazo el pulgar queda junto a la cadera.
-  const h=1-curl;
-  const fingers=[[-37,56+26*h],[-1,62+27*h],[35,54+21*h]].map(([x,l],i)=>
-   T(x,-62,R(-7+i*2,cap('M-19 -5L-21 -'+(l-28)+'Q-20 -'+l+' 9 -'+l+'Q34 -'+l+' 28 -'+(l-20)+'L17 -9Z',
-    'M-18 -13L-20 -'+(l-25)+'Q-16 -'+(l+5)+' 17 -'+l+'Q-4 -'+(l-15)+' -4 -28L0 -9Z',9)))).join('');
-  const thumb=cap('M-35 -24Q-86 -18 -91 -75Q-93 -99 -75 -104Q-59 -107 -52 -86L-36 -70Z',
-   'M-85 -48Q-95 -96 -75 -104Q-59 -107 -52 -86Q-75 -90 -72 -46Z');
-  return socket+fingers+thumb+back;
- }
- function rest(){return R(180,relaxed())}
- // El puño en pronación oculta el pulgar detrás de los dedos.
- function fist(dorsal=false){
-  const knuckles=digit(-40,-55,43,69,-3)+digit(0,-58,43,74)+digit(38,-56,41,69,4);
-  const tucked=cap('M53 -23Q78 -46 63 -78Q51 -89 10 -85Q-8 -85 -11 -69Q-12 -53 16 -46L24 -27Z',
-   'M-10 -70Q6 -52 59 -66Q70 -51 53 -23L24 -27L16 -46Q-11 -51 -10 -70Z');
-  return dorsal?socket+knuckles+back:socket+glove+knuckles+tucked;
- }
- function half(dorsal){
-  if(dorsal)return relaxed(.73);
-  return socket+glove+digit(-38,-60,40,79,-7)+digit(0,-64,41,83)+digit(37,-58,40,78,7)+pad;
- }
- function up(){
-  // El pulgar nace en la base radial del puño, no en la fila de nudillos.
-  const palm=cap('M-44 5L-57 -54Q-69 -110 -25 -123Q-2 -135 4 -155L9 -181Q13 -203 34 -202Q60 -202 60 -166L57 -132Q86 -102 74 -52Q72 -16 34 4Q2 15 -44 5Z',
-   'M35 -201Q60 -202 60 -166L57 -132Q86 -105 74 -50Q70 -8 34 4Q9 17 -44 5L-50 -22Q33 -12 43 -63Q55 -93 36 -129Q53 -188 35 -201Z',12);
-  const folded=cap('M-56 -127H-3Q24 -123 21 -103Q19 -92 12 -88Q29 -72 13 -53Q24 -25 -5 -19H-45Q-75 -20 -63 -52Q-86 -65 -72 -86Q-93 -117 -56 -127Z',
-   'M-70 -121Q-61 -107 -61 -87L-57 -52Q-58 -32 -30 -32H12Q8 -15 -43 -19Q-75 -17 -63 -52Q-86 -65 -72 -86Q-92 -110 -70 -121Z');
-  return socket+palm+folded+line('M-72 -86Q-45 -91 12 -88M-63 -52Q-35 -55 13 -53',9)+line('M23 -119Q36 -113 49 -113',7);
- }
- function point(curl=0){
-  return socket+glove+digit(33,-72,44,130-72*curl,2)+digit(-42,-49,42,66,-5)+digit(-4,-56,42,69,0)+
-   cap('M43 -14Q79 -37 56 -73Q40 -87 3 -78Q-21 -69 -5 -50Q6 -41 17 -43Q22 -22 43 -14Z',
-   'M-8 -64Q20 -43 59 -67Q76 -39 43 -14L17 -43Q-4 -41 -8 -64Z');
- }
- function dorsalPoint(curl=0){
-  const thumb=cap('M-38 -17Q-85 -21 -83 -78Q-77 -109 -53 -87L-33 -52Z','M-82 -77Q-78 -103 -55 -88L-61 -39Q-87 -51 -82 -77Z');
-  return socket+digit(-34,-58,42,141-64*curl,-2)+digit(6,-55,40,67,0)+digit(42,-56,39,61,6)+thumb+back;
- }
- function thinking(){return R(-9,dorsalPoint(.48))}
- // Vista lateral supinada, pulgar cerca de la muñeca y tres puntas escalonadas.
- function offer(){
-  const far=cap('M-46 -18L-89 -35L-137 -67Q-159 -81 -170 -61Q-184 -44 -155 -25L-98 15Z',
-   'M-172 -57L-126 -30L-65 -8L-95 16L-163 -30Z');
-  const palm=cap('M8 -29Q-19 -41 -68 -20L-108 -24L-153 -43Q-174 -51 -180 -32Q-185 -11 -151 6L-102 33Q-44 56 7 29Z',
-   'M-179 -33Q-174 -9 -118 8Q-45 39 8 9L7 29Q-45 56 -103 33L-153 5Q-188 -10 -179 -33Z',11);
-  const thumb=cap('M-6 -17Q-9 -42 -36 -52L-76 -78Q-99 -92 -109 -77Q-121 -60 -96 -44L-68 -16Z',
-   'M-108 -79Q-101 -55 -49 -39L-22 -26L-67 -16L-96 -44Q-121 -60 -108 -79Z');
-  const middle=cap('M-50 -15L-96 -22L-163 -58Q-184 -67 -192 -48Q-199 -28 -172 -14L-91 23Z',
-   'M-191 -46Q-190 -27 -115 -6L-91 23L-177 -17Z');
-  return R(90,socket)+thumb+far+middle+palm+line('M-153 2L-121 13Q-102 21 -74 17',7);
- }
- function touch(){
-  return socket+digit(-36,-57,37,85,-6)+digit(0,-61,39,90)+digit(34,-58,38,79,5)+
-   cap('M-43 -11Q-79 -14 -97 -61Q-104 -82 -85 -89Q-71 -94 -53 -68L-27 -47Z','M-96 -76Q-85 -54 -45 -37L-44 -11Q-82 -17 -96 -76Z')+back;
+ // Pose local con dedos arriba. La rotación de la palma se controla
+ // independientemente de la dirección del antebrazo en la pantalla.
+ function articulada(pesos){
+  const {open:o=0,point:p=0,down:d=0,think:t=0,fist:f=0,up:a=0,thumb:b=0,
+   offer:v=0,half:h=0,touch:k=0,relaxed:r=0}=pesos;
+  const roll=o+p+b+a+.60*v;
+  const face=-Math.cos(Math.PI*roll);
+  const side=Math.sin(Math.PI*roll);
+  const width=1-.28*side;
+  const closed=f+d+t+a+p+b;
+  const front=p+a;
+  const palm=M(width,1,back);
+  // Pulgar del lado lejano. Se oculta al pasar de canto.
+  const far=T(-48*width,-35,R(-27+12*closed,digit(0,15,44,87+9*k-22*closed)));
+  let fingers='';
+  const upLength=[151,166,154],foldLength=[118,126,121];
+  for(let i=0;i<3;i++){
+   const j=i-1,idx=i===2?1:0;
+   const x=j*(38*face+12*v);
+   const end=upLength[i]-9*r-30*(1-face*face)*(1-v)+(11-4*j*j)*o-26*h-4*k
+    +(foldLength[i]-upLength[i])*closed+idx*(79*(d+p)+46*t)+v*(25-7*j);
+   const spread=(o*13+v*6+k*5+r*3)*j*face;
+   // Las tres falanges se pliegan horizontalmente en el pulgar arriba.
+   const sx=x*(1-b)+b*6,sy=-69*(1-b)+b*(-77+j*35);
+   const len=Math.max(41,end-69)*(1-b)+b*(74-j*5);
+   fingers+=T(sx,sy,R(spread-90*b,digit(0,16,41,len+16)));
+  }
+  // El borde superior del guante deja ver los dedos al cerrar el puño.
+  const w=Math.max(0,Math.min(1,(roll-.36)/.56+v*.58));
+  const z=w*w*(3-2*w);
+  const frontCap=M(width,1-.62*front-.77*b,back);
+  const farView=T(48*(1+face),0,far);
+  const palmThumb=T(45-7*b,-39-6*b,R(39*o+24*v-49*(p+a)-4*b,digit(0,16,48+8*b,82*o+79*v+87*(p+a)+148*b+49*(1-roll))));
+  const nearView=T(43*(1-z),-40*(1-z),M(z,z,palmThumb));
+  const crease=o>.01?T(0,-61,M(o,o,line('M-32 0Q-12 -9 13 1',6,S2))):'';
+  return socket+(roll<.5?farView:'')+palm+fingers+frontCap+crease+
+   (z>0?nearView:'');
  }
  function tool(type){
  const metal=cel('M-20 39V-177Q-87 -215 -45 -277L-21 -234L17 -236L33 -285Q90 -224 20 -177V39A35 35 0 1 1 -20 39Z',
@@ -4247,14 +4220,7 @@ module.exports=function manos({T,R,M,cel,line,rect,ell,path,patch,C,H,S1,S2,N,V,
   const thumb=T(0,1,R(4,digit(46,43,35,56,34)));
   return R(90,socket)+thumb+finger(78,-36,19*press-8)+finger(62,-20,10-17*press)+palm+finger(41,-11,-6*press);
  }
- function perfil(giro){
-  const t=(giro-60)/39;
-  const giroPulgar=T(-43+86*t,-12,R(-9+18*t,digit(0,-8,48,85)));
-  const mano=cap('M-36 5Q-58 -34 -42 -95Q-8 -121 34 -99Q60 -52 33 3Q7 18 -36 5Z',
-   'M-44 -82Q-26 -18 44 -52Q50 -27 33 3Q7 18 -36 5Q-53 -37 -44 -82Z');
-  return socket+giroPulgar+digit(-22,-51,43,76)+digit(19,-54,42,83)+mano;
- }
- return {perfil,typing,open,rest,half,fist,point,dorsalPoint,up,offer,touch,thinking,tool,grasp};
+ return {articulada,typing,tool,grasp};
 };
 
 },
@@ -4328,39 +4294,50 @@ function leg(p,m){
  const s=m===1?'R':'L',a=p['hip_'+s],k=p['knee_'+s],b=p['ankle_'+s];
  return T(-P.caderaX*m,P.caderaY,R(a,M(m,1,thigh+T(...P.muslo,R(k,shin+T(...P.tibia,R(b,boot)))+joint(0,0,47)))));
 }
-const {perfil,typing,open,rest,half,fist,point,dorsalPoint,up,offer,touch,thinking,tool,grasp}=
+const {articulada,typing,tool,grasp}=
  require("lib/manos.cjs")({T,R,M,cel,line,rect,ell,path,patch,C,H,S1,S2,N,V,A,B,Y,K});
+// Lado anatómico y gesto, constantes a lo largo del clip. Al bajar el
+// brazo se recorre el mismo camino de vuelta sin invertir el pulgar.
+function gesto(n,id,active){
+ if(n===3||n===6)return active==='relaxed'?'relaxed':'offer';
+ if(n===19)return 'open';
+ if(n===13&&id==='R')return 'down';
+ if(n===14&&id==='R')return 'thumb';
+ if(n===26)return 'fist';
+ if(n===10||n===23&&id==='R')return 'up';
+ return active;
+}
 function arm(s,p,m,n,u){
- const id=m===1?'R':'L',lift=p['lift_'+id],a=p['shoulder_'+id]*m,b=a+p['elbow_'+id],c=b+p['wrist_'+id];
- let mode=s.hands[id];const stage=pulse(u,.09,.32,.70,.90);
- if([2,4,8,19].includes(n)&&(mode==='open'||mode==='touch')&&b<70)mode='half';
- let hand='';
- // La mano gira de canto entre el dorso y la palma. El pulgar queda
- // oculto durante el cruce y el índice se despliega al terminar el giro.
- const giro=Math.acos(Math.max(-1,Math.min(1,cos(c*rad))))/rad;
- const deCanto=giro>=60&&giro<99;
- const angle=c-180+([4,19].includes(n)?17*pulse(b,65,97,114,154):0);
- switch(mode){
-  case 'relaxed':hand=R(c,rest());break;
-  case 'half':hand=R(angle,deCanto?perfil(giro):half(giro<60));break;
-  case 'offer':hand=R(c-90,offer());break;
-  case 'open':
-    if([3,6].includes(n)){
-      const v=pulse(u,.14,.26,.75,.87);
-      hand=R(mix(c-95,(c-92)*.6,v),offer());
-    }else hand=R(angle,n!==0&&deCanto?perfil(giro):open(n===0?0:1-ease((b-70)/61)*pulse(u,.12,.25,.75,.87)));
-    break;
-  case 'touch':hand=R(angle,n===19?(deCanto?perfil(giro):open(.32)):touch());break;
-  case 'think':hand=R(angle+13,thinking());break;
-  case 'thumb':hand=R(angle,up());break;
-  case 'point':{
-    const plegado=n===0?0:1-pulse(u,.23,.34,.65,.76);
-    const indice=giro<80?dorsalPoint:point;
-    hand=R(angle,deCanto&&plegado>.50?perfil(giro):indice(plegado));
-    break;
+ const id=m===1?'R':'L',lift=p['lift_'+id];
+ let a=p['shoulder_'+id]*m,b=a+p['elbow_'+id],c=b+p['wrist_'+id];
+ const mode=s.hands[id];
+ // El gesto de presentar sale de la misma orientación en ambos lados.
+ if(n===6||n===3&&id===(s.presenta||'L')){
+  const k=pulse(u,.065,.335,.655,.94);
+  const destino=102;
+  const centro=pulse(u,.28,.385,.63,.735);
+  a=mix(mix(26,16,k),a,centro);
+  b=mix(mix(10,destino,k),b,centro);
+  c=b+mix(4*k,p['wrist_'+id],centro);
+ }
+ let hand;
+ if(mode==='wrench'||mode==='driver')hand=R(c-180,tool(mode));
+ else{
+  let weights;
+  if(n===0)weights=ctrl['dedos'+id];
+  else{
+   const active= n===26?'fist':s.hands[id];
+   // Las claves discretas de la biblioteca original solo indican el destino.
+   const pose=gesto(n,id,active);
+   const value=pose==='relaxed'?0:n===26?ease(p.flight/100):
+    n===10?pulse(u,.095,.32,.46,.705):
+    n===2?pulse(u,.11,.32,.68,.915):
+    n===14?pulse(u,.17,.365,.69,.925):
+    pulse(u,.13,.327,.665,.865);
+   weights={relaxed:1-value};
+   if(pose!=='relaxed')weights[pose]=value;
   }
-  case 'wrench':case 'driver':hand=R(angle,tool(mode));break;
-  default:hand=R(angle,deCanto?perfil(giro):fist(giro<60));
+  hand=R(c-180,articulada(weights));
  }
  let foreshorten=1;
  if([4,2,8,11,12,18,19,10].includes(n)&&b>0)foreshorten-=.34*Math.pow(Math.sin(Math.min(b,180)*rad),6)*ease((b-15)/50);
@@ -4372,15 +4349,44 @@ function arm(s,p,m,n,u){
  const ex=x-BRA.brazo*sin(a*rad),ey=y+BRA.brazo*cos(a*rad);
  const fx=ex-BRA.antebrazo*sin(b*rad)*foreshorten,fy=ey+BRA.antebrazo*cos(b*rad)*foreshorten;
  const wrap=children=>M(m,1,children);
- const close=mode==='think'||mode==='touch'||mode==='thumb'||mode==='point';
- const size=1.03+(close?.10*stage:0);
+ const size=1.03;
  return [wrap(T(x,y,R(a,upper))+T(x,y,shoulder)),wrap(T(ex,ey,R(b,M(1,foreshorten,fore))+joint(0,0,39))),wrap(T(fx,fy,M(size,size,gloved(hand,m))))];
 }
 function render(id,u,width,num){if(id==="D00")return extra(num,u,width);
  let n=+id.slice(1),s=at(id,u),p={...s.params},v=pulse(u,.12,.34,.66,.9);
+ if(n===2){
+  const arriba=pulse(u,.06,.32,.655,.945);
+  p.shoulder_L=-26-14*arriba;
+  p.elbow_L=-16+133*arriba;
+  p.wrist_L=arriba*(17+18*sin(2*PI*(u-.27)*4.5));
+ }
+ // Las acciones rápidas mantienen el alcance, con más cuadros de
+ // anticipación y frenado para evitar latigazos de la muñeca.
+ if([4,10,19].includes(n)){
+  for(const lado of ['R','L']){
+   const shift=lado==='L'&&n!==10?.018:0;
+   const z=u-shift;
+   const reach=n===10?pulse(z,.036,.316,.439,.729):
+    n===4?pulse(z,.04,.316,.625,.962):pulse(z,.045,.365,.647,.955);
+   const sign=lado==='R'?1:-1;
+   const a=n===19?67:n===10?56:54+6*sin(4*PI*u);
+   const b=n===19?201:n===10?159:157+5*sin(5*PI*u);
+   p['shoulder_'+lado]=sign*mix(26,a,reach);
+   p['elbow_'+lado]=mix(-16,b-a,reach);
+   p['wrist_'+lado]=reach*(n===19?-11:n===4?7*sign*sin(6*PI*u):0);
+  }
+ }
+ if(n===14||n===18){
+  const factor=pulse(u,.052,.365,.635,.955);
+  const medio=pulse(u,.31,.39,.615,.705);
+  const a=n===14?38:50,b=n===14?143:160;
+  p.shoulder_R=mix(26,a,factor);
+  p.elbow_R=mix(-16,b-a,factor);
+  p.wrist_R=mix((n===14?34:11)*factor,p.wrist_R,medio);
+ }
  if(n===5){p.turn-=.19*v;p.nod+=.13*v;
    const q=S.arm('R',62,-33,-127);
-   for(const key in q)p[key]=mix(p[key],q[key],v);
+   for(const key in q)p[key]=mix(data.default[key],q[key],pulse(u,.105,.365,.642,.94));
  }
  if(n===21)p.gaze_y-=.45*v;
  if(n===4||n===19||n===10){p.lift_L+=6*v;p.lift_R+=6*v}
@@ -4473,7 +4479,7 @@ function simple(p,u,num){
   p.elbow_R-=12*v;p.shoulder_R+=6*v;p.root_x=-17*v;p.blink=blink(u,.19)+blink(u,.78);
  }else if(num===11||num===18||num===28){
   const a=at(num===28?'D24':'D03',u);
-  p=swivel(1,a.params);s.hands={R:num===28?'wrench':a.hands.L,L:a.hands.R};e=a.expression;n=3;
+  p=swivel(1,a.params);s.hands={R:num===28?'wrench':a.hands.L,L:a.hands.R};e=a.expression;n=3;s.presenta=num===28?'ninguna':'R';
   if(num===18){
     p.head-=7*v;p.nod-=.5*v;p.turn=.25*v;p.gaze_x=.56*v;p.lift_R+=10*v;p.lift_L+=20*v;p.elbow_R+=18*v;p.shoulder_L-=6*v;p.elbow_L-=8*v;
     e=v>.28?'E05':'E01';p.blink=blink(u,.15)+blink(u,.88);
@@ -4490,6 +4496,7 @@ function simple(p,u,num){
   p.shoulder_L=-p.shoulder_R;p.elbow_L=p.elbow_R=-16+43*height/171-8*impact;
   e=impact>.45?'E06':'E02';p.blink=blink(u,.565,.031);s.hands={R:height>38?'fist':'relaxed',L:height>38?'fist':'relaxed'};
  }
+ if(num===26)n=26;
  const ar=arm(s,p,1,n,u),al=arm(s,p,-1,n,u);
  let legs='';
  for(const m of [-1,1]){
@@ -4558,7 +4565,7 @@ function walkingArm(near,q,run,short){
  const a=run?(near?39:-21)+45*t:(near?24:-12)+amp*27*t,b=run?(near?-58:-97)+(near?49:39)*cos((q-.059)*tau):(near?2:-43)+amp*(near?17:20)*cos((q-.059)*tau);
  const ex=x-162*BRA.brazo/167*sin(a*rad),ey=y+162*BRA.brazo/167*cos(a*rad),wx=ex-182*BRA.antebrazo/185*sin(b*rad),wy=ey+182*BRA.antebrazo/185*cos(b*rad);
  const limb=T(x,y,R(a,M(m,1,upper)))+T(ex,ey,R(b,M(m,1,fore))+joint(0,0,40))+
-  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?fist():rest(),m))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
+  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?articulada({fist:1}):R(180,articulada({relaxed:1})),m))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
  return near?limb:shadowed(limb);
 }
 function stride(num,u,p){
@@ -4594,7 +4601,7 @@ function shop(num,u,p){
   const touchV=pulse(u,.16,.23,.27,.36)+pulse(u,.46,.5,.53,.58)+pulse(u,.6,.64,.66,.74);
   // La pantalla mira a Fixie. La punta pasa detrás del borde visible.
   const wx=tx-325+62*touchV,wy=ty+37+20*sw;
-  r=reach(1,wx,wy,83+5*sw, M(.85,.9,point(.32)),{bend:-1});
+  r=reach(1,wx,wy,83+5*sw, M(.85,.9,articulada({point:.83,up:.17})),{bend:-1});
   behind=r[2];r[2]='';
   l=reach(-1,tx+210,ty+58, -83+rot,grasp());
   prop=T(tx,ty,R(rot,bodyTablet));
@@ -4603,12 +4610,12 @@ function shop(num,u,p){
  }else if(num===33){
   y=117+84*v+11*q;x=-44+24*sw;p.body=8+6*v;p.turn=.38+.44*v;
   p.nod=.68+.3*v;p.head=6+4*sw;p.gaze_y=.76;p.gaze_x=1.45*q;
-  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,dorsalPoint(.22)));
+  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,articulada({down:.8,fist:.2})));
   l=reach(-1,232,4+12*q,-135,grasp());
  }else if(num===34||num===35){
   const tired=num===34,m=tired?-1:1;
   y=12+12*v+4*q;
-  const h=pulse(u,.05,.315,.66,.954),rub=sin(12*PI*u)*h;
+  const h=pulse(u,.04,.37,.625,.975),rub=sin(12*PI*u)*h;
   p.body=m*(-2.4*v);p.nod=(tired?.74:.19)*v;p.turn=m*.18*v;
   p.head=(tired?8:-8)*v+1.2*q;
   e=v>.5?(tired?'E10':'E05'):'E01';
@@ -4616,7 +4623,7 @@ function shop(num,u,p){
   const ang=mix(11,180+(tired?47:24)+rub*6,h);
   const ax=-(323+136*sin(h*PI)-h*(tired?175:117)+rub*18)*m;
   const ay=110-(tired?643:601)*h+rub*11;
-  const hand=h<.13?R(180,rest()):h<.53?half(true):touch();
+  const hand=articulada({relaxed:1-h,touch:h});
   const lifted=reach(m,ax,ay,m*(ang-180),hand,{bend:1,sy:BRA.hombroY-22*h});
   if(tired)l=lifted;else r=lifted;
   if(!tired){behind=r[2];r[2]=''}
@@ -4983,9 +4990,31 @@ function preparar(c){
   if(ctrl.ojos==='base')ctrl.ojos=null;
   return ctrl;
  }
+ // Durante la llegada a cada clave interpolamos parámetros de los dedos.
+ // Un gesto conserva la vista elegida en su clave aunque se mueva el brazo.
+ const manosLibres=job?[]:['R','L'].map(lado=>{
+  const {keys}=pistas.find(p=>p.key==='mano'+lado);
+  return {lado,keys:keys.map(([t,g])=>{
+   const p=estado(t),a=p['hombro'+lado]+p['codo'+lado]+p['muneca'+lado];
+   const arriba=a>65;
+   return [t,g==='point'&&!arriba?'down':g==='fist'&&arriba?'up':g];
+  })};
+ });
+ function dedos(keys,t){
+  let i=0;
+  while(i+1<keys.length&&keys[i+1][0]<=t)i++;
+  const [inicio,de]=keys[i];
+  if(!keys[i+1])return {[de]:1};
+  const [fin,a]=keys[i+1];
+  if(de===a||[de,a].some(g=>['driver','wrench'].includes(g)))return {[de]:1};
+  const dur=Math.min(.55/c.segundos,(fin-inicio)*.85);
+  const r=Math.max(0,1-(fin-t)/dur),v=r*r*(3-2*r);
+  return {[de]:1-v,[a]:v};
+ }
  function svg(t,ancho=1080){
   if(!Number.isInteger(ancho)||ancho<64||ancho>4320||ancho%4)error('Ancho múltiplo de 4, entre 64 y 4320');
   const ctrl=estado(t);
+  for(const {lado,keys} of manosLibres)ctrl['dedos'+lado]=dedos(keys,t);
   return draw(job,t,ancho,ctrl);
  }
  function cuadro(i,ancho=1080){
@@ -5007,17 +5036,1367 @@ function alcanzar(lado,x,y,angulo,rama=-1){
 }
 module.exports={rig,catalogo,preparar,preset,alcanzar,globales,libre,validar};
 
+},
+"corto/escena.cjs":function(module,require){
+'use strict';
+// Todo el decorado se dibuja en el mismo viewBox SVG que el personaje.
+const tinta='#142C3A',hueso='#FFFAEF',naranja='#FF8B15',azul='#75D4E7';
+const sat=x=>Math.min(1,Math.max(0,x)),suave=x=>sat(x)**2*(3-2*sat(x));
+const tramo=(s,a,b)=>suave((s-a)/(b-a));
+const grupo=(x,y,k,art)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+art+'</g>';
+const trazo=(d,c=tinta,w=10)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+const caja=(x,y,w,h,r,c,sw=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+tinta+'" stroke-width="'+sw+'"/>';
+const punto=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+function destellos(s,t,x,y,r,n=7){
+ const q=sat((s-t)/.66);
+ if(!q||q===1)return '';
+ let out='';
+ for(let i=0;i<n;i++){
+  const a=(i*360/n)+16,l=suave(q)*r;
+  out+='<g transform="rotate('+a+')">'+trazo('M0 '+(-l-r*.45)+'v'+(-r*.48*Math.sin(Math.PI*q)),i%2?naranja:hueso,14*(1-q)+4)+'</g>';
+ }
+ return grupo(x,y,1,out);
+}
+function equipo(s){
+ if(s<3.86||s>20.62)return '';
+ const aparece=tramo(s,3.86,4.26)*(1-tramo(s,20.18,20.62));
+ const toque=13.28,exito=17.85, pulso=tramo(s,toque-.085,toque)*(1-tramo(s,toque,toque+.18));
+ const progreso=tramo(s,toque,exito);
+ const rebote=1+.07*Math.sin(19*(s-4.26))*tramo(s,4.26,4.35)*(1-tramo(s,4.35,4.66));
+ const flotacion=8*Math.sin((s-4)*3)*(1-tramo(s,11,12));
+ let icono='';
+ if(s<toque){
+  const k=1+.09*Math.sin(6*s);
+  icono=grupo(0,0,k,'<path d="M-9 -47Q0 -63 9 -47L58 33Q65 49 48 49H-48Q-65 49 -58 33Z" fill="'+naranja+'"/>'+trazo('M0 -19V9',tinta,14)+punto(0,29,7,tinta));
+ }else if(s<exito){
+  icono=caja(-84,-14,168,28,14,'#395268')+caja(-84,-14,Math.max(6,168*progreso),28,14,azul);
+  for(let j=-1;j<=1;j++)icono+=punto(j*23,-39,5+3*Math.sin(9*s-j*1.9),hueso);
+ }else{
+  const k=tramo(s,exito,exito+.28);
+  icono=grupo(0,0,k,punto(0,0,49,azul)+trazo('M-24 0L-6 18L26 -20',tinta,13));
+ }
+ const portatil=caja(-128,-91,256,187,22,hueso,11)+caja(-111,-70,222,145,11,tinta)+
+  punto(0,-80,4,tinta)+icono+caja(-150,88,300,27,13,hueso,11)+trazo('M-26 97H26',tinta,7);
+ const click=tramo(s,11.54,12.12)*(1-tramo(s,13.34,13.68));
+ const boton=click?grupo(-95,175+70*click,click*(1-.2*pulso),punto(0,0,55,tinta)+punto(0,0,44,naranja)+
+  trazo('M0 -24V-4',tinta,8)+trazo('M-14 -13A22 22 0 1 0 14 -13',tinta,8)):'';
+ const cable=click?trazo('M-37 115 V144 Q-37 164 -57 164 H-75 Q-95 164 -95 184 V'+(184+59*click),tinta,10):'';
+ return grupo(-500,-542+flotacion,aparece,grupo(0,0,rebote,portatil)+cable+boton)+
+  destellos(s,toque,-595,-297,75,6)+destellos(s,exito,-500,-542,138,7);
+}
+module.exports=function escena(svg,s){
+ const piso='<ellipse cx="-10" cy="631" rx="371" ry="34" fill="#89ACBE"/>';
+ const fondo=caja(-710,-924,1420,1776,0,'#B6D4E0')+piso+equipo(s);
+ const fx=destellos(s,23.93,-470,-515,98)+destellos(s,24.09,412,-522,98);
+ const inicio=svg.indexOf('>')+1;
+ return svg.slice(0,inicio)+fondo+svg.slice(inicio,-6)+fx+'</svg>';
+};
+
+},
+"corto/taller.json":function(module,require){
+module.exports={
+  "version": 2,
+  "nombre": "Fixie · Alerta en el taller",
+  "base": "libre",
+  "segundos": 30,
+  "bucle": true,
+  "claves": [
+    {
+      "t": 0,
+      "escala": 0.93,
+      "y": 35,
+      "hombroL": 26,
+      "codoL": -16,
+      "munecaL": 0,
+      "elevarL": 0,
+      "manoL": "relaxed",
+      "hombroR": 26,
+      "codoR": -16,
+      "munecaR": 0,
+      "elevarR": 0,
+      "manoR": "relaxed",
+      "peso": 0,
+      "flexion": 8,
+      "torso": 0,
+      "cabeza": 0,
+      "giro": 0,
+      "asentir": 0,
+      "miradaX": 0,
+      "miradaY": 0,
+      "ojos": "base"
+    },
+    {
+      "t": 0.013333333333333334,
+      "cabeza": 3,
+      "giro": 0,
+      "asentir": 0.45,
+      "miradaX": 0,
+      "miradaY": 0.3,
+      "hombroL": 34,
+      "codoL": -21,
+      "munecaL": -6,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.013433333333333334,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.014,
+      "peso": 13,
+      "flexion": 28,
+      "torso": 2
+    },
+    {
+      "t": 0.016,
+      "hombroR": 30,
+      "codoR": -18,
+      "munecaR": 2,
+      "elevarR": 0
+    },
+    {
+      "t": 0.01633333333333333,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.019799999999999998,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.037000000000000005,
+      "cabeza": -6,
+      "giro": 0.16,
+      "asentir": -0.24,
+      "miradaX": 0.12,
+      "miradaY": -0.32,
+      "ojos": "E03"
+    },
+    {
+      "t": 0.04,
+      "hombroR": 23,
+      "codoR": -19,
+      "munecaR": 1,
+      "elevarR": 0
+    },
+    {
+      "t": 0.042,
+      "peso": -24,
+      "flexion": 10,
+      "torso": -3
+    },
+    {
+      "t": 0.042333333333333334,
+      "hombroL": 48,
+      "codoL": 106,
+      "munecaL": 17,
+      "elevarL": 13,
+      "manoL": "open"
+    },
+    {
+      "t": 0.052000000000000005,
+      "hombroL": 47,
+      "codoL": 106,
+      "munecaL": 38,
+      "elevarL": 10
+    },
+    {
+      "t": 0.06166666666666667,
+      "hombroL": 49,
+      "codoL": 106,
+      "munecaL": 5,
+      "elevarL": 13
+    },
+    {
+      "t": 0.07,
+      "cabeza": -2,
+      "giro": 0.15,
+      "asentir": 0.18,
+      "miradaX": 0.22,
+      "miradaY": 0
+    },
+    {
+      "t": 0.07133333333333333,
+      "hombroL": 47,
+      "codoL": 106,
+      "munecaL": 39,
+      "elevarL": 10
+    },
+    {
+      "t": 0.07266666666666667,
+      "peso": -19,
+      "flexion": 19,
+      "torso": -1
+    },
+    {
+      "t": 0.08099999999999999,
+      "hombroL": 49,
+      "codoL": 106,
+      "munecaL": 6,
+      "elevarL": 13
+    },
+    {
+      "t": 0.09066666666666666,
+      "hombroL": 47,
+      "codoL": 106,
+      "munecaL": 36,
+      "elevarL": 10
+    },
+    {
+      "t": 0.10033333333333333,
+      "hombroL": 49,
+      "codoL": 106,
+      "munecaL": 16,
+      "elevarL": 13
+    },
+    {
+      "t": 0.10166666666666666,
+      "peso": -27,
+      "flexion": 10,
+      "torso": -3,
+      "cabeza": -6,
+      "giro": 0.09,
+      "asentir": -0.23,
+      "miradaX": 0.2,
+      "miradaY": -0.2
+    },
+    {
+      "t": 0.11800000000000001,
+      "hombroL": 40,
+      "codoL": 39,
+      "munecaL": 4,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.12043333333333334,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.12233333333333334,
+      "cabeza": 1,
+      "giro": 0,
+      "asentir": 0.32,
+      "miradaX": 0,
+      "miradaY": 0.1,
+      "ojos": "base"
+    },
+    {
+      "t": 0.12333333333333334,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.1268,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.12833333333333333,
+      "hombroL": 33,
+      "codoL": 3,
+      "munecaL": 2,
+      "elevarL": 0,
+      "manoL": "relaxed"
+    },
+    {
+      "t": 0.13033333333333333,
+      "hombroR": 32,
+      "codoR": -19,
+      "munecaR": -3,
+      "elevarR": 0
+    },
+    {
+      "t": 0.13133333333333333,
+      "peso": 0,
+      "flexion": 23,
+      "torso": 0
+    },
+    {
+      "t": 0.13399999999999998,
+      "cabeza": 0,
+      "giro": 0,
+      "asentir": 0,
+      "miradaX": -0.1,
+      "miradaY": 0
+    },
+    {
+      "t": 0.145,
+      "cabeza": -8,
+      "giro": -0.85,
+      "asentir": -0.6,
+      "miradaX": -1.8,
+      "miradaY": -0.96,
+      "ojos": "E04"
+    },
+    {
+      "t": 0.14633333333333332,
+      "hombroR": 36,
+      "codoR": -11,
+      "munecaR": 3,
+      "elevarR": 12,
+      "manoR": "half"
+    },
+    {
+      "t": 0.14666666666666667,
+      "peso": 30,
+      "flexion": 13,
+      "torso": 4
+    },
+    {
+      "t": 0.14833333333333334,
+      "hombroL": 39,
+      "codoL": -4,
+      "munecaL": 2,
+      "elevarL": 12,
+      "manoL": "half"
+    },
+    {
+      "t": 0.16633333333333333,
+      "cabeza": -5,
+      "giro": -0.7,
+      "asentir": -0.21,
+      "miradaX": -1.5,
+      "miradaY": -0.55,
+      "ojos": "E02"
+    },
+    {
+      "t": 0.168,
+      "pieXR": 0,
+      "subirPieR": 0,
+      "puntaR": 0
+    },
+    {
+      "t": 0.16833333333333333,
+      "peso": 48,
+      "flexion": 32,
+      "torso": 2
+    },
+    {
+      "t": 0.18000000000000002,
+      "pieXR": -17,
+      "subirPieR": 65,
+      "puntaR": -8
+    },
+    {
+      "t": 0.18066666666666667,
+      "peso": 21,
+      "flexion": 18,
+      "torso": -1
+    },
+    {
+      "t": 0.19076666666666667,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.19333333333333333,
+      "pieXR": -59,
+      "subirPieR": 0,
+      "puntaR": 0
+    },
+    {
+      "t": 0.19366666666666665,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.196,
+      "hombroR": 23,
+      "codoR": 5,
+      "munecaR": -8,
+      "elevarR": 0,
+      "manoR": "relaxed",
+      "hombroL": 31,
+      "codoL": -29,
+      "munecaL": 4,
+      "elevarL": 0,
+      "manoL": "relaxed"
+    },
+    {
+      "t": 0.19633333333333333,
+      "peso": -54,
+      "flexion": 36,
+      "torso": -4
+    },
+    {
+      "t": 0.19713333333333333,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.21133333333333332,
+      "cabeza": 9,
+      "giro": -0.76,
+      "asentir": -0.17,
+      "miradaX": -1.63,
+      "miradaY": -0.67
+    },
+    {
+      "t": 0.21466666666666667,
+      "peso": -76,
+      "flexion": 21,
+      "torso": -5
+    },
+    {
+      "t": 0.23866666666666667,
+      "cabeza": -6,
+      "giro": -0.85,
+      "asentir": 0.18,
+      "miradaX": -1.68,
+      "miradaY": -0.35,
+      "ojos": "E07"
+    },
+    {
+      "t": 0.24800000000000003,
+      "peso": -69,
+      "flexion": 29,
+      "torso": -3
+    },
+    {
+      "t": 0.24933333333333335,
+      "hombroR": 23,
+      "codoR": -15,
+      "munecaR": -2,
+      "elevarR": 0
+    },
+    {
+      "t": 0.25166666666666665,
+      "hombroL": 36,
+      "codoL": -35,
+      "munecaL": -6,
+      "elevarL": 0
+    },
+    {
+      "t": 0.2611,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.264,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.26746666666666663,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.27899999999999997,
+      "cabeza": 6,
+      "giro": -0.38,
+      "asentir": 0.26,
+      "miradaX": -1,
+      "miradaY": -0.54,
+      "ojos": "E05"
+    },
+    {
+      "t": 0.28,
+      "hombroL": 47,
+      "codoL": -103,
+      "munecaL": -12,
+      "elevarL": 0,
+      "manoL": "fist"
+    },
+    {
+      "t": 0.2806666666666667,
+      "hombroR": -32,
+      "codoR": -153,
+      "munecaR": 57,
+      "elevarR": 7,
+      "manoR": "think"
+    },
+    {
+      "t": 0.28200000000000003,
+      "peso": -29,
+      "flexion": 13,
+      "torso": -1
+    },
+    {
+      "t": 0.304,
+      "cabeza": 8,
+      "giro": -0.21,
+      "asentir": -0.27,
+      "miradaX": 0.47,
+      "miradaY": -1
+    },
+    {
+      "t": 0.30533333333333335,
+      "hombroR": -31,
+      "codoR": -151,
+      "munecaR": 55,
+      "elevarR": 10
+    },
+    {
+      "t": 0.317,
+      "peso": -23,
+      "flexion": 18,
+      "torso": 1
+    },
+    {
+      "t": 0.32766666666666666,
+      "hombroL": 47,
+      "codoL": -103,
+      "munecaL": -12,
+      "elevarL": 0
+    },
+    {
+      "t": 0.331,
+      "cabeza": -4,
+      "giro": -0.64,
+      "asentir": -0.13,
+      "miradaX": -1.5,
+      "miradaY": -0.53
+    },
+    {
+      "t": 0.33566666666666667,
+      "hombroR": -32,
+      "codoR": -153,
+      "munecaR": 57,
+      "elevarR": 5
+    },
+    {
+      "t": 0.348,
+      "cabeza": -5,
+      "giro": -0.57,
+      "asentir": 0.31,
+      "miradaX": -1.4,
+      "miradaY": -0.3
+    },
+    {
+      "t": 0.3491,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.35033333333333333,
+      "hombroL": 39,
+      "codoL": -52,
+      "munecaL": -3,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.35200000000000004,
+      "peso": -17,
+      "flexion": 38,
+      "torso": 3,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.353,
+      "hombroR": 8,
+      "codoR": -96,
+      "munecaR": 34,
+      "elevarR": 0,
+      "manoR": "half"
+    },
+    {
+      "t": 0.35546666666666665,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.3623333333333333,
+      "hombroL": 39,
+      "codoL": -52,
+      "munecaL": -3,
+      "elevarL": 0
+    },
+    {
+      "t": 0.37066666666666664,
+      "cabeza": -4,
+      "giro": -0.3,
+      "asentir": -0.42,
+      "miradaX": -0.87,
+      "miradaY": -0.63,
+      "ojos": "E04"
+    },
+    {
+      "t": 0.37266666666666665,
+      "hombroR": 30,
+      "codoR": -15,
+      "munecaR": 0,
+      "elevarR": 0,
+      "manoR": "half"
+    },
+    {
+      "t": 0.377,
+      "peso": -33,
+      "flexion": 17,
+      "torso": -2
+    },
+    {
+      "t": 0.38833333333333336,
+      "hombroL": 44,
+      "codoL": -101,
+      "munecaL": -11,
+      "elevarL": 0,
+      "manoL": "fist"
+    },
+    {
+      "t": 0.40099999999999997,
+      "hombroR": 48,
+      "codoR": 107,
+      "munecaR": 13,
+      "elevarR": 12,
+      "manoR": "point"
+    },
+    {
+      "t": 0.4013333333333333,
+      "cabeza": -3,
+      "giro": -0.55,
+      "asentir": -0.47,
+      "miradaX": -1.46,
+      "miradaY": -0.9,
+      "ojos": "E09"
+    },
+    {
+      "t": 0.40166666666666667,
+      "peso": -38,
+      "flexion": 8,
+      "torso": -2
+    },
+    {
+      "t": 0.42133333333333334,
+      "hombroR": 45,
+      "codoR": 105,
+      "munecaR": 8,
+      "elevarR": 7,
+      "cabeza": -6,
+      "giro": -0.8,
+      "asentir": -0.25,
+      "miradaX": -1.54,
+      "miradaY": -0.89,
+      "ojos": "E06"
+    },
+    {
+      "t": 0.4233333333333333,
+      "peso": -40,
+      "flexion": 22,
+      "torso": -2
+    },
+    {
+      "t": 0.44266666666666665,
+      "hombroR": 40,
+      "codoR": 92,
+      "munecaR": 4,
+      "elevarR": 10,
+      "peso": -54,
+      "flexion": 11,
+      "torso": -3
+    },
+    {
+      "t": 0.44476666666666664,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.44766666666666666,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.4511333333333333,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.45266666666666666,
+      "hombroR": 42,
+      "codoR": 99,
+      "munecaR": 5,
+      "elevarR": 8
+    },
+    {
+      "t": 0.45399999999999996,
+      "hombroL": 42,
+      "codoL": -94,
+      "munecaL": -10,
+      "elevarL": 0
+    },
+    {
+      "t": 0.45433333333333337,
+      "cabeza": -5,
+      "giro": -0.69,
+      "asentir": 0.13,
+      "miradaX": -1.65,
+      "miradaY": -0.55
+    },
+    {
+      "t": 0.4553333333333333,
+      "peso": -38,
+      "flexion": 22,
+      "torso": -1
+    },
+    {
+      "t": 0.4653333333333334,
+      "hombroR": 30,
+      "codoR": 49,
+      "munecaR": 3,
+      "elevarR": 0,
+      "manoR": "half"
+    },
+    {
+      "t": 0.48466666666666663,
+      "hombroR": 26,
+      "codoR": -12,
+      "munecaR": 2,
+      "elevarR": 0,
+      "manoR": "relaxed"
+    },
+    {
+      "t": 0.4856666666666667,
+      "cabeza": 3,
+      "giro": -0.56,
+      "asentir": -0.35,
+      "miradaX": -1.34,
+      "miradaY": -0.93
+    },
+    {
+      "t": 0.487,
+      "hombroL": 27,
+      "codoL": -26,
+      "munecaL": -1,
+      "elevarL": 0,
+      "manoL": "relaxed"
+    },
+    {
+      "t": 0.48933333333333334,
+      "peso": -19,
+      "flexion": 12,
+      "torso": 1
+    },
+    {
+      "t": 0.5193333333333333,
+      "cabeza": -5,
+      "giro": -0.75,
+      "asentir": -0.08,
+      "miradaX": -1.63,
+      "miradaY": -0.68,
+      "ojos": "E02"
+    },
+    {
+      "t": 0.5221,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.5233333333333333,
+      "hombroR": 28,
+      "codoR": -18,
+      "munecaR": -7,
+      "elevarR": 0
+    },
+    {
+      "t": 0.5246666666666667,
+      "peso": -33,
+      "flexion": 20,
+      "torso": -2,
+      "hombroL": 32,
+      "codoL": -19,
+      "munecaL": -2,
+      "elevarL": 0
+    },
+    {
+      "t": 0.525,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.5284666666666666,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.5546666666666666,
+      "cabeza": 4,
+      "giro": -0.61,
+      "asentir": -0.29,
+      "miradaX": -1.47,
+      "miradaY": -1
+    },
+    {
+      "t": 0.5616666666666668,
+      "peso": -22,
+      "flexion": 11,
+      "torso": 0
+    },
+    {
+      "t": 0.583,
+      "cabeza": -4,
+      "giro": -0.69,
+      "asentir": 0.12,
+      "miradaX": -1.57,
+      "miradaY": -0.71,
+      "ojos": "E07"
+    },
+    {
+      "t": 0.586,
+      "hombroR": 25,
+      "codoR": -16,
+      "munecaR": 0,
+      "elevarR": 0,
+      "hombroL": 27,
+      "codoL": -20,
+      "munecaL": 0,
+      "elevarL": 0
+    },
+    {
+      "t": 0.5863333333333334,
+      "peso": -38,
+      "flexion": 26,
+      "torso": -3
+    },
+    {
+      "t": 0.5877666666666667,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.5906666666666667,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.5941333333333333,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.6016666666666667,
+      "cabeza": -7,
+      "giro": -0.64,
+      "asentir": -0.52,
+      "miradaX": -1.51,
+      "miradaY": -0.97,
+      "ojos": "E04"
+    },
+    {
+      "t": 0.6043333333333333,
+      "peso": -12,
+      "flexion": 10,
+      "torso": 2
+    },
+    {
+      "t": 0.6056666666666667,
+      "hombroL": 38,
+      "codoL": -7,
+      "munecaL": 0,
+      "elevarL": 10,
+      "manoL": "half"
+    },
+    {
+      "t": 0.606,
+      "hombroR": 36,
+      "codoR": 6,
+      "munecaR": -3,
+      "elevarR": 11,
+      "manoR": "half"
+    },
+    {
+      "t": 0.6276666666666666,
+      "cabeza": 4,
+      "giro": -0.05,
+      "asentir": 0.09,
+      "miradaX": -0.28,
+      "miradaY": 0,
+      "ojos": "E03"
+    },
+    {
+      "t": 0.6313333333333334,
+      "hombroR": 19,
+      "codoR": 83,
+      "munecaR": 3,
+      "elevarR": 7,
+      "manoR": "offer"
+    },
+    {
+      "t": 0.6316666666666666,
+      "hombroL": 27,
+      "codoL": -21,
+      "munecaL": 0,
+      "elevarL": 0,
+      "manoL": "relaxed",
+      "peso": -19,
+      "flexion": 17,
+      "torso": 1
+    },
+    {
+      "t": 0.6476666666666666,
+      "cabeza": 1,
+      "giro": 0.05,
+      "asentir": 0.48,
+      "miradaX": 0,
+      "miradaY": 0.13
+    },
+    {
+      "t": 0.6601,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.6603333333333333,
+      "cabeza": -3,
+      "giro": 0,
+      "asentir": -0.12,
+      "miradaX": 0,
+      "miradaY": -0.14,
+      "ojos": "E09"
+    },
+    {
+      "t": 0.6616666666666667,
+      "hombroR": 21,
+      "codoR": 85,
+      "munecaR": 4,
+      "elevarR": 10
+    },
+    {
+      "t": 0.6626666666666666,
+      "peso": -28,
+      "flexion": 10,
+      "torso": -2
+    },
+    {
+      "t": 0.663,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.6664666666666667,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.685,
+      "hombroR": 32,
+      "codoR": 56,
+      "munecaR": 14,
+      "elevarR": 0,
+      "manoR": "half"
+    },
+    {
+      "t": 0.6853333333333332,
+      "peso": -26,
+      "flexion": 33,
+      "torso": 1
+    },
+    {
+      "t": 0.6859999999999999,
+      "hombroL": 31,
+      "codoL": -7,
+      "munecaL": 2,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.7113333333333334,
+      "hombroR": 38,
+      "codoR": 105,
+      "munecaR": 36,
+      "elevarR": 9,
+      "manoR": "thumb"
+    },
+    {
+      "t": 0.7136666666666667,
+      "cabeza": -4,
+      "giro": 0,
+      "asentir": -0.14,
+      "miradaX": 0,
+      "miradaY": -0.14,
+      "ojos": "E03"
+    },
+    {
+      "t": 0.7170000000000001,
+      "peso": -25,
+      "flexion": 10,
+      "torso": -2
+    },
+    {
+      "t": 0.7186666666666667,
+      "hombroL": 38,
+      "codoL": 105,
+      "munecaL": 36,
+      "elevarL": 9,
+      "manoL": "thumb"
+    },
+    {
+      "t": 0.7283333333333334,
+      "peso": -22,
+      "flexion": 22,
+      "torso": 0,
+      "cabeza": 1,
+      "giro": 0,
+      "asentir": 0.54,
+      "miradaX": 0,
+      "miradaY": 0.22
+    },
+    {
+      "t": 0.741,
+      "peso": -28,
+      "flexion": 12,
+      "torso": -1
+    },
+    {
+      "t": 0.7416666666666667,
+      "cabeza": -4,
+      "giro": 0,
+      "asentir": -0.26,
+      "miradaX": 0,
+      "miradaY": 0
+    },
+    {
+      "t": 0.7516666666666667,
+      "hombroR": 38,
+      "codoR": 105,
+      "munecaR": 36,
+      "elevarR": 7,
+      "hombroL": 38,
+      "codoL": 105,
+      "munecaL": 36,
+      "elevarL": 7
+    },
+    {
+      "t": 0.775,
+      "hombroR": 43,
+      "codoR": 14,
+      "munecaR": -3,
+      "elevarR": 0,
+      "manoR": "half"
+    },
+    {
+      "t": 0.7766666666666667,
+      "hombroL": 43,
+      "codoL": 14,
+      "munecaL": -3,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.7767666666666667,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.779,
+      "cabeza": 0,
+      "giro": 0,
+      "asentir": 0.66,
+      "miradaX": 0,
+      "miradaY": 0.24,
+      "ojos": "E01"
+    },
+    {
+      "t": 0.7793333333333333,
+      "peso": -49,
+      "flexion": 43,
+      "torso": 0
+    },
+    {
+      "t": 0.7796666666666667,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.7831333333333333,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.8026666666666666,
+      "hombroR": 59,
+      "codoR": 98,
+      "munecaR": 4,
+      "elevarR": 17,
+      "manoR": "open"
+    },
+    {
+      "t": 0.8036666666666666,
+      "cabeza": -3,
+      "giro": 0,
+      "asentir": -0.58,
+      "miradaX": 0,
+      "miradaY": -0.65,
+      "ojos": "E03"
+    },
+    {
+      "t": 0.804,
+      "peso": -36,
+      "flexion": 8,
+      "torso": -1
+    },
+    {
+      "t": 0.8046666666666666,
+      "hombroL": 59,
+      "codoL": 98,
+      "munecaL": 4,
+      "elevarL": 17,
+      "manoL": "open"
+    },
+    {
+      "t": 0.8203333333333334,
+      "peso": -25,
+      "flexion": 17,
+      "torso": 1
+    },
+    {
+      "t": 0.824,
+      "hombroR": 57,
+      "codoR": 94,
+      "munecaR": 6,
+      "elevarR": 9
+    },
+    {
+      "t": 0.8246666666666667,
+      "hombroL": 57,
+      "codoL": 94,
+      "munecaL": 6,
+      "elevarL": 9
+    },
+    {
+      "t": 0.8363333333333334,
+      "peso": 25,
+      "flexion": 29,
+      "torso": 3,
+      "pieXR": -59,
+      "subirPieR": 0,
+      "puntaR": 0
+    },
+    {
+      "t": 0.8463333333333334,
+      "hombroR": 33,
+      "codoR": 36,
+      "munecaR": 2,
+      "elevarR": 0,
+      "manoR": "half"
+    },
+    {
+      "t": 0.8466666666666666,
+      "hombroL": 33,
+      "codoL": 38,
+      "munecaL": 2,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.8486666666666667,
+      "pieXR": -41,
+      "subirPieR": 61,
+      "puntaR": 6
+    },
+    {
+      "t": 0.852,
+      "cabeza": 2,
+      "giro": 0,
+      "asentir": 0.24,
+      "miradaX": 0,
+      "miradaY": 0.24,
+      "ojos": "E08"
+    },
+    {
+      "t": 0.8573333333333333,
+      "hombroR": 26,
+      "codoR": -15,
+      "munecaR": 1,
+      "elevarR": 0,
+      "manoR": "relaxed",
+      "hombroL": 26,
+      "codoL": -15,
+      "munecaL": 1,
+      "elevarL": 0,
+      "manoL": "relaxed"
+    },
+    {
+      "t": 0.8584333333333334,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.8613333333333333,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.8616666666666667,
+      "pieXR": 0,
+      "subirPieR": 0,
+      "puntaR": 0
+    },
+    {
+      "t": 0.8640000000000001,
+      "peso": 1,
+      "flexion": 25,
+      "torso": 0
+    },
+    {
+      "t": 0.8648,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.8856666666666667,
+      "cabeza": -3,
+      "giro": 0,
+      "asentir": -0.07,
+      "miradaX": 0,
+      "miradaY": 0,
+      "ojos": "E03"
+    },
+    {
+      "t": 0.8873333333333334,
+      "hombroR": 10,
+      "codoR": -127,
+      "munecaR": 16,
+      "elevarR": 8,
+      "manoR": "touch"
+    },
+    {
+      "t": 0.8896666666666667,
+      "peso": -10,
+      "flexion": 18,
+      "torso": -2
+    },
+    {
+      "t": 0.9026666666666666,
+      "cabeza": 2,
+      "giro": 0,
+      "asentir": 1,
+      "miradaX": 0,
+      "miradaY": 0.54,
+      "ojos": "E12"
+    },
+    {
+      "t": 0.9033333333333334,
+      "peso": 3,
+      "flexion": 48,
+      "torso": 2
+    },
+    {
+      "t": 0.906,
+      "hombroL": 30,
+      "codoL": -13,
+      "munecaL": 0,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.9066666666666666,
+      "hombroR": 10,
+      "codoR": -127,
+      "munecaR": 16,
+      "elevarR": 8
+    },
+    {
+      "t": 0.9196666666666666,
+      "cabeza": -4,
+      "giro": 0,
+      "asentir": -0.18,
+      "miradaX": 0,
+      "miradaY": -0.13,
+      "ojos": "E03"
+    },
+    {
+      "t": 0.9209999999999999,
+      "peso": -14,
+      "flexion": 12,
+      "torso": -2
+    },
+    {
+      "t": 0.935,
+      "hombroL": 46,
+      "codoL": 109,
+      "munecaL": 24,
+      "elevarL": 13,
+      "manoL": "open"
+    },
+    {
+      "t": 0.9386666666666666,
+      "hombroR": 26,
+      "codoR": -16,
+      "munecaR": 0,
+      "elevarR": 0,
+      "manoR": "relaxed"
+    },
+    {
+      "t": 0.9446666666666667,
+      "hombroL": 46,
+      "codoL": 109,
+      "munecaL": 4,
+      "elevarL": 9
+    },
+    {
+      "t": 0.955,
+      "hombroL": 46,
+      "codoL": 109,
+      "munecaL": 39,
+      "elevarL": 13
+    },
+    {
+      "t": 0.9600000000000001,
+      "peso": -18,
+      "flexion": 17,
+      "torso": -2
+    },
+    {
+      "t": 0.961,
+      "cabeza": -5,
+      "giro": 0.05,
+      "asentir": 0.16,
+      "miradaX": 0,
+      "miradaY": 0,
+      "ojos": "E11"
+    },
+    {
+      "t": 0.9646666666666667,
+      "hombroL": 46,
+      "codoL": 109,
+      "munecaL": 11,
+      "elevarL": 8
+    },
+    {
+      "t": 0.9727666666666667,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.9756666666666667,
+      "parpadeo": 1
+    },
+    {
+      "t": 0.9783333333333334,
+      "cabeza": 0,
+      "giro": 0,
+      "asentir": 0.19,
+      "miradaX": 0,
+      "miradaY": 0,
+      "ojos": "base"
+    },
+    {
+      "t": 0.9791333333333333,
+      "parpadeo": 0
+    },
+    {
+      "t": 0.9853333333333333,
+      "hombroL": 31,
+      "codoL": 24,
+      "munecaL": 2,
+      "elevarL": 0,
+      "manoL": "half"
+    },
+    {
+      "t": 0.9890000000000001,
+      "peso": 4,
+      "flexion": 21,
+      "torso": 1
+    },
+    {
+      "t": 0.9943333333333333,
+      "hombroL": 26,
+      "codoL": -16,
+      "munecaL": 0,
+      "elevarL": 0,
+      "manoL": "relaxed"
+    },
+    {
+      "t": 1,
+      "peso": 0,
+      "flexion": 8,
+      "torso": 0,
+      "cabeza": 0,
+      "giro": 0,
+      "asentir": 0,
+      "miradaX": 0,
+      "miradaY": 0,
+      "ojos": "base"
+    }
+  ]
+}
+
 }},cache={};function require(id){if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](m,require)}return cache[id].exports}const F=require("maestro.cjs"),examples=[{"version":2,"base":"P04","nombre":"Mirá arriba","segundos":2.8,"bucle":false,"claves":[{"t":0,"escala":0.87,"x":-58},{"t":0.22,"ojos":"E04","miradaY":-0.5,"cabeza":-5},{"t":0.5,"ojos":"E03","cabeza":3},{"t":0.76,"ojos":"base","miradaY":0},{"t":1,"cabeza":0}]},{"version":2,"nombre":"¡Todo listo!","base":"libre","segundos":3,"bucle":true,"claves":[{"t":0},{"t":0.1,"flexion":36,"asentir":0.55,"hombroR":33,"hombroL":33,"codoR":0,"codoL":0,"parpadeo":0},{"t":0.13,"parpadeo":1,"manoR":"fist","manoL":"fist"},{"t":0.17,"parpadeo":0,"ojos":"E03","hombroR":52,"hombroL":52,"codoR":30,"codoL":30,"munecaR":0,"munecaL":0},{"t":0.3,"flexion":5,"asentir":-0.4,"hombroR":43,"hombroL":43,"codoR":109,"codoL":109,"munecaR":25,"munecaL":25,"elevarL":14,"elevarR":14,"manoR":"thumb","manoL":"thumb"},{"t":0.4,"hombroR":38,"hombroL":38,"codoR":105,"codoL":105,"munecaR":35,"munecaL":35,"elevarL":4,"elevarR":4,"asentir":0.55,"flexion":17},{"t":0.53,"cabeza":-5,"asentir":-0.21,"flexion":10,"elevarR":15,"elevarL":15},{"t":0.68,"hombroR":38,"hombroL":38,"codoR":105,"codoL":105,"munecaR":35,"munecaL":35,"elevarR":7,"elevarL":7},{"t":0.74,"manoR":"fist","manoL":"fist","ojos":"base","parpadeo":0},{"t":0.79,"hombroR":52,"hombroL":52,"codoR":30,"codoL":30,"munecaR":0,"munecaL":0,"parpadeo":1},{"t":0.83,"parpadeo":0,"cabeza":0,"asentir":0,"flexion":19},{"t":0.88,"manoR":"relaxed","manoL":"relaxed"},{"t":1,"hombroR":26,"hombroL":26,"codoR":-16,"codoL":-16,"flexion":8,"elevarL":0,"elevarR":0}]},{"version":2,"base":"libre","nombre":"Busca la falla","segundos":3.6,"bucle":true,"claves":[{"t":0},{"t":0.14,"miradaX":-1.5,"giro":-0.32,"ojos":"E06","flexion":18,"peso":-16},{"t":0.28,"miradaX":-1.5,"giro":-0.9,"cabeza":-8,"asentir":0.6,"torso":-5,"peso":-28,"flexion":27,"elevarR":15},{"t":0.41,"parpadeo":0,"miradaX":-0.7,"giro":-0.8},{"t":0.44,"parpadeo":1},{"t":0.48,"parpadeo":0,"miradaX":1.5,"torso":0,"peso":0,"flexion":19},{"t":0.64,"giro":1,"cabeza":6,"torso":4,"peso":30,"flexion":28,"elevarR":0,"elevarL":9},{"t":0.7,"ojos":"E04","asentir":-0.6,"flexion":13},{"t":0.78,"miradaX":1.3,"giro":1,"ojos":"E03"},{"t":0.94,"ojos":"base","peso":0,"torso":0},{"t":1,"miradaX":0,"giro":0,"cabeza":0,"asentir":0,"flexion":8,"elevarL":0}]},{"version":2,"nombre":"Levanta la bota y saluda","base":"libre","segundos":3.2,"bucle":true,"claves":[{"t":0},{"t":0.16,"peso":-58,"flexion":29,"subirPieL":0,"cabeza":-3,"manoL":"half","hombroL":43,"codoL":16},{"t":0.32,"peso":-78,"flexion":15,"subirPieL":78,"pieXL":35,"puntaL":8,"hombroL":65,"codoL":91,"munecaL":20,"manoL":"open","ojos":"E03","torso":-4},{"t":0.42,"munecaL":42},{"t":0.52,"munecaL":11},{"t":0.63,"munecaL":34,"hombroL":65,"codoL":91,"peso":-75,"subirPieL":77,"flexion":15,"torso":-4},{"t":0.76,"subirPieL":0,"pieXL":0,"puntaL":0,"peso":-48,"flexion":37,"manoL":"half","ojos":"base","hombroL":48,"codoL":23,"munecaL":0},{"t":0.86,"manoL":"relaxed","torso":0},{"t":1,"peso":0,"flexion":8,"cabeza":0,"hombroL":26,"codoL":-16}]}];
 const $=id=>document.getElementById(id),sel=$('pose'),txt=$('code'),scrub=$('scrub');
-const library=[...examples,{...F.preset('P01'),nombre:'Libre',base:'libre'},...Object.keys(F.catalogo).map(F.preset)];
-library.forEach((c,i)=>sel.add(new Option((i<examples.length?'Ejemplo':c.base==='libre'?'Nuevo':c.base)+' · '+c.nombre,i)));
+const taller=require('corto/taller.json'),escena=require('corto/escena.cjs');
+const library=[taller,...examples,{...F.preset('P01'),nombre:'Libre',base:'libre'},...Object.keys(F.catalogo).map(F.preset)];
+library.forEach((c,i)=>sel.add(new Option((i===0?'Corto':i<=examples.length?'Ejemplo':c.base==='libre'?'Nuevo':c.base)+' · '+c.nombre,i)));
 let a,source,idx=0,tick=0,running=true,prevTime=0,shade=0;
 function status(text,bad=false){$('msg').textContent=text;$('msg').className=bad?'bad':''}
 function play(on){running=on;$('play').textContent=running?'Pausar':'Reproducir'}
 function show(i){
  idx=i;
  const board=$('board'),side=$('focusHand').value;
- board.innerHTML=a.cuadro(i);
+ const art=a.cuadro(i);
+ board.innerHTML=decorado?escena(art,i/a.fps):art;
  if(side){
   const root=board.querySelector('svg'),hand=root.querySelector('[data-mano="'+side+'"]');
   // Seguimiento en coordenadas del personaje, independiente del tamaño del visor.
@@ -5039,7 +6418,14 @@ function compile(){
   return true;
  }catch(e){status('Revisá el JSON. '+e.message,true);return false}
 }
-function select(){txt.value=JSON.stringify(library[sel.selectedIndex],null,2);compile()}
+let decorado=true;
+function tallerVisible(flag){
+ decorado=flag;
+ $('scene').textContent=flag?'Taller ✓':'Taller';
+ $('scene').setAttribute('aria-pressed',String(flag));
+}
+$('scene').onclick=()=>{tallerVisible(!decorado);show(idx)};
+function select(){tallerVisible(sel.selectedIndex===0);txt.value=JSON.stringify(library[sel.selectedIndex],null,2);compile()}
 function frame(time){
  if(running&&a){
   tick+=Math.min(90,time-prevTime)*.03*Number($('speed').value);
@@ -5054,9 +6440,9 @@ $('open').onchange=async e=>{const f=e.target.files[0];if(!f)return;txt.value=aw
 $('save').onclick=()=>{try{const c=JSON.parse(txt.value),q=F.preparar(c);for(let i=0;i<q.cuadros;i++)q.cuadro(i);download('fixie.json',new Blob([JSON.stringify(c,null,2)],{type:'application/json'}))}catch(e){status(e.message,true)}};
 $('play').onclick=()=>{if(!running&&idx===a.cuadros-1)tick=0;play(!running)};
 scrub.oninput=()=>seek(+scrub.value);$('prev').onclick=()=>seek(idx-1);$('next').onclick=()=>seek(idx+1);
-$('bg').onclick=()=>{shade=(shade+1)%4;$('board').classList.toggle('grid',shade===3);$('board').style.backgroundColor=['#f7f4ed','#345169','#f08a25','#cfdae1'][shade]};
+$('bg').onclick=()=>{tallerVisible(false);show(idx);shade=(shade+1)%4;$('board').classList.toggle('grid',shade===3);$('board').style.backgroundColor=['#f7f4ed','#345169','#f08a25','#cfdae1'][shade]};
 const svg=()=>new Blob([a.cuadro(idx)],{type:'image/svg+xml;charset=utf-8'});
 $('svg').onclick=()=>download('fixie_'+idx+'.svg',svg());
 $('png').onclick=async()=>{const i=idx,img=new Image();img.src=URL.createObjectURL(svg());try{await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0);c.toBlob(b=>download('fixie_'+i+'.png',b))}finally{URL.revokeObjectURL(img.src)}};
-sel.selectedIndex=1;select();requestAnimationFrame(frame);
+sel.selectedIndex=0;select();requestAnimationFrame(frame);
 </script></html>

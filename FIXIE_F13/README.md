@@ -2,9 +2,11 @@
 
 **F13 · Robusto es el modelo elegido.** Fixie se expresa con los dos sensores del visor, la cabeza, las manos y el cuerpo. Se mantienen los hombros anchos, las pantorrillas voluminosas y las botas grandes.
 
-## Esqueleto maestro · v2.1
+## Esqueleto maestro · v2.2
 
 [Inicio y archivos](12_Esqueleto_maestro/README.md) · [Abrir estudio de animación](12_Esqueleto_maestro/ABRIR_FIXIE.html) · [Instrucciones para otra IA](12_Esqueleto_maestro/PARA_OTRA_IA.md)
+
+[Corto de 30 segundos y guía del código](12_Esqueleto_maestro/corto/GUIA.md)
 
 Para crear movimientos nuevos, descargá la carpeta **12_Esqueleto_maestro** y abrí el HTML que contiene. Incluye las 41 animaciones, la base libre y cuatro ejemplos. Para editar una toma, pegá o cargá su JSON. También podés usar el [motor en JavaScript](12_Esqueleto_maestro/MOTOR.md) y [exportar video con transparencia](12_Esqueleto_maestro/EXPORTACION.md).
 

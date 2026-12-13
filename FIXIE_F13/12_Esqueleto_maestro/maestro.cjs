@@ -75,9 +75,31 @@ function preparar(c){
   if(ctrl.ojos==='base')ctrl.ojos=null;
   return ctrl;
  }
+ // Durante la llegada a cada clave interpolamos parámetros de los dedos.
+ // Un gesto conserva la vista elegida en su clave aunque se mueva el brazo.
+ const manosLibres=job?[]:['R','L'].map(lado=>{
+  const {keys}=pistas.find(p=>p.key==='mano'+lado);
+  return {lado,keys:keys.map(([t,g])=>{
+   const p=estado(t),a=p['hombro'+lado]+p['codo'+lado]+p['muneca'+lado];
+   const arriba=a>65;
+   return [t,g==='point'&&!arriba?'down':g==='fist'&&arriba?'up':g];
+  })};
+ });
+ function dedos(keys,t){
+  let i=0;
+  while(i+1<keys.length&&keys[i+1][0]<=t)i++;
+  const [inicio,de]=keys[i];
+  if(!keys[i+1])return {[de]:1};
+  const [fin,a]=keys[i+1];
+  if(de===a||[de,a].some(g=>['driver','wrench'].includes(g)))return {[de]:1};
+  const dur=Math.min(.55/c.segundos,(fin-inicio)*.85);
+  const r=Math.max(0,1-(fin-t)/dur),v=r*r*(3-2*r);
+  return {[de]:1-v,[a]:v};
+ }
  function svg(t,ancho=1080){
   if(!Number.isInteger(ancho)||ancho<64||ancho>4320||ancho%4)error('Ancho múltiplo de 4, entre 64 y 4320');
   const ctrl=estado(t);
+  for(const {lado,keys} of manosLibres)ctrl['dedos'+lado]=dedos(keys,t);
   return draw(job,t,ancho,ctrl);
  }
  function cuadro(i,ancho=1080){

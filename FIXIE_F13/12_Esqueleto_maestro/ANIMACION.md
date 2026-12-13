@@ -18,7 +18,7 @@ Tomá como referencia la tabla completa de [canales, límites y valores iniciale
 
 - Para un gesto destinado a un reel de 3 segundos, dividí el tiempo del gesto por 3. El instante 1,2 s corresponde a t=0.4.
 - A 30 fps, 0,1 s son tres cuadros. Para un parpadeo breve usá tres claves en t=0.40, 0.43 y 0.46 si el clip dura tres segundos.
-- La curva suave calcula r²(3−2r) entre dos claves consecutivas del mismo canal. La lineal mantiene velocidad constante. Los ojos y las manos son opciones discretas. Una opción que dure menos de un cuadro puede no aparecer.
+- La curva suave calcula r²(3−2r) entre dos claves consecutivas del mismo canal. La lineal mantiene velocidad constante. Los ojos y las herramientas cambian en la clave. Las manos libres interpolan los dedos durante un máximo de 0,55 s antes de alcanzarla. Una opción que dure menos de un cuadro puede no aparecer.
 - Para un bucle se exportan N cuadros con t=i/N. Para una toma única se usa t=i/(N−1). El último cuadro de un bucle se conecta con el primero sin repetirlo. Si usás una pose de biblioteca con bucle falso, la reproducción termina al completar la acción de origen.
 - Trabajá primero con el cuerpo y los apoyos. Añadí después mirada, dedos y parpadeo. Mantené la aleta en el lado original al cambiar de mano.
 

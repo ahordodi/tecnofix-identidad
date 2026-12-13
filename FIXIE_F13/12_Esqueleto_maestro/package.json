@@ -1,5 +1,5 @@
 {
-  "name":"tecnofix-fixie-maestro","version":"2.1.0","private":true,"main":"maestro.cjs",
+  "name":"tecnofix-fixie-maestro","version":"2.2.0","private":true,"main":"maestro.cjs",
   "engines":{"node":">=22.12.0"},
   "scripts":{"test":"node tools/test.cjs","build":"node tools/build.cjs"},
   "optionalDependencies":{"sharp":"0.35.5"}

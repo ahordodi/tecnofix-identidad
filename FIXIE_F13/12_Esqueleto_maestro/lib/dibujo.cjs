@@ -67,39 +67,50 @@ function leg(p,m){
  const s=m===1?'R':'L',a=p['hip_'+s],k=p['knee_'+s],b=p['ankle_'+s];
  return T(-P.caderaX*m,P.caderaY,R(a,M(m,1,thigh+T(...P.muslo,R(k,shin+T(...P.tibia,R(b,boot)))+joint(0,0,47)))));
 }
-const {perfil,typing,open,rest,half,fist,point,dorsalPoint,up,offer,touch,thinking,tool,grasp}=
+const {articulada,typing,tool,grasp}=
  require('./manos.cjs')({T,R,M,cel,line,rect,ell,path,patch,C,H,S1,S2,N,V,A,B,Y,K});
+// Lado anatómico y gesto, constantes a lo largo del clip. Al bajar el
+// brazo se recorre el mismo camino de vuelta sin invertir el pulgar.
+function gesto(n,id,active){
+ if(n===3||n===6)return active==='relaxed'?'relaxed':'offer';
+ if(n===19)return 'open';
+ if(n===13&&id==='R')return 'down';
+ if(n===14&&id==='R')return 'thumb';
+ if(n===26)return 'fist';
+ if(n===10||n===23&&id==='R')return 'up';
+ return active;
+}
 function arm(s,p,m,n,u){
- const id=m===1?'R':'L',lift=p['lift_'+id],a=p['shoulder_'+id]*m,b=a+p['elbow_'+id],c=b+p['wrist_'+id];
- let mode=s.hands[id];const stage=pulse(u,.09,.32,.70,.90);
- if([2,4,8,19].includes(n)&&(mode==='open'||mode==='touch')&&b<70)mode='half';
- let hand='';
- // La mano gira de canto entre el dorso y la palma. El pulgar queda
- // oculto durante el cruce y el índice se despliega al terminar el giro.
- const giro=Math.acos(Math.max(-1,Math.min(1,cos(c*rad))))/rad;
- const deCanto=giro>=60&&giro<99;
- const angle=c-180+([4,19].includes(n)?17*pulse(b,65,97,114,154):0);
- switch(mode){
-  case 'relaxed':hand=R(c,rest());break;
-  case 'half':hand=R(angle,deCanto?perfil(giro):half(giro<60));break;
-  case 'offer':hand=R(c-90,offer());break;
-  case 'open':
-    if([3,6].includes(n)){
-      const v=pulse(u,.14,.26,.75,.87);
-      hand=R(mix(c-95,(c-92)*.6,v),offer());
-    }else hand=R(angle,n!==0&&deCanto?perfil(giro):open(n===0?0:1-ease((b-70)/61)*pulse(u,.12,.25,.75,.87)));
-    break;
-  case 'touch':hand=R(angle,n===19?(deCanto?perfil(giro):open(.32)):touch());break;
-  case 'think':hand=R(angle+13,thinking());break;
-  case 'thumb':hand=R(angle,up());break;
-  case 'point':{
-    const plegado=n===0?0:1-pulse(u,.23,.34,.65,.76);
-    const indice=giro<80?dorsalPoint:point;
-    hand=R(angle,deCanto&&plegado>.50?perfil(giro):indice(plegado));
-    break;
+ const id=m===1?'R':'L',lift=p['lift_'+id];
+ let a=p['shoulder_'+id]*m,b=a+p['elbow_'+id],c=b+p['wrist_'+id];
+ const mode=s.hands[id];
+ // El gesto de presentar sale de la misma orientación en ambos lados.
+ if(n===6||n===3&&id===(s.presenta||'L')){
+  const k=pulse(u,.065,.335,.655,.94);
+  const destino=102;
+  const centro=pulse(u,.28,.385,.63,.735);
+  a=mix(mix(26,16,k),a,centro);
+  b=mix(mix(10,destino,k),b,centro);
+  c=b+mix(4*k,p['wrist_'+id],centro);
+ }
+ let hand;
+ if(mode==='wrench'||mode==='driver')hand=R(c-180,tool(mode));
+ else{
+  let weights;
+  if(n===0)weights=ctrl['dedos'+id];
+  else{
+   const active= n===26?'fist':s.hands[id];
+   // Las claves discretas de la biblioteca original solo indican el destino.
+   const pose=gesto(n,id,active);
+   const value=pose==='relaxed'?0:n===26?ease(p.flight/100):
+    n===10?pulse(u,.095,.32,.46,.705):
+    n===2?pulse(u,.11,.32,.68,.915):
+    n===14?pulse(u,.17,.365,.69,.925):
+    pulse(u,.13,.327,.665,.865);
+   weights={relaxed:1-value};
+   if(pose!=='relaxed')weights[pose]=value;
   }
-  case 'wrench':case 'driver':hand=R(angle,tool(mode));break;
-  default:hand=R(angle,deCanto?perfil(giro):fist(giro<60));
+  hand=R(c-180,articulada(weights));
  }
  let foreshorten=1;
  if([4,2,8,11,12,18,19,10].includes(n)&&b>0)foreshorten-=.34*Math.pow(Math.sin(Math.min(b,180)*rad),6)*ease((b-15)/50);
@@ -111,15 +122,44 @@ function arm(s,p,m,n,u){
  const ex=x-BRA.brazo*sin(a*rad),ey=y+BRA.brazo*cos(a*rad);
  const fx=ex-BRA.antebrazo*sin(b*rad)*foreshorten,fy=ey+BRA.antebrazo*cos(b*rad)*foreshorten;
  const wrap=children=>M(m,1,children);
- const close=mode==='think'||mode==='touch'||mode==='thumb'||mode==='point';
- const size=1.03+(close?.10*stage:0);
+ const size=1.03;
  return [wrap(T(x,y,R(a,upper))+T(x,y,shoulder)),wrap(T(ex,ey,R(b,M(1,foreshorten,fore))+joint(0,0,39))),wrap(T(fx,fy,M(size,size,gloved(hand,m))))];
 }
 function render(id,u,width,num){if(id==="D00")return extra(num,u,width);
  let n=+id.slice(1),s=at(id,u),p={...s.params},v=pulse(u,.12,.34,.66,.9);
+ if(n===2){
+  const arriba=pulse(u,.06,.32,.655,.945);
+  p.shoulder_L=-26-14*arriba;
+  p.elbow_L=-16+133*arriba;
+  p.wrist_L=arriba*(17+18*sin(2*PI*(u-.27)*4.5));
+ }
+ // Las acciones rápidas mantienen el alcance, con más cuadros de
+ // anticipación y frenado para evitar latigazos de la muñeca.
+ if([4,10,19].includes(n)){
+  for(const lado of ['R','L']){
+   const shift=lado==='L'&&n!==10?.018:0;
+   const z=u-shift;
+   const reach=n===10?pulse(z,.036,.316,.439,.729):
+    n===4?pulse(z,.04,.316,.625,.962):pulse(z,.045,.365,.647,.955);
+   const sign=lado==='R'?1:-1;
+   const a=n===19?67:n===10?56:54+6*sin(4*PI*u);
+   const b=n===19?201:n===10?159:157+5*sin(5*PI*u);
+   p['shoulder_'+lado]=sign*mix(26,a,reach);
+   p['elbow_'+lado]=mix(-16,b-a,reach);
+   p['wrist_'+lado]=reach*(n===19?-11:n===4?7*sign*sin(6*PI*u):0);
+  }
+ }
+ if(n===14||n===18){
+  const factor=pulse(u,.052,.365,.635,.955);
+  const medio=pulse(u,.31,.39,.615,.705);
+  const a=n===14?38:50,b=n===14?143:160;
+  p.shoulder_R=mix(26,a,factor);
+  p.elbow_R=mix(-16,b-a,factor);
+  p.wrist_R=mix((n===14?34:11)*factor,p.wrist_R,medio);
+ }
  if(n===5){p.turn-=.19*v;p.nod+=.13*v;
    const q=S.arm('R',62,-33,-127);
-   for(const key in q)p[key]=mix(p[key],q[key],v);
+   for(const key in q)p[key]=mix(data.default[key],q[key],pulse(u,.105,.365,.642,.94));
  }
  if(n===21)p.gaze_y-=.45*v;
  if(n===4||n===19||n===10){p.lift_L+=6*v;p.lift_R+=6*v}
@@ -212,7 +252,7 @@ function simple(p,u,num){
   p.elbow_R-=12*v;p.shoulder_R+=6*v;p.root_x=-17*v;p.blink=blink(u,.19)+blink(u,.78);
  }else if(num===11||num===18||num===28){
   const a=at(num===28?'D24':'D03',u);
-  p=swivel(1,a.params);s.hands={R:num===28?'wrench':a.hands.L,L:a.hands.R};e=a.expression;n=3;
+  p=swivel(1,a.params);s.hands={R:num===28?'wrench':a.hands.L,L:a.hands.R};e=a.expression;n=3;s.presenta=num===28?'ninguna':'R';
   if(num===18){
     p.head-=7*v;p.nod-=.5*v;p.turn=.25*v;p.gaze_x=.56*v;p.lift_R+=10*v;p.lift_L+=20*v;p.elbow_R+=18*v;p.shoulder_L-=6*v;p.elbow_L-=8*v;
     e=v>.28?'E05':'E01';p.blink=blink(u,.15)+blink(u,.88);
@@ -229,6 +269,7 @@ function simple(p,u,num){
   p.shoulder_L=-p.shoulder_R;p.elbow_L=p.elbow_R=-16+43*height/171-8*impact;
   e=impact>.45?'E06':'E02';p.blink=blink(u,.565,.031);s.hands={R:height>38?'fist':'relaxed',L:height>38?'fist':'relaxed'};
  }
+ if(num===26)n=26;
  const ar=arm(s,p,1,n,u),al=arm(s,p,-1,n,u);
  let legs='';
  for(const m of [-1,1]){
@@ -297,7 +338,7 @@ function walkingArm(near,q,run,short){
  const a=run?(near?39:-21)+45*t:(near?24:-12)+amp*27*t,b=run?(near?-58:-97)+(near?49:39)*cos((q-.059)*tau):(near?2:-43)+amp*(near?17:20)*cos((q-.059)*tau);
  const ex=x-162*BRA.brazo/167*sin(a*rad),ey=y+162*BRA.brazo/167*cos(a*rad),wx=ex-182*BRA.antebrazo/185*sin(b*rad),wy=ey+182*BRA.antebrazo/185*cos(b*rad);
  const limb=T(x,y,R(a,M(m,1,upper)))+T(ex,ey,R(b,M(m,1,fore))+joint(0,0,40))+
-  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?fist():rest(),m))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
+  T(wx,wy,R(run?180+b*.93:b*.71+5,M(m,1,gloved(run?articulada({fist:1}):R(180,articulada({relaxed:1})),m))))+T(x,y,R(a*.21,M(m*(near?1:.88),1,shoulder)));
  return near?limb:shadowed(limb);
 }
 function stride(num,u,p){
@@ -333,7 +374,7 @@ function shop(num,u,p){
   const touchV=pulse(u,.16,.23,.27,.36)+pulse(u,.46,.5,.53,.58)+pulse(u,.6,.64,.66,.74);
   // La pantalla mira a Fixie. La punta pasa detrás del borde visible.
   const wx=tx-325+62*touchV,wy=ty+37+20*sw;
-  r=reach(1,wx,wy,83+5*sw, M(.85,.9,point(.32)),{bend:-1});
+  r=reach(1,wx,wy,83+5*sw, M(.85,.9,articulada({point:.83,up:.17})),{bend:-1});
   behind=r[2];r[2]='';
   l=reach(-1,tx+210,ty+58, -83+rot,grasp());
   prop=T(tx,ty,R(rot,bodyTablet));
@@ -342,12 +383,12 @@ function shop(num,u,p){
  }else if(num===33){
   y=117+84*v+11*q;x=-44+24*sw;p.body=8+6*v;p.turn=.38+.44*v;
   p.nod=.68+.3*v;p.head=6+4*sw;p.gaze_y=.76;p.gaze_x=1.45*q;
-  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,dorsalPoint(.22)));
+  r=reach(1,-147+43*sw,108+19*q,151+13*sw,M(.96,.94,articulada({down:.8,fist:.2})));
   l=reach(-1,232,4+12*q,-135,grasp());
  }else if(num===34||num===35){
   const tired=num===34,m=tired?-1:1;
   y=12+12*v+4*q;
-  const h=pulse(u,.05,.315,.66,.954),rub=sin(12*PI*u)*h;
+  const h=pulse(u,.04,.37,.625,.975),rub=sin(12*PI*u)*h;
   p.body=m*(-2.4*v);p.nod=(tired?.74:.19)*v;p.turn=m*.18*v;
   p.head=(tired?8:-8)*v+1.2*q;
   e=v>.5?(tired?'E10':'E05'):'E01';
@@ -355,7 +396,7 @@ function shop(num,u,p){
   const ang=mix(11,180+(tired?47:24)+rub*6,h);
   const ax=-(323+136*sin(h*PI)-h*(tired?175:117)+rub*18)*m;
   const ay=110-(tired?643:601)*h+rub*11;
-  const hand=h<.13?R(180,rest()):h<.53?half(true):touch();
+  const hand=articulada({relaxed:1-h,touch:h});
   const lifted=reach(m,ax,ay,m*(ang-180),hand,{bend:1,sy:BRA.hombroY-22*h});
   if(tired)l=lifted;else r=lifted;
   if(!tired){behind=r[2];r[2]=''}

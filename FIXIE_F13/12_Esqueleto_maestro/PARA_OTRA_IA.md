@@ -1,6 +1,6 @@
 # Crear una animación para Fixie F13 de TECNOFIX
 
-Este documento contiene las reglas de animación y el contrato del motor 2.1. Con él podés producir una acción nueva sin tener el dibujo ni el resto del proyecto.
+Este documento contiene las reglas de animación y el contrato del motor 2.2. Con él podés producir una acción nueva sin tener el dibujo ni el resto del proyecto.
 
 ## Instrucción para copiar junto con tu pedido
 
@@ -15,7 +15,7 @@ Robot de frente, marfil, con visor azul, dos ojos, aleta y pecho naranjas, sombr
 - Objeto con version igual a 2, nombre de 1 a 90 caracteres, base, segundos entre 0.5 y 30, bucle booleano y claves. Solo curva es opcional, con valores suave o lineal.
 - base vale "libre" para componer desde la postura de espera o un código "P01" a "P41" para reproducir el ciclo completo de biblioteca, con los cambios globales que agregues. Cada JSON lleva una sola base. El código de una pose no se puede escribir en una clave.
 - claves contiene de 2 a 240 objetos. Cada uno lleva t, número de 0 a 1. Empezá en 0, terminá en 1 y usá orden estrictamente creciente. Tiempo real en segundos = t × segundos. Se genera a 30 cuadros por segundo. Usá punto decimal.
-- Los canales se interpolan por separado desde el valor inicial. Si omitís un canal en una clave intermedia, el motor lo interpola hasta la siguiente clave que sí lo mencione. Para mantener una posición, repetí los mismos valores al inicio y al final de la pausa. Sin clave posterior se mantiene el último valor. Las opciones de ojos y manos cambian de golpe cuando llega su tiempo.
+- Los canales se interpolan por separado desde el valor inicial. Si omitís un canal en una clave intermedia, el motor lo interpola hasta la siguiente clave que sí lo mencione. Para mantener una posición, repetí los mismos valores al inicio y al final de la pausa. Sin clave posterior se mantiene el último valor. Los ojos y herramientas se seleccionan en la clave. En libre, los dedos empiezan a moverse hasta 0,55 s antes para llegar al gesto en la clave. Para sostener uno, repetilo antes de la transición.
 - En un bucle devolvé cada número a su valor inicial en t=1 y cada opción discreta a su estado inicial antes de 1. Una clave final vacía no restablece canales. Para parpadear, tres claves cercanas con 0, 1, 0. Para ojos felices, cambiá ojos a E03. Volvé a "base" antes del cierre si empezaste en "base".
 - Para una expresión clara, anticipá 0.1–0.25 s, hacé el gesto, sostenelo y desacelerá. Diferí cabeza y manos dos o tres cuadros. Cada cambio de mano tendrá mejor lectura durante el movimiento, con un estado half o fist intermedio.
 

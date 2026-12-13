@@ -21,6 +21,10 @@ for(const id of Object.keys(F.catalogo))probar(F.preset(id));
 assert.equal(total,3528);
 console.log(total,'cuadros de biblioteca válidos');
 for(const f of fs.readdirSync('ejemplos').filter(x=>x.endsWith('.json')))probar(require('../ejemplos/'+f));
+const taller=require('../corto/taller.json');
+assert.deepEqual(taller,require('../corto/coreografia.cjs'));
+const escena=probar(taller);assert.equal(escena.cuadros,900);
+assert.equal(escena.svg(0),escena.svg(1));
 const libre={...F.preset('P01'),base:'libre'};
 const sample=claves=>F.preparar({...libre,claves});
 for(const key of [{falso:1},{manoR:'cualquiera'},{codoR:260},{t:1},{ojos:'E90'},{parpadeo:.5},{giro:'1'}])
