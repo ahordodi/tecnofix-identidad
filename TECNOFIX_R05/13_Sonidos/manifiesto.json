@@ -2156,5 +2156,77 @@
    "industrial",
    "metal"
   ]
+ },
+ {
+  "archivo": "efectos/papel/rolled_paper_slapping_8_fs131359.mp3",
+  "categoria": "efectos/papel",
+  "titulo": "Rolled paper,slapping 8.wav",
+  "autor": "nahmandub",
+  "licencia": "CC0 1.0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "fuente": "https://freesound.org/people/nahmandub/sounds/131359/",
+  "freesound_id": 131359,
+  "duracion_s": 0.39,
+  "descargas": 947
+ },
+ {
+  "archivo": "efectos/papel/newspaper_9_fs67040.mp3",
+  "categoria": "efectos/papel",
+  "titulo": "Newspaper_9.wav",
+  "autor": "waterboy920",
+  "licencia": "CC0 1.0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "fuente": "https://freesound.org/people/waterboy920/sounds/67040/",
+  "freesound_id": 67040,
+  "duracion_s": 0.57,
+  "descargas": 1789
+ },
+ {
+  "archivo": "efectos/papel/paperslide_fs464302.mp3",
+  "categoria": "efectos/papel",
+  "titulo": "PaperSlide.wav",
+  "autor": "eyesonlegs",
+  "licencia": "CC0 1.0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "fuente": "https://freesound.org/people/eyesonlegs/sounds/464302/",
+  "freesound_id": 464302,
+  "duracion_s": 1.67,
+  "descargas": 4772
+ },
+ {
+  "archivo": "efectos/marcador/sharpie_marker_drawing_circle_01_fs321137.mp3",
+  "categoria": "efectos/marcador",
+  "titulo": "Sharpie marker drawing circle 01.wav",
+  "autor": "elliott.klein",
+  "licencia": "CC0 1.0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "fuente": "https://freesound.org/people/elliott.klein/sounds/321137/",
+  "freesound_id": 321137,
+  "duracion_s": 0.84,
+  "descargas": 5403
+ },
+ {
+  "archivo": "efectos/marcador/scribble_fs211247.mp3",
+  "categoria": "efectos/marcador",
+  "titulo": "Scribble",
+  "autor": "Tomoyo Ichijouji",
+  "licencia": "CC0 1.0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "fuente": "https://freesound.org/people/Tomoyo Ichijouji/sounds/211247/",
+  "freesound_id": 211247,
+  "duracion_s": 1.23,
+  "descargas": 10420
+ },
+ {
+  "archivo": "efectos/marcador/underlining_stroke_on_paper_fs428338.mp3",
+  "categoria": "efectos/marcador",
+  "titulo": "Underlining Stroke on Paper",
+  "autor": "zembacraftworks",
+  "licencia": "CC0 1.0",
+  "licencia_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "fuente": "https://freesound.org/people/zembacraftworks/sounds/428338/",
+  "freesound_id": 428338,
+  "duracion_s": 2.04,
+  "descargas": 2181
  }
 ]

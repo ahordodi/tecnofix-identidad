@@ -187,3 +187,19 @@ bajados de [Freesound](https://freesound.org). Son las vistas previas en alta ca
 | `cinematic_impact_fs177242.mp3` | 7.97 s | -16.5 | [Cinematic Impact](https://freesound.org/people/deleted_user_3277771/sounds/177242/) | deleted_user_3277771 |
 | `dramatic_hit_fs222517.mp3` | 7.08 s | -19.1 | [Dramatic Hit](https://freesound.org/people/qubodup/sounds/222517/) | qubodup |
 | `stingers_and_stabs_001_fs271945.mp3` | 4.05 s | -17.6 | [Stingers and Stabs 001.wav](https://freesound.org/people/OverlookHotelRecords/sounds/271945/) | OverlookHotelRecords |
+
+## efectos/papel (3)
+
+| Archivo | Duración | LUFS | Título original | Autor |
+|---|---|---|---|---|
+| `rolled_paper_slapping_8_fs131359.mp3` | 0.39 s | — (muy corto) | [Rolled paper,slapping 8.wav](https://freesound.org/people/nahmandub/sounds/131359/) | nahmandub |
+| `newspaper_9_fs67040.mp3` | 0.57 s | -17.2 | [Newspaper_9.wav](https://freesound.org/people/waterboy920/sounds/67040/) | waterboy920 |
+| `paperslide_fs464302.mp3` | 1.67 s | -20.3 | [PaperSlide.wav](https://freesound.org/people/eyesonlegs/sounds/464302/) | eyesonlegs |
+
+## efectos/marcador (3)
+
+| Archivo | Duración | LUFS | Título original | Autor |
+|---|---|---|---|---|
+| `sharpie_marker_drawing_circle_01_fs321137.mp3` | 0.84 s | -35.5 | [Sharpie marker drawing circle 01.wav](https://freesound.org/people/elliott.klein/sounds/321137/) | elliott.klein |
+| `scribble_fs211247.mp3` | 1.23 s | -41.5 | [Scribble](https://freesound.org/people/Tomoyo Ichijouji/sounds/211247/) | Tomoyo Ichijouji |
+| `underlining_stroke_on_paper_fs428338.mp3` | 2.04 s | -41.4 | [Underlining Stroke on Paper](https://freesound.org/people/zembacraftworks/sounds/428338/) | zembacraftworks |

@@ -1,0 +1,102 @@
+---
+name: collage-vox
+description: Reels verticales TECNOFIX con edición estilo Vox (collage de papel, recortes con trama de puntos, marcador, resaltador, letras de rescate, pinceladas naranjas), dibujados enteros en código. Dos modos — mapa (historias que viajan por el mundo) y tablero (collage sin mapa, con fotos reales del taller). Usala cuando pidan un reel "estilo Vox", collage, explicativo con mapa o historia de una consola/pieza.
+---
+
+# Collage Vox (TECNOFIX)
+
+Adaptación de la skill "map-story-collage" a TECNOFIX: vertical 9:16, paleta y tipografía de marca, voz en español
+rioplatense, Fixie solo en el cierre y fotos reales del taller permitidas. Lo que se conserva del original es el
+**lenguaje de edición Vox**: papel con grano, recortes con trama de puntos y borde blanco de tijera, tinta de marcador
+que se dibuja sola, resaltador debajo de palabras clave, letras de rescate (recortadas de revista) para el número fuerte,
+y barridos de pintura como transición. Todo animado "en dos" (cada 2 frames), con temblor leve y entradas con golpe.
+
+`scripts/` es un ejemplo completo y funcionando: "El cerebro de la Play 3" (modo mapa, 7 beats, ~42 s) y una demo de
+modo tablero (pasta térmica antes/después, 2 beats). Copialo y adaptalo; no lo reescribas desde cero.
+
+## 1. Reglas que no se negocian
+
+- **Guion primero.** Mandar el guion con tags de ElevenLabs (`[curious]`, `[confident]`, `[excited]`, `[warm]`), una
+  línea por beat, con fuentes, y **esperar aprobación** antes de generar la voz o renderizar.
+- Gancho en el primer segundo (la primera frase es pregunta o dato fuerte, y el primer elemento entra en el frame 2-4).
+- Datos verificados con búsqueda web y fuentes primarias. Distancias calculadas (círculo máximo), nunca a ojo.
+  Nada sin confirmar sobre TECNOFIX (precios, plazos, garantías) salvo que el usuario lo dé.
+- CTA final: **"escribinos"**, con `@TECNO_FIXVA · WHATSAPP`.
+- Hasta 60 s. 1080×1920, 30 fps. Música distinta a la del reel anterior.
+- Sin espacios vacíos: cada beat llena la pantalla (bloques naranjas, papel cuadriculado, recortes de diario).
+- Fotos reales siempre **enteras**, nunca recortadas (`foto_piece` respeta el encuadre).
+
+## 2. Look TECNOFIX
+
+| Original Vox | TECNOFIX |
+|---|---|
+| tablero #EFEBE3 | Marfil #F7F4ED (`BOARD`) |
+| tinta #1D1C20 | Tinta #142C3A (`INK`) |
+| acento amarillo #EDBD2E | Naranja #F08A25 (`YEL` en lib.py, el único acento) |
+| Caslon / Special Elite / Anton | Space Grotesk 700/500/400 (títulos, etiquetas, letras) |
+| Permanent Marker | se mantiene **solo** para notas a mano |
+
+- Sin fondos oscuros. Sin logos de marcas: las consolas y chips son genéricos (`figures.console`, `figures.chip`).
+- Personas reales = figuras genéricas con etiqueta, nunca parecidos.
+- Fixie (F13: sin boca, nariz ni cejas; visor azul; aleta y pecho naranja) aparece solo en momentos clave, en color
+  (`color_piece`), normalmente en el CTA. `assets/fixie_pulgar.png` sale de `fixie.cjs png P27` (frame 65, recortado).
+- **Sin subtítulos quemados**: el texto lo llevan las fichas (FIG. 0X + título tipeado), las etiquetas y las letras de
+  rescate. Si el usuario pide subtítulos, usar los de becario-reels encima.
+
+## 3. Modos
+
+**Mapa** (`mapscene.py` + `atlas.py`): un solo mapa grabado (Natural Earth, dominio público) y una cámara con keyframes
+que vuela entre lugares. La región que se nombra se pinta de naranja con barrido de sur a norte. Bueno para historias de
+consolas, empresas y rutas (dónde se diseñó, dónde se fabricó, cómo llegó a Villa Ángela).
+- Ventana del atlas: lon 95→335 (Pacífico centrado, cubre Japón, EE. UU. y Argentina). Cambiá `LON0/LON1/LAT0/LAT1`
+  para otras historias. Fronteras actuales salvo que la historia pida las de época.
+- `admin_1` de Natural Earth 50m **no trae provincias argentinas**; para resaltar el Chaco hay que bajar la 10m.
+
+**Tablero** (`tablero.py`): collage sin mapa sobre papel marfil. Ideal para reparaciones: foto real antes/después con
+trama de puntos (`foto_piece`), bloques de pintura naranja, papel cuadriculado con nota a mano, recorte de diario con el
+caso, círculo y flecha de marcador, letras de rescate para el resultado, y barrido naranja entre beats.
+
+Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de elementos con `WIPE`).
+
+## 4. Archivos
+
+| Archivo | Qué hace | Qué cambiar |
+|---|---|---|
+| `preparar.sh` | copia scripts, fuentes de marca, Permanent Marker y geojson a la carpeta de trabajo | nada |
+| `timing.py` | palabras → frames (`timing.json`). `tiempos.json` de alinear.py o `--estimar guion.txt` | nada |
+| `atlas.py` | dibuja y cachea el mapa (≈15 s la primera vez, `atlas_cache/`) | ventana, `CITIES`, `REGIONES`, `ETIQUETAS` |
+| `figures.py` | recortes dibujados: consola, chip (PPE + 8 SPE), bolsa de plata, reloj, documentos… | agregar utilería |
+| `lib.py` | paleta, papel, trama, tinta, letras de rescate (se achican solas si no entran) | normalmente nada |
+| `scene.py` | `cue()`, fichas, etiquetas, recortes de diario, `foto_piece`, `color_piece` | normalmente nada |
+| `mapscene.py` | cámara + elementos de cada beat (la historia) | todo |
+| `tablero.py` | demo modo tablero: `hoja 30,70 h.png` o `video out.mp4` (variable `FOTOS`) | todo |
+| `render.py` | 4 procesos → ffmpeg, mezcla voz + SFX reales → `out/mapa.mp4` | `NPROC` |
+| `sheet.py` | hoja de control: `python3 sheet.py 60,200,400 hoja.png` | nada |
+
+## 5. Flujo
+
+1. Investigar y escribir `guion.txt` (una línea por beat, con tags). Mandarlo con fuentes y **esperar el OK**.
+2. `bash .claude/skills/collage-vox/scripts/preparar.sh ~/reel_collage && cd ~/reel_collage`
+3. Previa sin voz: `python3 timing.py --estimar guion.txt`, editar `mapscene.py`, revisar con `sheet.py` (mirar
+   superposiciones, palabras cortadas, huecos), `python3 render.py` para una previa con SFX.
+4. Voz aprobada: `python3 herramientas/generar_voz.py guion_voz.txt voz.mp3 --voz Vihan` (en el archivo para la voz conviene escribir
+   "Play tres" e "I B M") → `alinear.py` de becario-reels (`--motor asr --cola 1.5`) → `voz.wav` + `tiempos.json` →
+   `python3 timing.py tiempos.json`. Los `cue(beat, "palabra", ±frames)` se reacomodan solos; volver a revisar hojas.
+5. `VOZ=voz.wav python3 render.py`, después música con `herramientas/mezclar_reel.sh` (sidechain, −14 LUFS, 48 kHz).
+6. Entrega final a crf 22-24 (el grano del papel infla el bitrate a crf 17), portada y LEEME en
+   `TECNOFIX_R05/09_Publicaciones/REEL_<tema>/`.
+
+## 6. Ritmo y forma
+
+- Un beat por frase. Cada beat arranca 6 frames antes de su primera palabra. Ficha arriba (FIG. 0X), título tipeado
+  1 letra/frame, una nota a mano para el chiste, letras de rescate cada 2 frames para el número grande.
+- Mapa: GANCHO en el lugar conocido (se pinta) → SE ALEJA con arco punteado y distancia → EL HECHO con zoom y número
+  → CONSECUENCIA → VUELTA A CASA (Villa Ángela) → CTA con Fixie. Sostener 1,3 s después de la última palabra.
+- Nunca un frame quieto: todo tiembla ±1,5 px cada 8 frames; las piezas entran con golpe (1,1 → 0,98 → 1,0), nunca fundido.
+
+## 7. Sonido
+
+SFX reales de `TECNOFIX_R05/13_Sonidos/efectos` (variable `SONIDOS`), mapeados en `render.py → MAPA_SFX`:
+golpe de papel (`papel/rolled_paper_slapping_8`), marcador (`marcador/sharpie_marker_drawing_circle_01`),
+subrayado (`marcador/underlining_stroke_on_paper`), tipeo (`teclado/keyboard5`), barrido (`whoosh/swoosh`),
+deslizamiento (`papel/paperslide`). Todos CC0, listados en `manifiesto.json`.
