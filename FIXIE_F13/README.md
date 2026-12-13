@@ -2,11 +2,17 @@
 
 **F13 · Robusto es el modelo elegido.** Fixie se expresa con los dos sensores del visor, la cabeza, las manos y el cuerpo. Se mantienen los hombros anchos, las pantorrillas voluminosas y las botas grandes.
 
+## Fixie en video · v1.4
+
+[Guía y archivos](11_Fixie_en_video/README.md) · [Catálogo animado](11_Fixie_en_video/CATALOGO_24.mp4) · [Agregar a un video](11_Fixie_en_video/FIXIE_EN_VIDEO.html)
+
+Abrí **ABRIR_FIXIE.html** para explorar 28 poses y 24 ciclos. Para componer sobre una grabación, descargá **FIXIE_EN_VIDEO.html** y abrilo en la PC. Incluye la biblioteca completa de gestos.
+
 ## Movimiento dinámico · v1.3
 
 El [rig dinámico](10_Rig_Dinamico/README.md) suma diez acciones con cambios de peso, apoyos calculados, movimientos desfasados de cuerpo, cabeza y muñecas, pasos en el lugar y un salto con amortiguación.
 
-Abrí **`ABRIR_FIXIE.html`** para usar el estudio actualizado. Permite ajustar amplitud y velocidad, comparar con las acciones anteriores y exportar cuadros PNG transparentes o SVG editables.
+Abrí **`10_Rig_Dinamico/VER_RIG_DINAMICO.html`** para ver la versión histórica. Permite ajustar amplitud y velocidad, comparar con las acciones anteriores y exportar cuadros PNG transparentes o SVG editables.
 
 ![Comparación del movimiento anterior y el nuevo](10_Rig_Dinamico/COMPARACION_RIG_F13.gif)
 

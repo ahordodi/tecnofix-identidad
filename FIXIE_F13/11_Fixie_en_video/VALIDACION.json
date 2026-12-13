@@ -1,0 +1,127 @@
+{
+  "version": "1.4.0",
+  "svg": 28,
+  "alpha": true,
+  "clips": [
+    {
+      "id": "D01",
+      "frames_gif": 88,
+      "frames_webm": 132
+    },
+    {
+      "id": "D02",
+      "frames_gif": 52,
+      "frames_webm": 78
+    },
+    {
+      "id": "D03",
+      "frames_gif": 64,
+      "frames_webm": 96
+    },
+    {
+      "id": "D04",
+      "frames_gif": 48,
+      "frames_webm": 72
+    },
+    {
+      "id": "D05",
+      "frames_gif": 72,
+      "frames_webm": 108
+    },
+    {
+      "id": "D06",
+      "frames_gif": 60,
+      "frames_webm": 90
+    },
+    {
+      "id": "D07",
+      "frames_gif": 40,
+      "frames_webm": 60
+    },
+    {
+      "id": "D08",
+      "frames_gif": 68,
+      "frames_webm": 102
+    },
+    {
+      "id": "D09",
+      "frames_gif": 48,
+      "frames_webm": 72
+    },
+    {
+      "id": "D10",
+      "frames_gif": 44,
+      "frames_webm": 66
+    },
+    {
+      "id": "D11",
+      "frames_gif": 56,
+      "frames_webm": 84
+    },
+    {
+      "id": "D12",
+      "frames_gif": 56,
+      "frames_webm": 84
+    },
+    {
+      "id": "D13",
+      "frames_gif": 52,
+      "frames_webm": 78
+    },
+    {
+      "id": "D14",
+      "frames_gif": 44,
+      "frames_webm": 66
+    },
+    {
+      "id": "D15",
+      "frames_gif": 60,
+      "frames_webm": 90
+    },
+    {
+      "id": "D16",
+      "frames_gif": 64,
+      "frames_webm": 96
+    },
+    {
+      "id": "D17",
+      "frames_gif": 52,
+      "frames_webm": 78
+    },
+    {
+      "id": "D18",
+      "frames_gif": 48,
+      "frames_webm": 72
+    },
+    {
+      "id": "D19",
+      "frames_gif": 40,
+      "frames_webm": 60
+    },
+    {
+      "id": "D20",
+      "frames_gif": 56,
+      "frames_webm": 84
+    },
+    {
+      "id": "D21",
+      "frames_gif": 52,
+      "frames_webm": 78
+    },
+    {
+      "id": "D22",
+      "frames_gif": 48,
+      "frames_webm": 72
+    },
+    {
+      "id": "D23",
+      "frames_gif": 48,
+      "frames_webm": 72
+    },
+    {
+      "id": "D24",
+      "frames_gif": 56,
+      "frames_webm": 84
+    }
+  ]
+}

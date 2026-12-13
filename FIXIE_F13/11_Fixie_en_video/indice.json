@@ -1,0 +1,146 @@
+[
+  {
+    "id": "D01",
+    "name": "Espera",
+    "seconds": 4.4,
+    "note": "Para escuchar una consulta."
+  },
+  {
+    "id": "D02",
+    "name": "Saludo",
+    "seconds": 2.6,
+    "note": "Apertura de un reel."
+  },
+  {
+    "id": "D03",
+    "name": "Explica",
+    "seconds": 3.2,
+    "note": "Dejá lugar a la derecha para el producto."
+  },
+  {
+    "id": "D04",
+    "name": "Celebra",
+    "seconds": 2.4,
+    "note": "Reparación terminada."
+  },
+  {
+    "id": "D05",
+    "name": "Piensa",
+    "seconds": 3.6,
+    "note": "Pausa para un diagnóstico."
+  },
+  {
+    "id": "D06",
+    "name": "Presenta",
+    "seconds": 3,
+    "note": "Compará dos opciones."
+  },
+  {
+    "id": "D07",
+    "name": "Asiente",
+    "seconds": 2,
+    "note": "Confirmación breve."
+  },
+  {
+    "id": "D08",
+    "name": "Despedida",
+    "seconds": 3.4,
+    "note": "Cierre tranquilo."
+  },
+  {
+    "id": "D09",
+    "name": "Pasos",
+    "seconds": 2.4,
+    "note": "Dos pasos alternados en el lugar."
+  },
+  {
+    "id": "D10",
+    "name": "Salto",
+    "seconds": 2.2,
+    "note": "Impulso, vuelo y recuperación."
+  },
+  {
+    "id": "D11",
+    "name": "Señala a derecha",
+    "seconds": 2.8,
+    "note": "Título o componente a la derecha."
+  },
+  {
+    "id": "D12",
+    "name": "Señala a izquierda",
+    "seconds": 2.8,
+    "note": "Título o componente a la izquierda."
+  },
+  {
+    "id": "D13",
+    "name": "Señala abajo",
+    "seconds": 2.6,
+    "note": "Indicá un enlace o un dato de contacto."
+  },
+  {
+    "id": "D14",
+    "name": "Pulgar arriba",
+    "seconds": 2.2,
+    "note": "Todo listo para entregar."
+  },
+  {
+    "id": "D15",
+    "name": "Preocupado",
+    "seconds": 3,
+    "note": "Presentá la falla."
+  },
+  {
+    "id": "D16",
+    "name": "Acompaña",
+    "seconds": 3.2,
+    "note": "Agradecimiento o mensaje de confianza."
+  },
+  {
+    "id": "D17",
+    "name": "Listo para trabajar",
+    "seconds": 2.6,
+    "note": "Entrada al taller."
+  },
+  {
+    "id": "D18",
+    "name": "Idea",
+    "seconds": 2.4,
+    "note": "Mostrá la solución."
+  },
+  {
+    "id": "D19",
+    "name": "Sorpresa",
+    "seconds": 2,
+    "note": "Reacción a un imprevisto."
+  },
+  {
+    "id": "D20",
+    "name": "Reverencia",
+    "seconds": 2.8,
+    "note": "Gracias y cierre de video."
+  },
+  {
+    "id": "D21",
+    "name": "Mira arriba",
+    "seconds": 2.6,
+    "note": "Revelá un título arriba de Fixie."
+  },
+  {
+    "id": "D22",
+    "name": "Mira a derecha",
+    "seconds": 2.4,
+    "note": "Dirigí la atención hacia el equipo."
+  },
+  {
+    "id": "D23",
+    "name": "Arreglado",
+    "seconds": 2.4,
+    "note": "Levanta la llave al terminar."
+  },
+  {
+    "id": "D24",
+    "name": "Destornillador",
+    "seconds": 2.8,
+    "note": "Presenta la herramienta."
+  }
+]

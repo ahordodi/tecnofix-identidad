@@ -6,7 +6,9 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ## Fixie · Personaje F13 para animación
 
-**Nuevo: [rig dinámico de cuerpo completo · v1.3](FIXIE_F13/10_Rig_Dinamico/README.md)**. Diez acciones con cambios de peso, rodillas y tobillos que sostienen los apoyos, tiempos propios para cabeza y muñecas, pasos y un salto corto. Abrí `FIXIE_F13/ABRIR_FIXIE.html` para probarlas y compararlas con la versión anterior.
+**[Fixie en video · v1.4](FIXIE_F13/11_Fixie_en_video/README.md)** incluye 24 animaciones en GIF y WebM con transparencia, 28 poses vectoriales y un [editor local para agregar a Fixie a tus videos](FIXIE_F13/11_Fixie_en_video/FIXIE_EN_VIDEO.html). Descargá el HTML para usarlo sin conexión.
+
+[Catálogo animado](FIXIE_F13/11_Fixie_en_video/CATALOGO_24.mp4) · [Estudio de poses](FIXIE_F13/ABRIR_FIXIE.html) · [Versión 1.3](FIXIE_F13/10_Rig_Dinamico/README.md)
 
 ![Comparación del movimiento de Fixie F13](FIXIE_F13/10_Rig_Dinamico/COMPARACION_RIG_F13.gif)
 
@@ -20,7 +22,7 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 El modelo elegido para el personaje es **F13 · Robusto**. Su desarrollo está en [FIXIE_F13](FIXIE_F13/README.md): manual, vistas, 12 expresiones, 20 poses, maestro SVG, 23 piezas separadas y ocho ciclos de animación con versiones transparentes.
 
-Las 40 poses nuevas son ilustraciones PNG completas. El rig SVG articulado conserva sus 20 poses y su guía de código; los dos catálogos tienen identificadores propios.
+Las 40 poses nuevas son ilustraciones PNG completas. El rig original tiene 20 poses y la versión 1.4 amplía el conjunto a 28.
 
 - [Guía para animar por código](FIXIE_F13/08_Animacion_por_codigo/README.md): JavaScript, Python, editor JSON y ejemplos ejecutables.
 - [Manual de personaje PDF](FIXIE_F13/MANUAL_FIXIE_F13.pdf) y [Markdown editable](FIXIE_F13/MANUAL_FIXIE_F13.md).

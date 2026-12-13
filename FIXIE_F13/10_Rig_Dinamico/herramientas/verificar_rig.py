@@ -30,7 +30,7 @@ def main():
         page=browser.new_page(viewport={'width':1500,'height':1080})
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.clock.install()
-        page.goto(address+'/FIXIE_F13/ABRIR_FIXIE.html')
+        page.goto(address+'/FIXIE_F13/10_Rig_Dinamico/VER_RIG_DINAMICO.html')
         page.wait_for_function('!!window.FIXIE');page.evaluate('FIXIE.engine.pause()')
         result=page.evaluate('''()=>{
           const rig=FIXIE.engine,ids=['head_fin','head_shell','visor','neck','torso_shell','pelvis','shoulder_shell_R','shoulder_shell_L','arm_R','arm_L','forearm_R','forearm_L','leg_R','leg_L','shin_R','shin_L','foot_R','foot_L'];

@@ -41,6 +41,11 @@ window.FIXIE={engine:rig,data:DATA,setPose,setExpression,renderAt,getSvg:()=>rig
 
 
 def main():
+    current=BASE/'11_Fixie_en_video/construir.py'
+    if current.exists():
+        import runpy
+        runpy.run_path(str(current),run_name='__main__')
+        return
     dynamic=BASE/'10_Rig_Dinamico/herramientas/construir_rig.py'
     if dynamic.exists():
         import importlib.util

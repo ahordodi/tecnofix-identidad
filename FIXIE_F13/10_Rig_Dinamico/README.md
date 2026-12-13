@@ -6,7 +6,7 @@
 
 ## Abrirlo
 
-Descargá o actualizá el repositorio y abrí **`FIXIE_F13/ABRIR_FIXIE.html`**. También podés usar **[`VER_RIG_DINAMICO.html`](VER_RIG_DINAMICO.html)** dentro de esta carpeta. El estudio incluye:
+Para consultar esta versión histórica, abrí **[`VER_RIG_DINAMICO.html`](VER_RIG_DINAMICO.html)** dentro de esta carpeta. El estudio incluye:
 
 - Diez acciones nuevas, además de las ocho anteriores.
 - Comparación simultánea con el movimiento anterior y el mismo encuadre.

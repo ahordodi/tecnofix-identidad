@@ -63,7 +63,8 @@ def build_viewer():
     payload=payload.replace('__ENGINE__',(CHARACTER/'08_Animacion_por_codigo/fixie-engine.js').read_text(encoding='utf-8'))
     payload=payload.replace('__DYNAMICS__',(ROOT/'fixie-dynamics.js').read_text(encoding='utf-8'))
     (ROOT/'VER_RIG_DINAMICO.html').write_text(payload.replace('__CHAR__','../').replace('__DYNAMIC__',''),encoding='utf-8')
-    (CHARACTER/'ABRIR_FIXIE.html').write_text(payload.replace('__CHAR__','').replace('__DYNAMIC__','10_Rig_Dinamico/'),encoding='utf-8')
+    if not (CHARACTER/'11_Fixie_en_video/construir.py').exists():
+        (CHARACTER/'ABRIR_FIXIE.html').write_text(payload.replace('__CHAR__','').replace('__DYNAMIC__','10_Rig_Dinamico/'),encoding='utf-8')
     print('Estudio dinámico creado: 10 acciones nuevas, 8 clásicas, comparación y exportación PNG/SVG.')
 
 
