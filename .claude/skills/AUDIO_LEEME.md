@@ -27,7 +27,8 @@ HF_HUB_DISABLE_XET=1 earshot doctor --fetch                     # modelos CLAP y
 
 Openverse (api.openverse.org) busca sonidos con licencia abierta, pero casi todos están en Freesound,
 que no permite descargas automáticas desde servidores en la nube. Descargá los sonidos a mano
-(filtrá por licencia CC0) y subilos a `TECNOFIX_R05/10_Sonidos/`; desde ahí se cargan como biblioteca de `real-sfx`.
+(filtrá por licencia CC0) y subilos a `TECNOFIX_R05/13_Sonidos/`; desde ahí se cargan como biblioteca de `real-sfx`.
+Desde acá sí se puede buscar en la API de Freesound y bajar las vistas previas en alta calidad (mp3): ya hay 27 temas y 55 efectos CC0 en `TECNOFIX_R05/13_Sonidos/` (ver su LEEME).
 
 ## motionmaxxing
 
