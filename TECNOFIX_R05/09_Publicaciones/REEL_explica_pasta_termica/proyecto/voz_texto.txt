@@ -1,0 +1,8 @@
+[curious] ¿Tu compu o tu consola se calienta y se apaga sola? Muchas veces, la culpa es de algo muy chiquito: la pasta térmica.
+[confident] Adentro, el procesador genera mucho calor. Arriba lleva un disipador de metal, que se encarga de sacarlo.
+[curious] Pero si los mirás de muy cerca, ninguna de las dos superficies es lisa: quedan huequitos llenos de aire... y el aire casi no deja pasar el calor.
+[confident] La pasta térmica rellena esos huecos, para que el calor pase del chip al disipador sin trabas.
+[serious] Con los años, se seca y se cuartea. Vuelven los huecos, el calor se queda en el chip, el ventilador grita... y el equipo se pone lento o se apaga para protegerse.
+[confident] Así estaba la pasta de esta Play 3: reseca. Se apagaba a los veinte minutos de juego.
+[confident] La solución: limpiar bien y poner pasta nueva.
+[excited] Si tu equipo calienta de más, escribinos y lo revisamos.

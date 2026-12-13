@@ -1,0 +1,977 @@
+{
+ "voz": "voz.mp3",
+ "motor": "asr",
+ "velocidad": 1.0,
+ "id": "8b8e3b068b5c",
+ "duracion": 50.74,
+ "frases": [
+  {
+   "texto": "¿Tu compu o tu consola se calienta y se apaga sola? Muchas veces, la culpa es de algo muy chiquito: la pasta térmica.",
+   "inicio": 0.02,
+   "fin": 7.38,
+   "palabras": [
+    {
+     "w": "¿Tu",
+     "t": 0.02,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "compu",
+     "t": 0.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "o",
+     "t": 0.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tu",
+     "t": 0.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "consola",
+     "t": 1.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 1.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calienta",
+     "t": 1.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 2.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 2.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "apaga",
+     "t": 2.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "sola?",
+     "t": 2.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Muchas",
+     "t": 3.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "veces,",
+     "t": 3.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "la",
+     "t": 4.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "culpa",
+     "t": 4.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "es",
+     "t": 4.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 4.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "algo",
+     "t": 5.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "muy",
+     "t": 5.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "chiquito:",
+     "t": 5.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "la",
+     "t": 6.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pasta",
+     "t": 6.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "térmica.",
+     "t": 6.8,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Adentro, el procesador genera mucho calor. Arriba lleva un disipador de metal, que se encarga de sacarlo.",
+   "inicio": 7.54,
+   "fin": 13.41,
+   "palabras": [
+    {
+     "w": "Adentro,",
+     "t": 7.54,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 8.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "procesador",
+     "t": 8.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "genera",
+     "t": 9.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "mucho",
+     "t": 9.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calor.",
+     "t": 9.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Arriba",
+     "t": 10.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lleva",
+     "t": 10.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "un",
+     "t": 11.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "disipador",
+     "t": 11.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 11.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "metal,",
+     "t": 11.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "que",
+     "t": 12.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 12.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "encarga",
+     "t": 12.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 12.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "sacarlo.",
+     "t": 12.96,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Pero si los mirás de muy cerca, ninguna de las dos superficies es lisa: quedan huequitos llenos de aire... y el aire casi no deja pasar el calor.",
+   "inicio": 13.57,
+   "fin": 21.74,
+   "palabras": [
+    {
+     "w": "Pero",
+     "t": 13.57,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "si",
+     "t": 13.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "los",
+     "t": 13.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "mirás",
+     "t": 14.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 14.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "muy",
+     "t": 14.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "cerca,",
+     "t": 14.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "ninguna",
+     "t": 15.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 15.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "las",
+     "t": 16.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "dos",
+     "t": 16.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "superficies",
+     "t": 16.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "es",
+     "t": 16.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lisa:",
+     "t": 17.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "quedan",
+     "t": 17.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "huequitos",
+     "t": 18.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "llenos",
+     "t": 18.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 18.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "aire...",
+     "t": 19.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 19.52,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 19.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "aire",
+     "t": 19.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "casi",
+     "t": 20.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "no",
+     "t": 20.56,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "deja",
+     "t": 20.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pasar",
+     "t": 21.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 21.36,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calor.",
+     "t": 21.44,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "La pasta térmica rellena esos huecos, para que el calor pase del chip al disipador sin trabas.",
+   "inicio": 21.9,
+   "fin": 27.28,
+   "palabras": [
+    {
+     "w": "La",
+     "t": 21.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pasta",
+     "t": 22.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "térmica",
+     "t": 22.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "rellena",
+     "t": 22.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "esos",
+     "t": 23.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "huecos,",
+     "t": 23.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "para",
+     "t": 24.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "que",
+     "t": 24.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 24.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calor",
+     "t": 24.56,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pase",
+     "t": 24.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "del",
+     "t": 25.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "chip",
+     "t": 25.36,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "al",
+     "t": 25.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "disipador",
+     "t": 25.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "sin",
+     "t": 26.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "trabas.",
+     "t": 26.72,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Con los años, se seca y se cuartea. Vuelven los huecos, el calor se queda en el chip, el ventilador grita... y el equipo se pone lento o se apaga para protegerse.",
+   "inicio": 27.44,
+   "fin": 37.18,
+   "palabras": [
+    {
+     "w": "Con",
+     "t": 27.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "los",
+     "t": 27.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "años,",
+     "t": 27.84,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 28.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "seca",
+     "t": 28.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 28.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 29.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "cuartea.",
+     "t": 29.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Vuelven",
+     "t": 30.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "los",
+     "t": 30.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "huecos,",
+     "t": 30.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 31.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calor",
+     "t": 31.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 31.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "queda",
+     "t": 31.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "en",
+     "t": 32.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 32.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "chip,",
+     "t": 32.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 32.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "ventilador",
+     "t": 32.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "grita...",
+     "t": 33.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 34.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "el",
+     "t": 34.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "equipo",
+     "t": 34.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 34.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pone",
+     "t": 34.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lento",
+     "t": 35.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "o",
+     "t": 35.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 35.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "apaga",
+     "t": 35.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "para",
+     "t": 36.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "protegerse.",
+     "t": 36.56,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Así estaba la pasta de esta Play 3: reseca. Se apagaba a los veinte minutos de juego.",
+   "inicio": 37.34,
+   "fin": 42.73,
+   "palabras": [
+    {
+     "w": "Así",
+     "t": 37.36,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "estaba",
+     "t": 37.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "la",
+     "t": 38.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pasta",
+     "t": 38.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 38.67,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "esta",
+     "t": 38.84,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Play",
+     "t": 38.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "3:",
+     "t": 39.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "reseca.",
+     "t": 39.68,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Se",
+     "t": 40.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "apagaba",
+     "t": 40.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "a",
+     "t": 41.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "los",
+     "t": 41.36,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "veinte",
+     "t": 41.52,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "minutos",
+     "t": 41.92,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 42.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "juego.",
+     "t": 42.4,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "La solución: limpiar bien y poner pasta nueva.",
+   "inicio": 42.89,
+   "fin": 45.92,
+   "palabras": [
+    {
+     "w": "La",
+     "t": 42.89,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "solución:",
+     "t": 43.04,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "limpiar",
+     "t": 43.76,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "bien",
+     "t": 44.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 44.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "poner",
+     "t": 44.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pasta",
+     "t": 45.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "nueva.",
+     "t": 45.6,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Si tu equipo calienta de más, escribinos y lo revisamos.",
+   "inicio": 46.08,
+   "fin": 49.26,
+   "palabras": [
+    {
+     "w": "Si",
+     "t": 46.08,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tu",
+     "t": 46.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "equipo",
+     "t": 46.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calienta",
+     "t": 46.64,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "de",
+     "t": 47.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "más,",
+     "t": 47.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "escribinos",
+     "t": 47.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 48.32,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lo",
+     "t": 48.48,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "revisamos.",
+     "t": 48.64,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  }
+ ]
+}

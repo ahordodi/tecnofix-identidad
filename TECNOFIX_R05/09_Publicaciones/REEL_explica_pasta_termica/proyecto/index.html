@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-400.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-500.ttf") format("truetype"); font-weight: 500; }
+@font-face { font-family: "Space Grotesk"; src: url("assets/fonts/SpaceGrotesk-700.ttf") format("truetype"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #142C3A; }
+body { font-family: "Space Grotesk", sans-serif; color: #F7F4ED; }
+#root { position: absolute; inset: 0; }
+#fondo { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 35%, #1B3A4C 0%, #142C3A 55%, #0F2230 100%); }
+#reja { position: absolute; left: -120px; top: -120px; width: 1320px; height: 2160px; opacity: 0.18;
+  background-image: linear-gradient(#B7C3C933 2px, transparent 2px), linear-gradient(90deg, #B7C3C933 2px, transparent 2px); background-size: 60px 60px; }
+#cabecera { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; }
+.pildora { display: flex; align-items: center; gap: 14px; background: #1C3A4C; border: 2px solid #B7C3C955; border-radius: 40px; padding: 14px 30px;
+  font-weight: 500; font-size: 32px; letter-spacing: 0.08em; }
+.punto { width: 16px; height: 16px; border-radius: 50%; background: #F08A25; }
+.titulo { position: absolute; left: 90px; right: 90px; text-align: center; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
+.naranja { color: #F08A25; }
+svg { position: absolute; overflow: visible; }
+#escenario { left: 40px; top: 380px; width: 1080px; height: 960px; }
+#lupa { position: absolute; left: 200px; top: 430px; width: 760px; height: 760px; border-radius: 50%; overflow: hidden; background: #0F2230;
+  box-shadow: 0 0 0 10px #F7F4ED, 0 40px 80px rgba(0,0,0,0.5); opacity: 0; }
+#lupa svg { left: 0; top: 0; width: 760px; height: 760px; overflow: hidden; }
+.etq { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: 0.06em; }
+#marco { position: absolute; left: 165px; top: 340px; width: 750px; height: 1000px; border-radius: 28px; overflow: hidden; border: 8px solid #F7F4ED;
+  box-shadow: 0 40px 90px rgba(0,0,0,0.55); background: #000; }
+#marco img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sello { position: absolute; left: 50%; padding: 16px 34px; border-radius: 18px; font-weight: 700; font-size: 44px; white-space: nowrap; }
+.sub { position: absolute; left: 60px; right: 60px; top: 1400px; text-align: center; }
+.subin { display: inline-block; font-weight: 700; font-size: 66px; line-height: 1.12; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+.subin span { color: #F7F4ED; }
+#cta-tit { top: 300px; font-size: 104px; }
+.boton { position: absolute; left: 50%; top: 1420px; background: #F08A25; color: #142C3A; font-weight: 700; font-size: 58px; padding: 26px 54px; border-radius: 60px; white-space: nowrap; }
+#cta-user { position: absolute; left: 0; right: 0; top: 1570px; text-align: center; font-weight: 500; font-size: 44px; color: #B7C3C9; }
+.fx { position: absolute; left: 150px; top: 480px; width: 760px; height: 950px; object-fit: contain; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="50.74" data-width="1080" data-height="1920">
+  <div id="fondo"><div id="reja"></div></div>
+
+  <!-- 1 · gancho -->
+  <div id="s1" class="clip" data-start="0" data-duration="7.44" data-track-index="1">
+    <div id="t1" class="titulo" style="top:370px;font-size:132px">¿SE APAGA<br><span class="naranja">SOLA?</span></div>
+    <div id="t2" class="titulo" style="top:370px;font-size:104px;opacity:0">La culpa:<br><span id="t2b" class="naranja" style="opacity:0">la pasta térmica</span></div>
+    <svg id="consola" viewBox="0 0 1080 700" style="left:0;top:700px;width:1080px;height:700px">
+      <g id="ondas">
+        <path id="o1" d="M380,250 q30,-40 0,-80 q-30,-40 0,-80" fill="none" stroke="#F08A25" stroke-width="12" stroke-linecap="round" opacity="0"/>
+        <path id="o2" d="M540,240 q30,-40 0,-80 q-30,-40 0,-80" fill="none" stroke="#F08A25" stroke-width="12" stroke-linecap="round" opacity="0"/>
+        <path id="o3" d="M700,250 q30,-40 0,-80 q-30,-40 0,-80" fill="none" stroke="#F08A25" stroke-width="12" stroke-linecap="round" opacity="0"/>
+      </g>
+      <g id="caja">
+        <rect x="220" y="290" width="640" height="190" rx="34" fill="#1C3A4C" stroke="#F7F4ED" stroke-width="6"/>
+        <rect x="260" y="330" width="380" height="16" rx="8" fill="#B7C3C9" opacity="0.35"/>
+        <rect x="260" y="364" width="300" height="16" rx="8" fill="#B7C3C9" opacity="0.25"/>
+        <circle id="led" cx="800" cy="430" r="16" fill="#3FBF7F"/>
+        <rect x="270" y="480" width="70" height="22" rx="6" fill="#1C3A4C" stroke="#F7F4ED" stroke-width="4"/>
+        <rect x="740" y="480" width="70" height="22" rx="6" fill="#1C3A4C" stroke="#F7F4ED" stroke-width="4"/>
+      </g>
+      <g id="tubo" opacity="0">
+        <rect x="300" y="300" width="380" height="120" rx="26" fill="#F7F4ED"/>
+        <rect x="300" y="300" width="70" height="120" rx="14" fill="#B7C3C9"/>
+        <path d="M680,330 L760,345 L760,375 L680,390 Z" fill="#B7C3C9"/>
+        <text x="500" y="378" text-anchor="middle" class="etq" fill="#142C3A" font-size="40">PASTA</text>
+        <ellipse id="gota" cx="800" cy="360" rx="0" ry="0" fill="#BFC4CA"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- termómetro, de 0 al cierre -->
+  <svg id="termo" class="clip" data-start="0" data-duration="45.96" data-track-index="2" viewBox="0 0 140 620" style="left:40px;top:600px;width:140px;height:620px">
+    <text x="70" y="40" text-anchor="middle" class="etq" fill="#B7C3C9" font-size="34">°C</text>
+    <rect x="48" y="70" width="44" height="440" rx="22" fill="#0F2230" stroke="#B7C3C9" stroke-width="4"/>
+    <rect id="mercurio" x="58" y="470" width="24" height="40" rx="12" fill="#F08A25"/>
+    <circle id="bulbo" cx="70" cy="545" r="44" fill="#F08A25" stroke="#B7C3C9" stroke-width="4"/>
+  </svg>
+
+  <!-- 2-5 · diagrama que crece -->
+  <div id="diag" class="clip" data-start="7.44" data-duration="38.52" data-track-index="1">
+    <svg id="escenario" viewBox="0 0 1080 960">
+      <g id="placa" opacity="0">
+        <rect x="170" y="760" width="800" height="56" rx="10" fill="#2F6B4E"/>
+        <rect x="190" y="782" width="220" height="6" rx="3" fill="#5FAF83"/><rect x="700" y="782" width="250" height="6" rx="3" fill="#5FAF83"/>
+      </g>
+      <g id="chip" opacity="0">
+        <rect x="330" y="650" width="420" height="110" rx="12" fill="#23272D"/>
+        <rect x="420" y="612" width="240" height="40" rx="6" fill="#A9B3BC"/>
+        <rect id="brillo" x="420" y="612" width="240" height="40" rx="6" fill="#E5483B" opacity="0"/>
+      </g>
+      <rect id="pastad" x="420" y="590" width="240" height="22" fill="#BFC4CA" opacity="0"/>
+      <g id="disip-mov"><g id="disip" opacity="0">
+        <rect x="300" y="470" width="480" height="120" rx="8" fill="#C9D1D8"/>
+        <rect x="312" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="364" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="416" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="468" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="520" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="572" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="624" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="676" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/><rect x="728" y="190" width="26" height="290" rx="5" fill="#B5BFC8"/>
+      </g></g>
+      <g id="flechasd"><g id="fd0_0" opacity="0"><path d="M444.0,16.0 L470,-10.0 L496.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd0_1" opacity="0"><path d="M444.0,16.0 L470,-10.0 L496.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd0_2" opacity="0"><path d="M444.0,16.0 L470,-10.0 L496.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd1_0" opacity="0"><path d="M514.0,16.0 L540,-10.0 L566.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd1_1" opacity="0"><path d="M514.0,16.0 L540,-10.0 L566.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd1_2" opacity="0"><path d="M514.0,16.0 L540,-10.0 L566.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd2_0" opacity="0"><path d="M584.0,16.0 L610,-10.0 L636.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd2_1" opacity="0"><path d="M584.0,16.0 L610,-10.0 L636.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fd2_2" opacity="0"><path d="M584.0,16.0 L610,-10.0 L636.0,16.0" fill="none" stroke="#F08A25" stroke-width="11.0" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+      <g id="vent" opacity="0">
+        <circle cx="540" cy="110" r="92" fill="#1C3A4C" stroke="#B7C3C9" stroke-width="6"/>
+        <g id="aspas"><path d="M540,110 C560,80 595,50 550,32 Z" fill="#B7C3C9" transform="rotate(0 540 110)"/><path d="M540,110 C560,80 595,50 550,32 Z" fill="#B7C3C9" transform="rotate(72 540 110)"/><path d="M540,110 C560,80 595,50 550,32 Z" fill="#B7C3C9" transform="rotate(144 540 110)"/><path d="M540,110 C560,80 595,50 550,32 Z" fill="#B7C3C9" transform="rotate(216 540 110)"/><path d="M540,110 C560,80 595,50 550,32 Z" fill="#B7C3C9" transform="rotate(288 540 110)"/></g>
+        <circle cx="540" cy="110" r="16" fill="#F7F4ED"/>
+      </g>
+      <g id="lbl-proc" opacity="0"><text x="540" y="722" text-anchor="middle" class="etq" fill="#F7F4ED" font-size="34">PROCESADOR</text></g>
+      <g id="lbl-dis" opacity="0"><text x="540" y="545" text-anchor="middle" class="etq" fill="#142C3A" font-size="38">DISIPADOR</text></g>
+      <g id="lbl-vent" opacity="0"><text x="660" y="90" class="etq" fill="#F08A25" font-size="34">¡A FONDO!</text></g>
+      <g id="lento" opacity="0"><rect x="700" y="230" width="300" height="84" rx="20" fill="#F08A25"/>
+        <text x="850" y="286" text-anchor="middle" class="etq" fill="#142C3A" font-size="44">LENTO</text></g>
+      <g id="apag" opacity="0">
+        <rect x="-80" y="-420" width="1240" height="1960" fill="#000" opacity="0.85"/>
+        <circle cx="540" cy="470" r="150" fill="none" stroke="#E5483B" stroke-width="22"/>
+        <rect x="529" y="280" width="22" height="170" rx="11" fill="#E5483B"/>
+        <text x="540" y="720" text-anchor="middle" class="etq" fill="#F7F4ED" font-size="64">SE APAGA</text>
+      </g>
+    </svg>
+    <div id="lupa">
+      <svg viewBox="0 0 800 800">
+        <defs><clipPath id="clipPasta"><rect id="rPasta" x="-20" y="0" width="0" height="800"/></clipPath>
+          <clipPath id="clipNueva"><rect id="rNueva" x="-20" y="0" width="0" height="800"/></clipPath></defs>
+        <polygon points="0,-10 -20,345.0 0,329.6 20,331.2 40,350.0 60,365.6 80,319.3 100,364.8 120,364.4 140,326.7 160,365.3 180,331.8 200,354.2 220,361.0 240,355.1 260,315.2 280,314.5 300,336.5 320,351.5 340,344.4 360,325.8 380,314.4 400,343.3 420,322.1 440,361.1 460,342.7 480,371.2 500,364.2 520,343.0 540,356.0 560,338.0 580,336.2 600,334.5 620,356.6 640,321.1 660,357.4 680,352.2 700,380.9 720,319.4 740,329.9 760,361.5 780,345.8 800,335.6 820,315.3 840,359.6 820,-10" fill="#C9D1D8"/>
+        <polygon points="-20,443.7 0,461.0 20,457.3 40,447.3 60,444.6 80,441.5 100,450.2 120,478.4 140,448.3 160,426.6 180,467.4 200,481.6 220,469.6 240,453.2 260,436.7 280,462.8 300,450.1 320,486.6 340,461.6 360,469.8 380,467.1 400,460.4 420,464.0 440,456.8 460,474.4 480,402.4 500,449.5 520,473.8 540,476.1 560,436.1 580,464.6 600,463.0 620,449.7 640,475.0 660,483.7 680,480.1 700,412.6 720,447.5 740,440.1 760,468.1 780,487.3 800,484.9 820,482.7 840,452.1 820,820 -20,820" fill="#A9B3BC"/>
+        <rect id="chipRojo" x="-20" y="380" width="860" height="440" fill="#E5483B" opacity="0"/>
+        <polygon points="-20,443.7 0,461.0 20,457.3 40,447.3 60,444.6 80,441.5 100,450.2 120,478.4 140,448.3 160,426.6 180,467.4 200,481.6 220,469.6 240,453.2 260,436.7 280,462.8 300,450.1 320,486.6 340,461.6 360,469.8 380,467.1 400,460.4 420,464.0 440,456.8 460,474.4 480,402.4 500,449.5 520,473.8 540,476.1 560,436.1 580,464.6 600,463.0 620,449.7 640,475.0 660,483.7 680,480.1 700,412.6 720,447.5 740,440.1 760,468.1 780,487.3 800,484.9 820,482.7 840,452.1 820,820 -20,820" fill="#A9B3BC" opacity="0.55"/>
+        <text x="400" y="190" text-anchor="middle" class="etq" fill="#142C3A" font-size="44">DISIPADOR</text>
+        <text x="400" y="700" text-anchor="middle" class="etq" fill="#142C3A" font-size="44">CHIP</text>
+        <polyline id="bordeM" points="-20,345.0 0,329.6 20,331.2 40,350.0 60,365.6 80,319.3 100,364.8 120,364.4 140,326.7 160,365.3 180,331.8 200,354.2 220,361.0 240,355.1 260,315.2 280,314.5 300,336.5 320,351.5 340,344.4 360,325.8 380,314.4 400,343.3 420,322.1 440,361.1 460,342.7 480,371.2 500,364.2 520,343.0 540,356.0 560,338.0 580,336.2 600,334.5 620,356.6 640,321.1 660,357.4 680,352.2 700,380.9 720,319.4 740,329.9 760,361.5 780,345.8 800,335.6 820,315.3 840,359.6" fill="none" stroke="#F08A25" stroke-width="7" opacity="0"/>
+        <polyline id="bordeC" points="-20,443.7 0,461.0 20,457.3 40,447.3 60,444.6 80,441.5 100,450.2 120,478.4 140,448.3 160,426.6 180,467.4 200,481.6 220,469.6 240,453.2 260,436.7 280,462.8 300,450.1 320,486.6 340,461.6 360,469.8 380,467.1 400,460.4 420,464.0 440,456.8 460,474.4 480,402.4 500,449.5 520,473.8 540,476.1 560,436.1 580,464.6 600,463.0 620,449.7 640,475.0 660,483.7 680,480.1 700,412.6 720,447.5 740,440.1 760,468.1 780,487.3 800,484.9 820,482.7 840,452.1" fill="none" stroke="#F08A25" stroke-width="7" opacity="0"/>
+        <polygon id="aire" points="-20,345.0 0,329.6 20,331.2 40,350.0 60,365.6 80,319.3 100,364.8 120,364.4 140,326.7 160,365.3 180,331.8 200,354.2 220,361.0 240,355.1 260,315.2 280,314.5 300,336.5 320,351.5 340,344.4 360,325.8 380,314.4 400,343.3 420,322.1 440,361.1 460,342.7 480,371.2 500,364.2 520,343.0 540,356.0 560,338.0 580,336.2 600,334.5 620,356.6 640,321.1 660,357.4 680,352.2 700,380.9 720,319.4 740,329.9 760,361.5 780,345.8 800,335.6 820,315.3 840,359.6 840,452.1 820,482.7 800,484.9 780,487.3 760,468.1 740,440.1 720,447.5 700,412.6 680,480.1 660,483.7 640,475.0 620,449.7 600,463.0 580,464.6 560,436.1 540,476.1 520,473.8 500,449.5 480,402.4 460,474.4 440,456.8 420,464.0 400,460.4 380,467.1 360,469.8 340,461.6 320,486.6 300,450.1 280,462.8 260,436.7 240,453.2 220,469.6 200,481.6 180,467.4 160,426.6 140,448.3 120,478.4 100,450.2 80,441.5 60,444.6 40,447.3 20,457.3 0,461.0 -20,443.7" fill="#7FD0FF" opacity="0"/>
+        <g id="pastaVieja" clip-path="url(#clipPasta)"><polygon id="pastaPoly" points="-20,345.0 0,329.6 20,331.2 40,350.0 60,365.6 80,319.3 100,364.8 120,364.4 140,326.7 160,365.3 180,331.8 200,354.2 220,361.0 240,355.1 260,315.2 280,314.5 300,336.5 320,351.5 340,344.4 360,325.8 380,314.4 400,343.3 420,322.1 440,361.1 460,342.7 480,371.2 500,364.2 520,343.0 540,356.0 560,338.0 580,336.2 600,334.5 620,356.6 640,321.1 660,357.4 680,352.2 700,380.9 720,319.4 740,329.9 760,361.5 780,345.8 800,335.6 820,315.3 840,359.6 840,452.1 820,482.7 800,484.9 780,487.3 760,468.1 740,440.1 720,447.5 700,412.6 680,480.1 660,483.7 640,475.0 620,449.7 600,463.0 580,464.6 560,436.1 540,476.1 520,473.8 500,449.5 480,402.4 460,474.4 440,456.8 420,464.0 400,460.4 380,467.1 360,469.8 340,461.6 320,486.6 300,450.1 280,462.8 260,436.7 240,453.2 220,469.6 200,481.6 180,467.4 160,426.6 140,448.3 120,478.4 100,450.2 80,441.5 60,444.6 40,447.3 20,457.3 0,461.0 -20,443.7" fill="#BFC4CA"/>
+          <g id="grietas"><polyline class="grieta" points="110,385.5 130,396.5 88,407.5 158,418.5 60,429.5" fill="none" stroke="#3A2F25" stroke-width="6" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/><polyline class="grieta" points="300,371.3 320,382.3 278,393.3 348,404.3 250,415.3" fill="none" stroke="#3A2F25" stroke-width="6" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/><polyline class="grieta" points="430,371.05 450,382.05 408,393.05 478,404.05 380,415.05" fill="none" stroke="#3A2F25" stroke-width="6" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/><polyline class="grieta" points="560,365.05 580,376.05 538,387.05 608,398.05 510,409.05" fill="none" stroke="#3A2F25" stroke-width="6" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/><polyline class="grieta" points="690,394.15 710,405.15 668,416.15 738,427.15 640,438.15" fill="none" stroke="#3A2F25" stroke-width="6" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/></g><g id="burbujas" opacity="0"><ellipse cx="80" cy="380.4" rx="30" ry="13" fill="#7FD0FF" opacity="0.85"/><ellipse cx="240" cy="404.15" rx="30" ry="13" fill="#7FD0FF" opacity="0.85"/><ellipse cx="380" cy="390.75" rx="30" ry="13" fill="#7FD0FF" opacity="0.85"/><ellipse cx="540" cy="416.05" rx="30" ry="13" fill="#7FD0FF" opacity="0.85"/><ellipse cx="620" cy="403.15" rx="30" ry="13" fill="#7FD0FF" opacity="0.85"/><ellipse cx="760" cy="414.8" rx="30" ry="13" fill="#7FD0FF" opacity="0.85"/></g></g>
+        <g id="pastaNueva" clip-path="url(#clipNueva)"><polygon points="-20,345.0 0,329.6 20,331.2 40,350.0 60,365.6 80,319.3 100,364.8 120,364.4 140,326.7 160,365.3 180,331.8 200,354.2 220,361.0 240,355.1 260,315.2 280,314.5 300,336.5 320,351.5 340,344.4 360,325.8 380,314.4 400,343.3 420,322.1 440,361.1 460,342.7 480,371.2 500,364.2 520,343.0 540,356.0 560,338.0 580,336.2 600,334.5 620,356.6 640,321.1 660,357.4 680,352.2 700,380.9 720,319.4 740,329.9 760,361.5 780,345.8 800,335.6 820,315.3 840,359.6 840,452.1 820,482.7 800,484.9 780,487.3 760,468.1 740,440.1 720,447.5 700,412.6 680,480.1 660,483.7 640,475.0 620,449.7 600,463.0 580,464.6 560,436.1 540,476.1 520,473.8 500,449.5 480,402.4 460,474.4 440,456.8 420,464.0 400,460.4 380,467.1 360,469.8 340,461.6 320,486.6 300,450.1 280,462.8 260,436.7 240,453.2 220,469.6 200,481.6 180,467.4 160,426.6 140,448.3 120,478.4 100,450.2 80,441.5 60,444.6 40,447.3 20,457.3 0,461.0 -20,443.7" fill="#BFC4CA"/></g>
+        <g id="lbl-aire" opacity="0"><rect x="560" y="300" width="190" height="64" rx="16" fill="#142C3A"/>
+          <text x="655" y="345" text-anchor="middle" class="etq" fill="#7FD0FF" font-size="38">AIRE</text></g>
+        <g id="lbl-pasta" opacity="0"><rect x="215" y="230" width="370" height="64" rx="16" fill="#142C3A"/>
+          <text x="400" y="275" text-anchor="middle" class="etq" fill="#F7F4ED" font-size="36">PASTA TÉRMICA</text></g>
+        <g id="flechasm"><g id="fm0_0" opacity="0"><path d="M186.2,20.8 L220,-13.0 L253.8,20.8" fill="none" stroke="#F08A25" stroke-width="14.3" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fm0_1" opacity="0"><path d="M186.2,20.8 L220,-13.0 L253.8,20.8" fill="none" stroke="#F08A25" stroke-width="14.3" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fm1_0" opacity="0"><path d="M366.2,20.8 L400,-13.0 L433.8,20.8" fill="none" stroke="#F08A25" stroke-width="14.3" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fm1_1" opacity="0"><path d="M366.2,20.8 L400,-13.0 L433.8,20.8" fill="none" stroke="#F08A25" stroke-width="14.3" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fm2_0" opacity="0"><path d="M556.2,20.8 L590,-13.0 L623.8,20.8" fill="none" stroke="#F08A25" stroke-width="14.3" stroke-linecap="round" stroke-linejoin="round"/></g><g id="fm2_1" opacity="0"><path d="M556.2,20.8 L590,-13.0 L623.8,20.8" fill="none" stroke="#F08A25" stroke-width="14.3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+        <g id="cruz" opacity="0"><circle cx="400" cy="560" r="70" fill="#E5483B"/>
+          <path d="M370,530 L430,590 M430,530 L370,590" stroke="#F7F4ED" stroke-width="14" stroke-linecap="round"/></g>
+        <g id="tilde" opacity="0"><circle cx="620" cy="175" r="66" fill="#3FBF7F"/>
+          <path d="M588,177 L612,201 L655,153" fill="none" stroke="#F7F4ED" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <g id="trapo" opacity="0"><g transform="rotate(-10 -110 400)"><path d="M-215,330 Q-160,312 -100,326 Q-40,318 -10,340 Q4,400 -8,462 Q-60,480 -110,470 Q-170,484 -212,466 Q-228,400 -215,330 Z" fill="#F7F4ED" stroke="#B7C3C9" stroke-width="5"/><path d="M-180,350 Q-170,400 -184,452 M-120,342 Q-108,400 -124,460 M-60,346 Q-50,400 -62,456" fill="none" stroke="#B7C3C9" stroke-width="5" stroke-linecap="round"/><path d="M-212,440 Q-120,450 -10,436" fill="none" stroke="#8E8170" stroke-width="10" stroke-linecap="round" opacity="0.8"/></g></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 6 · caso real -->
+  <div id="s6" class="clip" data-start="37.22" data-duration="5.55" data-track-index="3">
+    <div id="marco"><img src="assets/pasta_reseca.jpg" alt="Pasta térmica reseca de una PlayStation 3" /></div>
+    <div id="sello1" class="sello" style="top:300px;background:#F08A25;color:#142C3A;opacity:0">PLAY 3 · PASTA RESECA</div>
+    <div id="sello2" class="sello" style="top:1260px;background:#E5483B;color:#F7F4ED;opacity:0">Se apagaba a los 20 min</div>
+  </div>
+
+  <!-- 8 · cierre -->
+  <div id="s8" class="clip" data-start="45.96" data-duration="4.78" data-track-index="1">
+    <div id="cta-tit" class="titulo">¿Tu equipo<br><span class="naranja">calienta de más?</span></div>
+    <div id="cta-btn" class="boton" style="opacity:0">Escribinos por WhatsApp</div>
+    <div id="cta-user" style="opacity:0">@tecno_fixva · TECNOFIX · Villa Ángela</div>
+  </div>
+  <video id="fx1" class="clip fx" src="assets/fixie_senala.webm" muted playsinline data-start="46.06" data-duration="2.80" data-track-index="4"></video>
+  <video id="fx2" class="clip fx" src="assets/fixie_pulgar.webm" muted playsinline data-start="48.86" data-duration="1.88" data-track-index="4"></video>
+
+  <div id="cabecera"><div class="pildora"><div class="punto"></div>TECNOFIX EXPLICA</div></div>
+
+  <div id="sub0" class="clip sub" data-start="0.00" data-duration="1.52" data-track-index="5"><div class="subin"><span id="w0_0">¿Tu</span> <span id="w0_1">compu</span> <span id="w0_2">o</span> <span id="w0_3">tu</span> <span id="w0_4">consola</span> <span id="w0_5">se</span></div></div><div id="sub1" class="clip sub" data-start="1.52" data-duration="1.68" data-track-index="5"><div class="subin"><span id="w1_0">calienta</span> <span id="w1_1">y</span> <span id="w1_2">se</span> <span id="w1_3">apaga</span> <span id="w1_4">sola?</span></div></div><div id="sub2" class="clip sub" data-start="3.20" data-duration="0.80" data-track-index="5"><div class="subin"><span id="w2_0">Muchas</span> <span id="w2_1">veces,</span></div></div><div id="sub3" class="clip sub" data-start="4.00" data-duration="2.16" data-track-index="5"><div class="subin"><span id="w3_0">la</span> <span id="w3_1">culpa</span> <span id="w3_2">es</span> <span id="w3_3">de</span> <span id="w3_4">algo</span> <span id="w3_5">muy</span> <span id="w3_6">chiquito:</span></div></div><div id="sub4" class="clip sub" data-start="6.16" data-duration="1.30" data-track-index="5"><div class="subin"><span id="w4_0">la</span> <span id="w4_1">pasta</span> <span id="w4_2">térmica.</span></div></div><div id="sub5" class="clip sub" data-start="7.46" data-duration="1.90" data-track-index="5"><div class="subin"><span id="w5_0">Adentro,</span> <span id="w5_1">el</span> <span id="w5_2">procesador</span> <span id="w5_3">genera</span></div></div><div id="sub6" class="clip sub" data-start="9.36" data-duration="0.80" data-track-index="5"><div class="subin"><span id="w6_0">mucho</span> <span id="w6_1">calor.</span></div></div><div id="sub7" class="clip sub" data-start="10.16" data-duration="1.44" data-track-index="5"><div class="subin"><span id="w7_0">Arriba</span> <span id="w7_1">lleva</span> <span id="w7_2">un</span> <span id="w7_3">disipador</span></div></div><div id="sub8" class="clip sub" data-start="11.60" data-duration="1.28" data-track-index="5"><div class="subin"><span id="w8_0">de</span> <span id="w8_1">metal,</span> <span id="w8_2">que</span> <span id="w8_3">se</span> <span id="w8_4">encarga</span> <span id="w8_5">de</span></div></div><div id="sub9" class="clip sub" data-start="12.88" data-duration="0.61" data-track-index="5"><div class="subin"><span id="w9_0">sacarlo.</span></div></div><div id="sub10" class="clip sub" data-start="13.49" data-duration="1.87" data-track-index="5"><div class="subin"><span id="w10_0">Pero</span> <span id="w10_1">si</span> <span id="w10_2">los</span> <span id="w10_3">mirás</span> <span id="w10_4">de</span> <span id="w10_5">muy</span> <span id="w10_6">cerca,</span></div></div><div id="sub11" class="clip sub" data-start="15.36" data-duration="1.52" data-track-index="5"><div class="subin"><span id="w11_0">ninguna</span> <span id="w11_1">de</span> <span id="w11_2">las</span> <span id="w11_3">dos</span> <span id="w11_4">superficies</span></div></div><div id="sub12" class="clip sub" data-start="16.88" data-duration="1.68" data-track-index="5"><div class="subin"><span id="w12_0">es</span> <span id="w12_1">lisa:</span> <span id="w12_2">quedan</span> <span id="w12_3">huequitos</span></div></div><div id="sub13" class="clip sub" data-start="18.56" data-duration="0.88" data-track-index="5"><div class="subin"><span id="w13_0">llenos</span> <span id="w13_1">de</span> <span id="w13_2">aire...</span></div></div><div id="sub14" class="clip sub" data-start="19.44" data-duration="1.84" data-track-index="5"><div class="subin"><span id="w14_0">y</span> <span id="w14_1">el</span> <span id="w14_2">aire</span> <span id="w14_3">casi</span> <span id="w14_4">no</span> <span id="w14_5">deja</span> <span id="w14_6">pasar</span></div></div><div id="sub15" class="clip sub" data-start="21.28" data-duration="0.56" data-track-index="5"><div class="subin"><span id="w15_0">el</span> <span id="w15_1">calor.</span></div></div><div id="sub16" class="clip sub" data-start="21.84" data-duration="1.76" data-track-index="5"><div class="subin"><span id="w16_0">La</span> <span id="w16_1">pasta</span> <span id="w16_2">térmica</span> <span id="w16_3">rellena</span> <span id="w16_4">esos</span></div></div><div id="sub17" class="clip sub" data-start="23.60" data-duration="1.12" data-track-index="5"><div class="subin"><span id="w17_0">huecos,</span> <span id="w17_1">para</span> <span id="w17_2">que</span> <span id="w17_3">el</span> <span id="w17_4">calor</span></div></div><div id="sub18" class="clip sub" data-start="24.72" data-duration="1.68" data-track-index="5"><div class="subin"><span id="w18_0">pase</span> <span id="w18_1">del</span> <span id="w18_2">chip</span> <span id="w18_3">al</span> <span id="w18_4">disipador</span></div></div><div id="sub19" class="clip sub" data-start="26.40" data-duration="0.96" data-track-index="5"><div class="subin"><span id="w19_0">sin</span> <span id="w19_1">trabas.</span></div></div><div id="sub20" class="clip sub" data-start="27.36" data-duration="0.80" data-track-index="5"><div class="subin"><span id="w20_0">Con</span> <span id="w20_1">los</span> <span id="w20_2">años,</span></div></div><div id="sub21" class="clip sub" data-start="28.16" data-duration="1.76" data-track-index="5"><div class="subin"><span id="w21_0">se</span> <span id="w21_1">seca</span> <span id="w21_2">y</span> <span id="w21_3">se</span> <span id="w21_4">cuartea.</span></div></div><div id="sub22" class="clip sub" data-start="29.92" data-duration="1.20" data-track-index="5"><div class="subin"><span id="w22_0">Vuelven</span> <span id="w22_1">los</span> <span id="w22_2">huecos,</span></div></div><div id="sub23" class="clip sub" data-start="31.12" data-duration="1.52" data-track-index="5"><div class="subin"><span id="w23_0">el</span> <span id="w23_1">calor</span> <span id="w23_2">se</span> <span id="w23_3">queda</span> <span id="w23_4">en</span> <span id="w23_5">el</span> <span id="w23_6">chip,</span></div></div><div id="sub24" class="clip sub" data-start="32.64" data-duration="1.36" data-track-index="5"><div class="subin"><span id="w24_0">el</span> <span id="w24_1">ventilador</span> <span id="w24_2">grita...</span></div></div><div id="sub25" class="clip sub" data-start="34.00" data-duration="1.52" data-track-index="5"><div class="subin"><span id="w25_0">y</span> <span id="w25_1">el</span> <span id="w25_2">equipo</span> <span id="w25_3">se</span> <span id="w25_4">pone</span> <span id="w25_5">lento</span></div></div><div id="sub26" class="clip sub" data-start="35.52" data-duration="1.76" data-track-index="5"><div class="subin"><span id="w26_0">o</span> <span id="w26_1">se</span> <span id="w26_2">apaga</span> <span id="w26_3">para</span> <span id="w26_4">protegerse.</span></div></div><div id="sub27" class="clip sub" data-start="37.28" data-duration="1.52" data-track-index="5"><div class="subin"><span id="w27_0">Así</span> <span id="w27_1">estaba</span> <span id="w27_2">la</span> <span id="w27_3">pasta</span> <span id="w27_4">de</span> <span id="w27_5">esta</span></div></div><div id="sub28" class="clip sub" data-start="38.80" data-duration="1.60" data-track-index="5"><div class="subin"><span id="w28_0">Play</span> <span id="w28_1">3:</span> <span id="w28_2">reseca.</span></div></div><div id="sub29" class="clip sub" data-start="40.40" data-duration="1.76" data-track-index="5"><div class="subin"><span id="w29_0">Se</span> <span id="w29_1">apagaba</span> <span id="w29_2">a</span> <span id="w29_3">los</span> <span id="w29_4">veinte</span> <span id="w29_5">minutos</span></div></div><div id="sub30" class="clip sub" data-start="42.16" data-duration="0.65" data-track-index="5"><div class="subin"><span id="w30_0">de</span> <span id="w30_1">juego.</span></div></div><div id="sub31" class="clip sub" data-start="42.81" data-duration="0.87" data-track-index="5"><div class="subin"><span id="w31_0">La</span> <span id="w31_1">solución:</span></div></div><div id="sub32" class="clip sub" data-start="43.68" data-duration="1.84" data-track-index="5"><div class="subin"><span id="w32_0">limpiar</span> <span id="w32_1">bien</span> <span id="w32_2">y</span> <span id="w32_3">poner</span> <span id="w32_4">pasta</span></div></div><div id="sub33" class="clip sub" data-start="45.52" data-duration="0.44" data-track-index="5"><div class="subin"><span id="w33_0">nueva.</span></div></div>
+
+  <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-volume="1" data-track-index="7"></audio>
+  <audio id="sfx0" class="clip" src="assets/sfx/whoosh.mp3" data-start="7.44" data-volume="0.3" data-track-index="8"></audio>
+<audio id="sfx1" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.68" data-volume="0.3" data-track-index="9"></audio>
+<audio id="sfx2" class="clip" src="assets/sfx/pop.mp3" data-start="8.32" data-volume="0.35" data-track-index="10"></audio>
+<audio id="sfx3" class="clip" src="assets/sfx/pop.mp3" data-start="11.37" data-volume="0.35" data-track-index="8"></audio>
+<audio id="sfx4" class="clip" src="assets/sfx/pop.mp3" data-start="19.12" data-volume="0.35" data-track-index="9"></audio>
+<audio id="sfx5" class="clip" src="assets/sfx/pop.mp3" data-start="22.08" data-volume="0.3" data-track-index="10"></audio>
+<audio id="sfx6" class="clip" src="assets/sfx/ding.mp3" data-start="26.72" data-volume="0.22" data-track-index="8"></audio>
+<audio id="sfx7" class="clip" src="assets/sfx/crack.mp3" data-start="29.20" data-volume="0.4" data-track-index="9"></audio>
+<audio id="sfx8" class="clip" src="assets/sfx/ventilador.mp3" data-start="32.78" data-volume="0.45" data-track-index="10"></audio>
+<audio id="sfx9" class="clip" src="assets/sfx/apagado.mp3" data-start="35.92" data-volume="0.35" data-track-index="8"></audio>
+<audio id="sfx10" class="clip" src="assets/sfx/whoosh.mp3" data-start="37.22" data-volume="0.3" data-track-index="9"></audio>
+<audio id="sfx11" class="clip" src="assets/sfx/pop.mp3" data-start="39.68" data-volume="0.3" data-track-index="10"></audio>
+<audio id="sfx12" class="clip" src="assets/sfx/whoosh.mp3" data-start="42.77" data-volume="0.25" data-track-index="8"></audio>
+<audio id="sfx13" class="clip" src="assets/sfx/ding.mp3" data-start="45.80" data-volume="0.22" data-track-index="9"></audio>
+<audio id="sfx14" class="clip" src="assets/sfx/whoosh.mp3" data-start="45.96" data-volume="0.3" data-track-index="10"></audio>
+<audio id="sfx15" class="clip" src="assets/sfx/pop.mp3" data-start="47.60" data-volume="0.35" data-track-index="8"></audio>
+<audio id="sfx16" class="clip" src="assets/sfx/apagado.mp3" data-start="2.32" data-volume="0.18" data-track-index="9"></audio>
+</div>
+<script>
+const T = {"apaga": 2.32, "culpa": 4.24, "pasta1": 6.4, "adentro": 7.54, "procesador": 8.32, "calor2": 9.68, "disipador": 11.12, "sacarlo": 12.96, "cerca": 14.88, "superficies": 16.32, "huequitos": 18.0, "aire": 19.12, "nodeja": 20.56, "pasta4": 22.08, "rellena": 22.88, "pase": 24.8, "trabas": 26.72, "seca": 28.48, "cuartea": 29.2, "vuelven": 30.0, "calor5": 31.28, "chip5": 32.24, "ventilador": 32.88, "lento": 35.12, "apaga5": 35.92, "asi": 37.36, "reseca": 39.68, "veinte": 41.52, "solucion": 42.89, "limpiar": 43.76, "poner": 44.8, "nueva": 45.6, "si": 46.08, "escribinos": 47.6, "revisamos": 48.64};
+const tl = gsap.timeline({ paused: true });
+const E = "power3.out";
+// fondo que se mueve despacio
+tl.fromTo("#reja", { x: 0, y: 0 }, { x: 60, y: 120, duration: 50.74, ease: "none" }, 0);
+// 1 · gancho
+tl.fromTo("#t1", { scale: 1.08 }, { scale: 1, duration: 0.5, ease: E }, 0);
+for (let k = 0; k < 6; k++) {
+  ["#o1", "#o2", "#o3"].forEach((o, j) => {
+    const t0 = 0.3 + k * 0.7 + j * 0.2;
+    tl.fromTo(o, { y: 30, opacity: 0 }, { y: -40, opacity: 1, duration: 0.35, ease: "sine.out" }, t0)
+      .to(o, { y: -90, opacity: 0, duration: 0.35, ease: "sine.in" }, t0 + 0.35);
+  });
+}
+tl.to("#led", { attr: { fill: "#E5483B" }, duration: 0.1 }, T.apaga);
+tl.fromTo("#caja", { x: 0 }, { x: -10, duration: 0.05, yoyo: true, repeat: 7, ease: "none" }, T.apaga);
+tl.to("#t1", { opacity: 0, y: -60, duration: 0.35, ease: "power2.in" }, T.culpa - 0.4);
+tl.fromTo("#t2", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, T.culpa - 0.1);
+tl.fromTo("#t2b", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, T.pasta1);
+tl.to("#caja", { opacity: 0, y: 80, duration: 0.4 }, T.pasta1 - 0.6);
+tl.to("#ondas", { opacity: 0, duration: 0.3 }, T.pasta1 - 0.6);
+tl.fromTo("#tubo", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.5, ease: E }, T.pasta1 - 0.3);
+tl.to("#gota", { attr: { rx: 46, ry: 34 }, duration: 0.5, ease: "back.out(2)" }, T.pasta1 + 0.3);
+// termómetro
+function temp(n, t, col, d = 0.8) {
+  const h = 40 + n * 400;
+  tl.to("#mercurio", { attr: { y: 510 - h, height: h, fill: col }, duration: d, ease: "power2.inOut" }, t);
+  tl.to("#bulbo", { attr: { fill: col }, duration: d }, t);
+}
+temp(0.82, 0.5, "#E5483B", 2.0);
+temp(0.45, T.adentro, "#F08A25");
+temp(0.70, T.calor2, "#E5483B");
+temp(0.45, T.sacarlo, "#F08A25");
+temp(0.80, T.nodeja, "#E5483B");
+temp(0.30, T.pase, "#3FBF7F");
+temp(0.95, T.calor5, "#E5483B", 1.2);
+temp(0.25, T.nueva - 0.3, "#3FBF7F", 0.6);
+// 2 · diagrama
+tl.fromTo("#placa", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, T.adentro - 0.1);
+tl.fromTo("#chip", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, T.procesador - 0.1);
+tl.to("#lbl-proc", { opacity: 1, duration: 0.3 }, T.procesador + 0.2);
+tl.fromTo("#brillo", { opacity: 0 }, { opacity: 0.85, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, T.calor2 - 0.1);
+tl.to("#pastad", { opacity: 1, duration: 0.3 }, T.disipador - 0.3);
+tl.fromTo("#disip-mov", { y: -520 }, { y: 0, duration: 0.6, ease: "bounce.out" }, T.disipador - 0.25);
+tl.to("#disip", { opacity: 1, duration: 0.2 }, T.disipador - 0.25);
+tl.to("#lbl-dis", { opacity: 1, duration: 0.3 }, T.disipador + 0.4);
+function subir(sel, desde, hasta, t, d) {
+  tl.fromTo(sel, { y: desde, opacity: 0 }, { y: hasta, opacity: 1, duration: d * 0.5, ease: "none" }, t)
+    .to(sel, { y: hasta - (desde - hasta) * 0.6, opacity: 0, duration: d * 0.5, ease: "none" }, t + d * 0.5);
+}
+for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) {
+  subir(`#fd${c}_${r}`, 600, 400, T.calor2 + 0.15 + r * 0.25 + c * 0.08, 0.9);
+  subir(`#fd${c}_${r}`, 580, 250, T.sacarlo - 0.4 + r * 0.3 + c * 0.1, 1.2);
+}
+// 3 · lupa
+tl.to(["#placa", "#chip", "#disip", "#pastad"], { opacity: 0.22, duration: 0.4 }, T.cerca - 0.2);
+tl.to(["#lbl-proc", "#lbl-dis"], { opacity: 0, duration: 0.3 }, T.cerca - 0.2);
+tl.fromTo("#lupa", { opacity: 0, scale: 0.06, transformOrigin: "50% 71%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.inOut" }, T.cerca - 0.3);
+tl.fromTo(["#bordeM", "#bordeC"], { opacity: 0 }, { opacity: 1, duration: 0.25, yoyo: true, repeat: 3 }, T.superficies);
+tl.fromTo("#aire", { opacity: 0 }, { opacity: 0.8, duration: 0.5 }, T.huequitos);
+tl.fromTo("#lbl-aire", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, T.aire - 0.05);
+for (let c = 0; c < 3; c++) for (let r = 0; r < 2; r++) {
+  const t0 = T.nodeja - 1.0 + r * 0.45 + c * 0.12;
+  tl.fromTo(`#fm${c}_${r}`, { y: 780, opacity: 0 }, { y: 520, opacity: 1, duration: 0.5, ease: "power1.out" }, t0)
+    .to(`#fm${c}_${r}`, { y: 545, opacity: 0, duration: 0.35, ease: "power1.in" }, t0 + 0.5);
+}
+tl.fromTo("#cruz", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, T.nodeja);
+tl.to("#cruz", { opacity: 0, duration: 0.3 }, T.pasta4 - 0.3);
+// 4 · pasta que rellena
+tl.to("#lbl-aire", { opacity: 0, duration: 0.3 }, T.rellena - 0.2);
+tl.to("#rPasta", { attr: { width: 860 }, duration: 1.1, ease: "power1.inOut" }, T.rellena - 0.1);
+tl.to("#aire", { opacity: 0, duration: 0.6 }, T.rellena + 0.5);
+tl.fromTo("#lbl-pasta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, T.pasta4);
+tl.to("#lbl-pasta", { opacity: 0, duration: 0.3 }, T.pase - 0.3);
+for (let c = 0; c < 3; c++) for (let r = 0; r < 2; r++) {
+  const t0 = T.pase - 0.2 + r * 0.45 + c * 0.12;
+  tl.fromTo(`#fm${c}_${r}`, { y: 780, opacity: 0 }, { y: 400, opacity: 1, duration: 0.55, ease: "none" }, t0)
+    .to(`#fm${c}_${r}`, { y: 60, opacity: 0, duration: 0.55, ease: "none" }, t0 + 0.55);
+}
+tl.fromTo("#tilde", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, T.trabas - 0.1);
+tl.to("#tilde", { opacity: 0, duration: 0.3 }, T.seca - 0.4);
+// 5 · se seca
+tl.to("#pastaPoly", { attr: { fill: "#8E8170" }, duration: 0.8 }, T.seca - 0.1);
+tl.to(".grieta", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, stagger: 0.08, ease: "power2.out" }, T.cuartea - 0.05);
+tl.fromTo("#burbujas", { opacity: 0 }, { opacity: 1, duration: 0.4 }, T.vuelven);
+for (let c = 0; c < 3; c++) {
+  const t0 = T.calor5 - 0.2 + c * 0.12;
+  tl.fromTo(`#fm${c}_0`, { y: 780, opacity: 0 }, { y: 520, opacity: 1, duration: 0.5 }, t0).to(`#fm${c}_0`, { opacity: 0, duration: 0.3 }, t0 + 0.5);
+}
+tl.fromTo("#chipRojo", { opacity: 0 }, { opacity: 0.55, duration: 0.4 }, T.chip5 - 0.3);
+tl.to("#lupa", { scale: 0.06, opacity: 0, duration: 0.5, ease: "power3.in" }, T.ventilador - 0.6);
+tl.to(["#placa", "#chip", "#disip", "#pastad", "#lbl-proc", "#lbl-dis"], { opacity: 1, duration: 0.4 }, T.ventilador - 0.4);
+tl.to("#pastad", { attr: { fill: "#8E8170" }, duration: 0.2 }, T.ventilador - 0.4);
+tl.to("#brillo", { opacity: 0.8, duration: 0.4 }, T.ventilador - 0.3);
+tl.fromTo("#vent", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, T.ventilador - 0.15);
+tl.fromTo("#aspas", { rotation: 0, svgOrigin: "540 110" }, { rotation: 360 * 14, duration: T.apaga5 - T.ventilador + 0.4, ease: "power1.in" }, T.ventilador - 0.1);
+tl.to("#aspas", { rotation: "+=180", duration: 1.2, ease: "power2.out" }, T.apaga5 + 0.3);
+tl.fromTo("#lbl-vent", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T.ventilador + 0.3);
+tl.fromTo("#lento", { opacity: 0, scale: 0.5, svgOrigin: "850 272" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, T.lento - 0.1);
+tl.fromTo("#apag", { opacity: 0 }, { opacity: 1, duration: 0.25 }, T.apaga5);
+tl.to(["#lbl-proc", "#lbl-dis", "#lbl-vent", "#lento"], { opacity: 0, duration: 0.2 }, T.apaga5);
+// 6 · caso real
+tl.fromTo("#marco", { opacity: 0, y: 80, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: E }, 37.22);
+tl.to("#marco", { scale: 1.03, duration: 4.95, ease: "none" }, 37.77);
+tl.fromTo("#sello1", { opacity: 0, xPercent: -50, y: -30 }, { opacity: 1, xPercent: -50, y: 0, duration: 0.35, ease: E }, T.reseca - 0.1);
+tl.fromTo("#sello2", { opacity: 0, xPercent: -50, scale: 1.4, rotation: -4 }, { opacity: 1, xPercent: -50, scale: 1, rotation: -4, duration: 0.3, ease: "back.out(2)" }, T.veinte - 0.1);
+// 7 · solución
+tl.to("#apag", { opacity: 0, duration: 0.01 }, 42.77);
+tl.to(["#vent", "#lbl-vent", "#lento", "#lbl-proc", "#lbl-dis"], { opacity: 0, duration: 0.01 }, 42.77);
+tl.to(["#placa", "#chip", "#disip", "#pastad"], { opacity: 0.22, duration: 0.01 }, 42.77);
+tl.to("#lupa", { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 42.77);
+tl.to("#chipRojo", { opacity: 0, duration: 0.4 }, T.poner);
+tl.fromTo("#trapo", { opacity: 1, x: 0, y: 0 }, { x: 1060, duration: 0.8, ease: "power1.inOut" }, T.limpiar - 0.15);
+tl.to("#trapo", { y: -14, duration: 0.1, yoyo: true, repeat: 7, ease: "sine.inOut" }, T.limpiar - 0.15);
+tl.to("#rPasta", { attr: { x: 840 }, duration: 0.8, ease: "power1.inOut" }, T.limpiar - 0.05);
+tl.to("#rNueva", { attr: { width: 860 }, duration: 0.8, ease: "power1.inOut" }, T.poner);
+tl.fromTo("#tilde", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, T.nueva + 0.1);
+// 8 · cierre
+tl.fromTo("#cta-tit", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 45.96);
+tl.fromTo("#cta-btn", { opacity: 0, xPercent: -50, scale: 0.7 }, { opacity: 1, xPercent: -50, scale: 1, duration: 0.35, ease: "back.out(2)" }, T.escribinos - 0.1);
+tl.to("#cta-btn", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, T.escribinos + 0.4);
+tl.fromTo("#cta-user", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, T.revisamos - 0.2);
+tl.to("#cabecera", { opacity: 0, duration: 0.3 }, 45.66);
+// subtítulos
+tl.set("#w0_0",{color:"#F08A25"},0.02);tl.set("#w0_0",{color:"#F7F4ED"},0.23);tl.set("#w0_1",{color:"#F08A25"},0.24);tl.set("#w0_1",{color:"#F7F4ED"},0.71);tl.set("#w0_2",{color:"#F08A25"},0.72);tl.set("#w0_2",{color:"#F7F4ED"},0.87);tl.set("#w0_3",{color:"#F08A25"},0.88);tl.set("#w0_3",{color:"#F7F4ED"},1.03);tl.set("#w0_4",{color:"#F08A25"},1.04);tl.set("#w0_4",{color:"#F7F4ED"},1.43);tl.set("#w0_5",{color:"#F08A25"},1.44);tl.set("#w0_5",{color:"#F7F4ED"},1.51);tl.set("#w1_0",{color:"#F08A25"},1.60);tl.set("#w1_0",{color:"#F7F4ED"},2.15);tl.set("#w1_1",{color:"#F08A25"},2.16);tl.set("#w1_1",{color:"#F7F4ED"},2.23);tl.set("#w1_2",{color:"#F08A25"},2.24);tl.set("#w1_2",{color:"#F7F4ED"},2.31);tl.set("#w1_3",{color:"#F08A25"},2.32);tl.set("#w1_3",{color:"#F7F4ED"},2.71);tl.set("#w1_4",{color:"#F08A25"},2.72);tl.set("#w1_4",{color:"#F7F4ED"},3.19);tl.set("#w2_0",{color:"#F08A25"},3.28);tl.set("#w2_0",{color:"#F7F4ED"},3.67);tl.set("#w2_1",{color:"#F08A25"},3.68);tl.set("#w2_1",{color:"#F7F4ED"},3.99);tl.set("#w3_0",{color:"#F08A25"},4.08);tl.set("#w3_0",{color:"#F7F4ED"},4.23);tl.set("#w3_1",{color:"#F08A25"},4.24);tl.set("#w3_1",{color:"#F7F4ED"},4.63);tl.set("#w3_2",{color:"#F08A25"},4.64);tl.set("#w3_2",{color:"#F7F4ED"},4.79);tl.set("#w3_3",{color:"#F08A25"},4.80);tl.set("#w3_3",{color:"#F7F4ED"},5.03);tl.set("#w3_4",{color:"#F08A25"},5.04);tl.set("#w3_4",{color:"#F7F4ED"},5.27);tl.set("#w3_5",{color:"#F08A25"},5.28);tl.set("#w3_5",{color:"#F7F4ED"},5.43);tl.set("#w3_6",{color:"#F08A25"},5.44);tl.set("#w3_6",{color:"#F7F4ED"},6.15);tl.set("#w4_0",{color:"#F08A25"},6.24);tl.set("#w4_0",{color:"#F7F4ED"},6.39);tl.set("#w4_1",{color:"#F08A25"},6.40);tl.set("#w4_1",{color:"#F7F4ED"},6.79);tl.set("#w4_2",{color:"#F08A25"},6.80);tl.set("#w4_2",{color:"#F7F4ED"},7.45);tl.set("#w5_0",{color:"#F08A25"},7.54);tl.set("#w5_0",{color:"#F7F4ED"},8.15);tl.set("#w5_1",{color:"#F08A25"},8.16);tl.set("#w5_1",{color:"#F7F4ED"},8.31);tl.set("#w5_2",{color:"#F08A25"},8.32);tl.set("#w5_2",{color:"#F7F4ED"},9.03);tl.set("#w5_3",{color:"#F08A25"},9.04);tl.set("#w5_3",{color:"#F7F4ED"},9.35);tl.set("#w6_0",{color:"#F08A25"},9.44);tl.set("#w6_0",{color:"#F7F4ED"},9.67);tl.set("#w6_1",{color:"#F08A25"},9.68);tl.set("#w6_1",{color:"#F7F4ED"},10.15);tl.set("#w7_0",{color:"#F08A25"},10.24);tl.set("#w7_0",{color:"#F7F4ED"},10.63);tl.set("#w7_1",{color:"#F08A25"},10.64);tl.set("#w7_1",{color:"#F7F4ED"},11.03);tl.set("#w7_2",{color:"#F08A25"},11.04);tl.set("#w7_2",{color:"#F7F4ED"},11.11);tl.set("#w7_3",{color:"#F08A25"},11.12);tl.set("#w7_3",{color:"#F7F4ED"},11.59);tl.set("#w8_0",{color:"#F08A25"},11.68);tl.set("#w8_0",{color:"#F7F4ED"},11.75);tl.set("#w8_1",{color:"#F08A25"},11.76);tl.set("#w8_1",{color:"#F7F4ED"},12.15);tl.set("#w8_2",{color:"#F08A25"},12.16);tl.set("#w8_2",{color:"#F7F4ED"},12.31);tl.set("#w8_3",{color:"#F08A25"},12.32);tl.set("#w8_3",{color:"#F7F4ED"},12.39);tl.set("#w8_4",{color:"#F08A25"},12.40);tl.set("#w8_4",{color:"#F7F4ED"},12.79);tl.set("#w8_5",{color:"#F08A25"},12.80);tl.set("#w8_5",{color:"#F7F4ED"},12.87);tl.set("#w9_0",{color:"#F08A25"},12.96);tl.set("#w9_0",{color:"#F7F4ED"},13.48);tl.set("#w10_0",{color:"#F08A25"},13.57);tl.set("#w10_0",{color:"#F7F4ED"},13.75);tl.set("#w10_1",{color:"#F08A25"},13.76);tl.set("#w10_1",{color:"#F7F4ED"},13.91);tl.set("#w10_2",{color:"#F08A25"},13.92);tl.set("#w10_2",{color:"#F7F4ED"},14.07);tl.set("#w10_3",{color:"#F08A25"},14.08);tl.set("#w10_3",{color:"#F7F4ED"},14.47);tl.set("#w10_4",{color:"#F08A25"},14.48);tl.set("#w10_4",{color:"#F7F4ED"},14.63);tl.set("#w10_5",{color:"#F08A25"},14.64);tl.set("#w10_5",{color:"#F7F4ED"},14.87);tl.set("#w10_6",{color:"#F08A25"},14.88);tl.set("#w10_6",{color:"#F7F4ED"},15.35);tl.set("#w11_0",{color:"#F08A25"},15.44);tl.set("#w11_0",{color:"#F7F4ED"},15.91);tl.set("#w11_1",{color:"#F08A25"},15.92);tl.set("#w11_1",{color:"#F7F4ED"},15.99);tl.set("#w11_2",{color:"#F08A25"},16.00);tl.set("#w11_2",{color:"#F7F4ED"},16.15);tl.set("#w11_3",{color:"#F08A25"},16.16);tl.set("#w11_3",{color:"#F7F4ED"},16.31);tl.set("#w11_4",{color:"#F08A25"},16.32);tl.set("#w11_4",{color:"#F7F4ED"},16.87);tl.set("#w12_0",{color:"#F08A25"},16.96);tl.set("#w12_0",{color:"#F7F4ED"},17.11);tl.set("#w12_1",{color:"#F08A25"},17.12);tl.set("#w12_1",{color:"#F7F4ED"},17.67);tl.set("#w12_2",{color:"#F08A25"},17.68);tl.set("#w12_2",{color:"#F7F4ED"},17.99);tl.set("#w12_3",{color:"#F08A25"},18.00);tl.set("#w12_3",{color:"#F7F4ED"},18.55);tl.set("#w13_0",{color:"#F08A25"},18.64);tl.set("#w13_0",{color:"#F7F4ED"},18.95);tl.set("#w13_1",{color:"#F08A25"},18.96);tl.set("#w13_1",{color:"#F7F4ED"},19.11);tl.set("#w13_2",{color:"#F08A25"},19.12);tl.set("#w13_2",{color:"#F7F4ED"},19.43);tl.set("#w14_0",{color:"#F08A25"},19.52);tl.set("#w14_0",{color:"#F7F4ED"},19.67);tl.set("#w14_1",{color:"#F08A25"},19.68);tl.set("#w14_1",{color:"#F7F4ED"},19.91);tl.set("#w14_2",{color:"#F08A25"},19.92);tl.set("#w14_2",{color:"#F7F4ED"},20.23);tl.set("#w14_3",{color:"#F08A25"},20.24);tl.set("#w14_3",{color:"#F7F4ED"},20.55);tl.set("#w14_4",{color:"#F08A25"},20.56);tl.set("#w14_4",{color:"#F7F4ED"},20.71);tl.set("#w14_5",{color:"#F08A25"},20.72);tl.set("#w14_5",{color:"#F7F4ED"},21.03);tl.set("#w14_6",{color:"#F08A25"},21.04);tl.set("#w14_6",{color:"#F7F4ED"},21.27);tl.set("#w15_0",{color:"#F08A25"},21.36);tl.set("#w15_0",{color:"#F7F4ED"},21.43);tl.set("#w15_1",{color:"#F08A25"},21.44);tl.set("#w15_1",{color:"#F7F4ED"},21.83);tl.set("#w16_0",{color:"#F08A25"},21.92);tl.set("#w16_0",{color:"#F7F4ED"},22.07);tl.set("#w16_1",{color:"#F08A25"},22.08);tl.set("#w16_1",{color:"#F7F4ED"},22.39);tl.set("#w16_2",{color:"#F08A25"},22.40);tl.set("#w16_2",{color:"#F7F4ED"},22.87);tl.set("#w16_3",{color:"#F08A25"},22.88);tl.set("#w16_3",{color:"#F7F4ED"},23.43);tl.set("#w16_4",{color:"#F08A25"},23.44);tl.set("#w16_4",{color:"#F7F4ED"},23.59);tl.set("#w17_0",{color:"#F08A25"},23.68);tl.set("#w17_0",{color:"#F7F4ED"},24.15);tl.set("#w17_1",{color:"#F08A25"},24.16);tl.set("#w17_1",{color:"#F7F4ED"},24.31);tl.set("#w17_2",{color:"#F08A25"},24.32);tl.set("#w17_2",{color:"#F7F4ED"},24.47);tl.set("#w17_3",{color:"#F08A25"},24.48);tl.set("#w17_3",{color:"#F7F4ED"},24.55);tl.set("#w17_4",{color:"#F08A25"},24.56);tl.set("#w17_4",{color:"#F7F4ED"},24.71);tl.set("#w18_0",{color:"#F08A25"},24.80);tl.set("#w18_0",{color:"#F7F4ED"},25.11);tl.set("#w18_1",{color:"#F08A25"},25.12);tl.set("#w18_1",{color:"#F7F4ED"},25.35);tl.set("#w18_2",{color:"#F08A25"},25.36);tl.set("#w18_2",{color:"#F7F4ED"},25.75);tl.set("#w18_3",{color:"#F08A25"},25.76);tl.set("#w18_3",{color:"#F7F4ED"},25.91);tl.set("#w18_4",{color:"#F08A25"},25.92);tl.set("#w18_4",{color:"#F7F4ED"},26.39);tl.set("#w19_0",{color:"#F08A25"},26.48);tl.set("#w19_0",{color:"#F7F4ED"},26.71);tl.set("#w19_1",{color:"#F08A25"},26.72);tl.set("#w19_1",{color:"#F7F4ED"},27.35);tl.set("#w20_0",{color:"#F08A25"},27.44);tl.set("#w20_0",{color:"#F7F4ED"},27.67);tl.set("#w20_1",{color:"#F08A25"},27.68);tl.set("#w20_1",{color:"#F7F4ED"},27.83);tl.set("#w20_2",{color:"#F08A25"},27.84);tl.set("#w20_2",{color:"#F7F4ED"},28.15);tl.set("#w21_0",{color:"#F08A25"},28.24);tl.set("#w21_0",{color:"#F7F4ED"},28.47);tl.set("#w21_1",{color:"#F08A25"},28.48);tl.set("#w21_1",{color:"#F7F4ED"},28.95);tl.set("#w21_2",{color:"#F08A25"},28.96);tl.set("#w21_2",{color:"#F7F4ED"},29.03);tl.set("#w21_3",{color:"#F08A25"},29.04);tl.set("#w21_3",{color:"#F7F4ED"},29.19);tl.set("#w21_4",{color:"#F08A25"},29.20);tl.set("#w21_4",{color:"#F7F4ED"},29.91);tl.set("#w22_0",{color:"#F08A25"},30.00);tl.set("#w22_0",{color:"#F7F4ED"},30.47);tl.set("#w22_1",{color:"#F08A25"},30.48);tl.set("#w22_1",{color:"#F7F4ED"},30.63);tl.set("#w22_2",{color:"#F08A25"},30.64);tl.set("#w22_2",{color:"#F7F4ED"},31.11);tl.set("#w23_0",{color:"#F08A25"},31.20);tl.set("#w23_0",{color:"#F7F4ED"},31.27);tl.set("#w23_1",{color:"#F08A25"},31.28);tl.set("#w23_1",{color:"#F7F4ED"},31.59);tl.set("#w23_2",{color:"#F08A25"},31.60);tl.set("#w23_2",{color:"#F7F4ED"},31.75);tl.set("#w23_3",{color:"#F08A25"},31.76);tl.set("#w23_3",{color:"#F7F4ED"},31.99);tl.set("#w23_4",{color:"#F08A25"},32.00);tl.set("#w23_4",{color:"#F7F4ED"},32.07);tl.set("#w23_5",{color:"#F08A25"},32.08);tl.set("#w23_5",{color:"#F7F4ED"},32.23);tl.set("#w23_6",{color:"#F08A25"},32.24);tl.set("#w23_6",{color:"#F7F4ED"},32.63);tl.set("#w24_0",{color:"#F08A25"},32.72);tl.set("#w24_0",{color:"#F7F4ED"},32.87);tl.set("#w24_1",{color:"#F08A25"},32.88);tl.set("#w24_1",{color:"#F7F4ED"},33.43);tl.set("#w24_2",{color:"#F08A25"},33.44);tl.set("#w24_2",{color:"#F7F4ED"},33.99);tl.set("#w25_0",{color:"#F08A25"},34.08);tl.set("#w25_0",{color:"#F7F4ED"},34.23);tl.set("#w25_1",{color:"#F08A25"},34.24);tl.set("#w25_1",{color:"#F7F4ED"},34.31);tl.set("#w25_2",{color:"#F08A25"},34.32);tl.set("#w25_2",{color:"#F7F4ED"},34.63);tl.set("#w25_3",{color:"#F08A25"},34.64);tl.set("#w25_3",{color:"#F7F4ED"},34.79);tl.set("#w25_4",{color:"#F08A25"},34.80);tl.set("#w25_4",{color:"#F7F4ED"},35.11);tl.set("#w25_5",{color:"#F08A25"},35.12);tl.set("#w25_5",{color:"#F7F4ED"},35.51);tl.set("#w26_0",{color:"#F08A25"},35.60);tl.set("#w26_0",{color:"#F7F4ED"},35.75);tl.set("#w26_1",{color:"#F08A25"},35.76);tl.set("#w26_1",{color:"#F7F4ED"},35.91);tl.set("#w26_2",{color:"#F08A25"},35.92);tl.set("#w26_2",{color:"#F7F4ED"},36.39);tl.set("#w26_3",{color:"#F08A25"},36.40);tl.set("#w26_3",{color:"#F7F4ED"},36.55);tl.set("#w26_4",{color:"#F08A25"},36.56);tl.set("#w26_4",{color:"#F7F4ED"},37.27);tl.set("#w27_0",{color:"#F08A25"},37.36);tl.set("#w27_0",{color:"#F7F4ED"},37.67);tl.set("#w27_1",{color:"#F08A25"},37.68);tl.set("#w27_1",{color:"#F7F4ED"},37.99);tl.set("#w27_2",{color:"#F08A25"},38.00);tl.set("#w27_2",{color:"#F7F4ED"},38.15);tl.set("#w27_3",{color:"#F08A25"},38.16);tl.set("#w27_3",{color:"#F7F4ED"},38.66);tl.set("#w27_4",{color:"#F08A25"},38.67);tl.set("#w27_4",{color:"#F7F4ED"},38.83);tl.set("#w27_5",{color:"#F08A25"},38.84);tl.set("#w27_5",{color:"#F7F4ED"},38.79);tl.set("#w28_0",{color:"#F08A25"},38.88);tl.set("#w28_0",{color:"#F7F4ED"},39.19);tl.set("#w28_1",{color:"#F08A25"},39.20);tl.set("#w28_1",{color:"#F7F4ED"},39.67);tl.set("#w28_2",{color:"#F08A25"},39.68);tl.set("#w28_2",{color:"#F7F4ED"},40.39);tl.set("#w29_0",{color:"#F08A25"},40.48);tl.set("#w29_0",{color:"#F7F4ED"},40.63);tl.set("#w29_1",{color:"#F08A25"},40.64);tl.set("#w29_1",{color:"#F7F4ED"},41.19);tl.set("#w29_2",{color:"#F08A25"},41.20);tl.set("#w29_2",{color:"#F7F4ED"},41.35);tl.set("#w29_3",{color:"#F08A25"},41.36);tl.set("#w29_3",{color:"#F7F4ED"},41.51);tl.set("#w29_4",{color:"#F08A25"},41.52);tl.set("#w29_4",{color:"#F7F4ED"},41.91);tl.set("#w29_5",{color:"#F08A25"},41.92);tl.set("#w29_5",{color:"#F7F4ED"},42.15);tl.set("#w30_0",{color:"#F08A25"},42.24);tl.set("#w30_0",{color:"#F7F4ED"},42.39);tl.set("#w30_1",{color:"#F08A25"},42.40);tl.set("#w30_1",{color:"#F7F4ED"},42.80);tl.set("#w31_0",{color:"#F08A25"},42.89);tl.set("#w31_0",{color:"#F7F4ED"},43.03);tl.set("#w31_1",{color:"#F08A25"},43.04);tl.set("#w31_1",{color:"#F7F4ED"},43.67);tl.set("#w32_0",{color:"#F08A25"},43.76);tl.set("#w32_0",{color:"#F7F4ED"},44.39);tl.set("#w32_1",{color:"#F08A25"},44.40);tl.set("#w32_1",{color:"#F7F4ED"},44.63);tl.set("#w32_2",{color:"#F08A25"},44.64);tl.set("#w32_2",{color:"#F7F4ED"},44.79);tl.set("#w32_3",{color:"#F08A25"},44.80);tl.set("#w32_3",{color:"#F7F4ED"},45.19);tl.set("#w32_4",{color:"#F08A25"},45.20);tl.set("#w32_4",{color:"#F7F4ED"},45.51);tl.set("#w33_0",{color:"#F08A25"},45.60);tl.set("#w33_0",{color:"#F7F4ED"},45.95);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
