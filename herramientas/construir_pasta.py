@@ -106,7 +106,7 @@ for k, (ini, fin, ps) in enumerate(subs):
 sfx = [("whoosh", S2, 0.30), ("whoosh", T["cerca"] - 0.2, 0.30), ("pop", T["procesador"], 0.35), ("pop", T["disipador"] + 0.25, 0.35),
        ("pop", T["aire"], 0.35), ("pop", T["pasta4"], 0.30), ("ding", T["trabas"], 0.22), ("crack", T["cuartea"], 0.40),
        ("ventilador", T["ventilador"] - 0.1, 0.45), ("apagado", T["apaga5"], 0.35), ("whoosh", S6, 0.30), ("pop", T["reseca"], 0.30),
-       ("whoosh", S7, 0.25), ("ding", T["nueva"] + 0.2, 0.22), ("whoosh", S8, 0.30), ("pop", T["escribinos"], 0.35),
+       ("whoosh", S7, 0.25), ("ding", T["nueva"] - 0.25, 0.22), ("whoosh", T["nueva"] + 0.3, 0.25), ("pop", T["nueva"] + 0.6, 0.30), ("whoosh", S8, 0.30), ("pop", T["escribinos"], 0.35),
        ("apagado", T["apaga"], 0.18)]
 sfx_html = "\n".join(f'<audio id="sfx{k}" class="clip" src="assets/sfx/{n}.mp3" data-start="{t:.2f}" data-volume="{v}" data-track-index="{8 + k % 3}"></audio>'
                      for k, (n, t, v) in enumerate(sfx))
@@ -153,9 +153,10 @@ svg {{ position: absolute; overflow: visible; }}
   box-shadow: 0 0 0 10px {MARFIL}, 0 40px 80px rgba(0,0,0,0.5); opacity: 0; }}
 #lupa svg {{ left: 0; top: 0; width: 760px; height: 760px; overflow: hidden; }}
 .etq {{ font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: 0.06em; }}
-#marco {{ position: absolute; left: 165px; top: 340px; width: 750px; height: 1000px; border-radius: 28px; overflow: hidden; border: 8px solid {MARFIL};
+#fondo7 {{ position: absolute; inset: 0; background: {TINTA}; }}
+#marco, .marco {{ position: absolute; left: 165px; top: 340px; width: 750px; height: 1000px; border-radius: 28px; overflow: hidden; border: 8px solid {MARFIL};
   box-shadow: 0 40px 90px rgba(0,0,0,0.55); background: #000; }}
-#marco img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
+#marco img, .marco img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
 .sello {{ position: absolute; left: 50%; padding: 16px 34px; border-radius: 18px; font-weight: 700; font-size: 44px; white-space: nowrap; }}
 .sub {{ position: absolute; left: 60px; right: 60px; top: 1400px; text-align: center; }}
 .subin {{ display: inline-block; font-weight: 700; font-size: 66px; line-height: 1.12; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }}
@@ -273,9 +274,16 @@ svg {{ position: absolute; overflow: visible; }}
 
   <!-- 6 · caso real -->
   <div id="s6" class="clip" data-start="{S6:.2f}" data-duration="{S7 - S6:.2f}" data-track-index="3">
-    <div id="marco"><img src="assets/pasta_reseca.jpg" alt="Pasta térmica reseca de una PlayStation 3" /></div>
+    <div id="marco" class="marco"><img src="assets/pasta_reseca.jpg" alt="Pasta térmica reseca de una PlayStation 3" /></div>
     <div id="sello1" class="sello" style="top:300px;background:{NARANJA};color:{TINTA};opacity:0">PLAY 3 · PASTA RESECA</div>
     <div id="sello2" class="sello" style="top:1260px;background:{ROJO};color:{MARFIL};opacity:0">Se apagaba a los 20 min</div>
+  </div>
+
+  <!-- 7b · resultado real -->
+  <div id="s7f" class="clip" data-start="{T['nueva'] + 0.3:.2f}" data-duration="{S8 - T['nueva'] - 0.3:.2f}" data-track-index="3">
+    <div id="fondo7"></div>
+    <div id="marco2" class="marco"><img src="assets/pasta_nueva.jpg" alt="Pasta térmica nueva en una PlayStation 3" /></div>
+    <div id="sello3" class="sello" style="top:300px;background:{VERDE};color:{TINTA};opacity:0">PLAY 3 · PASTA NUEVA ✓</div>
   </div>
 
   <!-- 8 · cierre -->
@@ -411,7 +419,11 @@ tl.fromTo("#trapo", {{ opacity: 1, x: 0, y: 0 }}, {{ x: 1060, duration: 0.8, eas
 tl.to("#trapo", {{ y: -14, duration: 0.1, yoyo: true, repeat: 7, ease: "sine.inOut" }}, T.limpiar - 0.15);
 tl.to("#rPasta", {{ attr: {{ x: 840 }}, duration: 0.8, ease: "power1.inOut" }}, T.limpiar - 0.05);
 tl.to("#rNueva", {{ attr: {{ width: 860 }}, duration: 0.8, ease: "power1.inOut" }}, T.poner);
-tl.fromTo("#tilde", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }}, T.nueva + 0.1);
+tl.fromTo("#tilde", {{ opacity: 0, scale: 0.4 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }}, T.nueva - 0.3);
+tl.fromTo("#fondo7", {{ opacity: 0 }}, {{ opacity: 0.9, duration: 0.3 }}, T.nueva + 0.3);
+tl.fromTo("#marco2", {{ opacity: 0, y: 80, scale: 0.94 }}, {{ opacity: 1, y: 0, scale: 1, duration: 0.5, ease: E }}, T.nueva + 0.3);
+tl.to("#marco2", {{ scale: 1.03, duration: {S8 - T['nueva'] - 0.9:.2f}, ease: "none" }}, T.nueva + 0.8);
+tl.fromTo("#sello3", {{ opacity: 0, xPercent: -50, scale: 1.4 }}, {{ opacity: 1, xPercent: -50, scale: 1, duration: 0.3, ease: "back.out(2)" }}, T.nueva + 0.6);
 // 8 · cierre
 tl.fromTo("#cta-tit", {{ opacity: 0, y: 50 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: E }}, {S8:.2f});
 tl.fromTo("#cta-btn", {{ opacity: 0, xPercent: -50, scale: 0.7 }}, {{ opacity: 1, xPercent: -50, scale: 1, duration: 0.35, ease: "back.out(2)" }}, T.escribinos - 0.1);

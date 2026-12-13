@@ -3,7 +3,7 @@
  "motor": "asr",
  "velocidad": 1.0,
  "id": "8b8e3b068b5c",
- "duracion": 50.74,
+ "duracion": 52.54,
  "frases": [
   {
    "texto": "¿Tu compu o tu consola se calienta y se apaga sola? Muchas veces, la culpa es de algo muy chiquito: la pasta térmica.",
@@ -908,66 +908,66 @@
   },
   {
    "texto": "Si tu equipo calienta de más, escribinos y lo revisamos.",
-   "inicio": 46.08,
-   "fin": 49.26,
+   "inicio": 47.88,
+   "fin": 51.06,
    "palabras": [
     {
      "w": "Si",
-     "t": 46.08,
+     "t": 47.88,
      "clave": false,
      "g": -1
     },
     {
      "w": "tu",
-     "t": 46.16,
+     "t": 47.96,
      "clave": false,
      "g": -1
     },
     {
      "w": "equipo",
-     "t": 46.32,
+     "t": 48.12,
      "clave": false,
      "g": -1
     },
     {
      "w": "calienta",
-     "t": 46.64,
+     "t": 48.44,
      "clave": false,
      "g": -1
     },
     {
      "w": "de",
-     "t": 47.28,
+     "t": 49.08,
      "clave": false,
      "g": -1
     },
     {
      "w": "más,",
-     "t": 47.32,
+     "t": 49.12,
      "clave": false,
      "g": -1
     },
     {
      "w": "escribinos",
-     "t": 47.6,
+     "t": 49.4,
      "clave": false,
      "g": -1
     },
     {
      "w": "y",
-     "t": 48.32,
+     "t": 50.12,
      "clave": false,
      "g": -1
     },
     {
      "w": "lo",
-     "t": 48.48,
+     "t": 50.28,
      "clave": false,
      "g": -1
     },
     {
      "w": "revisamos.",
-     "t": 48.64,
+     "t": 50.44,
      "clave": false,
      "g": -1
     }
