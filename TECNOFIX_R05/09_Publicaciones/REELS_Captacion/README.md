@@ -1,5 +1,17 @@
 # TECNOFIX · Reels del taller
 
+**[Descargar el paquete completo para PC](https://github.com/ahordodi/tecnofix-identidad/archive/refs/heads/reels-descarga.zip)** · 83 MiB. Descomprimí también `Editable.zip` para regenerar los videos o `Motion-TECNOFIX.zip` para usar las seis capas transparentes.
+
+![Las tres portadas de Tecnofix](Entrega/Portadas.jpg)
+
+| Caso | Video | Portada |
+| --- | --- | --- |
+| PS3 A · Pregunta | [27 s](Entrega/ps3A.mp4) | [PNG](Entrega/ps3A.png) |
+| PS3 B · Tiempo de juego | [27 s](Entrega/ps3B.mp4) | [PNG](Entrega/ps3B.png) |
+| Epson · Almohadillas | [21 s](Entrega/impresora.mp4) | [PNG](Entrega/impresora.png) |
+
+[Guía de Reels](Entrega/Guia-Reels.pdf) · [Capas MOV](Entrega/Capas/) · [Textos para publicar](Publicaciones.txt) · [Planilla de resultados](Entrega/Resultados.xlsx) · [Control de entrega](REVISION.md)
+
 Este módulo acompaña a la plantilla Remotion de la rama de Reels. Los planes de este módulo se renderizan directamente con Node y FFmpeg. Los proyectos anteriores permanecen intactos.
 
 ## Cómo regenerar
