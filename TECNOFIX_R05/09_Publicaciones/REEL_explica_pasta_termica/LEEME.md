@@ -39,3 +39,14 @@ La solución: limpiar bien y poner pasta nueva. ✅ (antes y después en el vide
    - `hyperframes check`
    - `hyperframes render -o pasta.mp4` (con telemetría apagada: `HYPERFRAMES_NO_TELEMETRY=1`).
 5. Mezclá la música con `herramientas/mezclar_reel.sh pasta.mp4 musica.wav salida.mp4 0.32`. La música se corta a 52,54 s, con fade in de 0,3 s y fade out de 2,7 s.
+
+## Versión estilo Vox (la que se publica)
+
+- **Video:** `TECNOFIX_REEL_pasta_termica_vox.mp4`: 54,1 s, 1080×1920, 30 fps, −14,7 LUFS, audio a 48 kHz.
+- **Portada:** `TECNOFIX_REEL_pasta_termica_vox_portada.png` (cuadro 206: el gancho con "PASTA TÉRMICA").
+- **Hecho con:** el skill `collage-vox` en modo tablero (`scripts/pastascene.py`, `ESCENA=pastascene python3 render.py`).
+- **Voz:** la misma del original (Vihan, con la pausa de 1,8 s), sin generar de nuevo.
+- **Música:** *Cute Happy Background Music*, de Seth_Makes_Sounds (Freesound 666720, CC0), desde el segundo 12, 54 s, fade in 0,3 s y fade out desde 51,3 s; mezcla con `mezclar_reel.sh ... 0.3`.
+- **Ilustraciones:** dibujos del usuario (chip, disipador, ventilador en dos partes: marco y aspas, termómetro) en `.claude/skills/collage-vox/assets/ilus/`, preparados con `scripts/ilustraciones.py`: el disipador entra sobre el chip en la misma placa, las aspas giran y la columna del termómetro sube.
+- **Fotos reales:** `antes25.jpg` y `pasta_nueva.jpg`, enteras y a color.
+- **Texto para la publicación:** el mismo de arriba.
