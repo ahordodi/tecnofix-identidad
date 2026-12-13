@@ -69,9 +69,13 @@ def color_piece(path, scale, edge=9, seed=1):
     return {"img": to_rgba(rgb2, a2), "pts": {}}
 
 
-def foto_piece(path, ancho, seed=1, trama=True):
+def foto_piece(path, ancho, seed=1, trama=True, color=False):
     """Foto REAL como recorte de diario: entera (sin recortar), en trama de puntos, con borde blanco de tijera y sombra.
-    `ancho` = ancho final en px."""
+    `ancho` = ancho final en px. `color=True`: con sus colores reales (fotos de placas del taller), sin trama."""
+    if color:
+        im = cv2.imread(path, cv2.IMREAD_COLOR)
+        im = cv2.resize(im, None, fx=ancho / im.shape[1], fy=ancho / im.shape[1], interpolation=cv2.INTER_AREA)
+        return color_piece(np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]), 1, edge=10, seed=seed)
     im = cv2.imread(path, cv2.IMREAD_GRAYSCALE).astype(np.float32) / 255
     sc = ancho / im.shape[1]
     im = cv2.resize(im, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)

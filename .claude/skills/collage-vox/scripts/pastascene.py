@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import numpy as np, cv2
 from lib import *
 import figures as fg
+import ilustraciones as il
 import scene as base
 from scene import E, P, draw_el, add_sfx_for, circle, arrow, cue, STARTS, DUR
 
@@ -126,14 +127,14 @@ def b1():   # Adentro, el procesador genera mucho calor. Arriba lleva un disipad
     els = card(1, [("Adentro:", s + 4), ("chip y disipador.", cue(1, "disipador", -6))])
     els += [
         E("grid", s + 2, x=540, y=1150, w=940, h=1120, seed=12, ang=-1),
-        E("piece", cue(1, "procesador", -4), name="chip_side", x=540, y=1470, ang=0, boil=0.6),
-        E("fig", cue(1, "procesador", 4), x=250, y=1600, text="PROCESADOR", size=34, ang=-3),
-        E("ink", cue(1, "calor", -4), strokes=[spline([(x, 1380), (x + 16, 1352), (x - 12, 1326), (x + 8, 1296)], 12) for x in (440, 540, 640)],
-          w=9, color=YEL, dur=8, until=cue(1, "disipador", -2)),
-        E("note", cue(1, "mucho", 0), text="¡mucho calor!", x=600, y=1640, size=60, ang=-4),
-        E("piece", cue(1, "disipador", -4), name="heatsink", x=540, y=1230, ang=0, boil=0.6, slide_from=0),
-        E("fig", cue(1, "disipador", 4), x=830, y=1010, text="DISIPADOR", size=34, ang=3),
-        E("ink", cue(1, "sacarlo", -6), strokes=subida(430, 1200, 780) + subida(540, 1200, 760) + subida(650, 1200, 780), w=8, color=YEL, dur=10),
+        E("piece", cue(1, "procesador", -4), name="chip", x=540, y=CHIP_Y, ang=0, boil=0.6, until=cue(1, "disipador", -4)),
+        E("fig", cue(1, "procesador", 4), x=250, y=1690, text="PROCESADOR", size=34, ang=-3),
+        E("ink", cue(1, "calor", -4), strokes=[spline([(x, 1450), (x + 22, 1380), (x - 18, 1300), (x + 20, 1220), (x - 14, 1140), (x + 10, 1060)], 16) for x in (400, 540, 680)],
+          w=12, color=YEL, dur=10, until=cue(1, "disipador", -4)),
+        E("note", cue(1, "mucho", 0), text="¡mucho calor!", x=250, y=880, size=86, ang=-4, until=cue(1, "disipador", -4)),
+        E("piece", cue(1, "disipador", -4), name="disipador", x=540, y=DISIP_Y, ang=0, boil=0.6),
+        E("fig", cue(1, "disipador", 4), x=830, y=700, text="DISIPADOR", size=34, ang=3),
+        E("ink", cue(1, "sacarlo", -6), strokes=subida(430, 1480, 820) + subida(540, 1480, 800) + subida(650, 1480, 820), w=10, color=YEL, dur=10),
     ]
     return els
 
@@ -148,9 +149,8 @@ def b2():   # Pero si los mirás de muy cerca, ninguna de las dos superficies es
     els = card(2, [("De muy cerca:", s + 4), ("no son lisas.", cue(2, "lisa", -6))])
     els += [
         E("grid", s + 2, x=540, y=1150, w=940, h=1120, seed=12, ang=-1, slap=False, silent=True, until=cerca),
-        E("piece", s + 2, name="heatsink", x=540, y=1230, ang=0, boil=0.6, slap=False, until=cerca),
-        E("piece", s + 2, name="chip_side", x=540, y=1470, ang=0, boil=0.6, slap=False, until=cerca),
-        E("piece", cue(2, "miras", -4), name="lupa", x=600, y=1330, ang=-8, until=cerca),
+        E("piece", s + 2, name="disipador", x=540, y=DISIP_Y, ang=0, boil=0.6, slap=False, until=cerca),
+        E("piece", cue(2, "miras", -4), name="lupa", x=600, y=1540, ang=-8, until=cerca),
         E("sheet", cerca, x=540, y=1060, w=940, h=900, seed=33, ang=-0.6, color="paper"),
         dict(_zoom_el(2), at=cerca + 2),
         E("fig", cerca + 6, x=250, y=690, text="DISIPADOR", size=34, ang=-2),
@@ -191,11 +191,11 @@ def b4():   # Con los años, se seca y se cuartea. Vuelven los huecos... el vent
         E("note", cue(4, "queda", -4), text="el calor se queda\nen el chip", x=150, y=1560, size=52, ang=-3, until=fin_zoom),
         # segunda mitad: ventilador a fondo, termómetro arriba, se apaga
         E("block", fin_zoom, x=540, y=1100, w=960, h=860, seed=44, shape="disc", silent=True),
-        E("piece", cue(4, "ventilador", -2), name="fan", x=330, y=1030, ang=0, spin=-9, boil=0.4),
+        E("piece", cue(4, "ventilador", -2), name="cooler", x=FAN_X, y=FAN_Y, ang=0, boil=0),
+        E("piece", cue(4, "ventilador", -2), name="aspas", x=FAN_X + ASPAS_OFF[0], y=FAN_Y + ASPAS_OFF[1], ang=0, spin=-9, boil=0),
         E("note", cue(4, "grita", -2), text="¡FIUUUU!", x=110, y=640, size=84, ang=-6),
-        E("piece", cue(4, "ventilador", 2), name="termo", x=790, y=1040, ang=0, boil=0.6),
-        E("func", cue(4, "ventilador", 4), fn=columna_termo, silent=True),
-        E("note", cue(4, "lento", -4), text="lento...", x=330, y=1380, size=72, ang=-4),
+        dict(E("piece", cue(4, "ventilador", 2), name="termo_0", x=790, y=1040, ang=0, boil=0.6), seq=TERMO_SEQ),
+        E("note", cue(4, "lento", -4), text="lento...", x=330, y=1400, size=72, ang=-4),
         E("sheet", cue(4, "apaga", -10), x=540, y=1640, w=900, h=200, seed=36, ang=-1),
         E("ransom", cue(4, "apaga", -6), text="SE APAGA", x=540, y=1640, size=120, seed=8, every=2),
     ]
@@ -218,7 +218,7 @@ def b5():   # Así estaba la pasta de esta Play 3: reseca. Se apagaba a los vein
     els += [
         E("block", s + 2, x=560, y=980, w=900, h=1020, seed=11, ang=-2),
         E("piece", s + 4, name="antes", x=fx, y=fy + 20, ang=-2, boil=1.0),
-        E("ink", cue(5, "reseca", 0), strokes=circle(fx - 110, fy + 140, 190, 150, seed=3), w=7, dur=12),
+        E("ink", cue(5, "reseca", 0), strokes=circle(fx - 110, fy + 140, 190, 150, seed=3), w=11, color=YEL, dur=12),
         E("ink", cue(5, "reseca", -2), strokes=[spline([(125, 425), (330, 419), (420, 427)], 20)], w=34, color=YEL, style="highlight", dur=8),
         E("grid", s + 6, x=270, y=1640, w=400, h=280, seed=12, ang=-3),
         E("note", cue(5, "reseca", 8), text="¡seca y\ncuarteada!", x=255, y=1640, size=48, ang=-5),
@@ -235,7 +235,7 @@ def b6():   # La solución: limpiar bien y poner pasta nueva. (+1,8 s de foto)
     els += [
         E("block", s, x=520, y=1000, w=900, h=1040, seed=21, shape="disc", silent=True),
         E("piece", cue(6, "limpiar", -4), name="despues", x=fx, y=fy + 20, ang=2, boil=1.0),
-        E("ink", cue(6, "nueva", 2), strokes=circle(fx + 30, fy + 60, 260, 150, seed=7), w=7, dur=12),
+        E("ink", cue(6, "nueva", 2), strokes=circle(fx + 30, fy + 60, 260, 150, seed=7), w=11, color=YEL, dur=12),
         E("sheet", cue(6, "nueva", -4), x=540, y=1600, w=900, h=200, seed=34, ang=-1),
         E("ransom", cue(6, "nueva", 0), text="PASTA NUEVA", x=540, y=1600, size=108, seed=5, every=2),
         E("note", cue(6, "nueva", 34), text="¡fresquita!", x=600, y=1745, size=62, ang=-4),
@@ -261,19 +261,35 @@ def b7():   # Si tu equipo calienta de más, escribinos y lo revisamos.
 
 
 FIXIE_SEQ = []
+# ilustraciones: chip y disipador comparten placa (misma escala, misma base en y=1640)
+ESC_PLACA = 880 / 1843
+DISIP_Y = 1640 - 1866 * ESC_PLACA / 2
+CHIP_Y = 1640 - 321 * ESC_PLACA / 2
+ESC_FAN, FAN_X, FAN_Y = 0.27, 330, 1050
+ESC_TERMO = 600 / 1844
+ASPAS_OFF = [0.0, 0.0]
+TERMO_SEQ = []
 
 
 def build():
     global BEATS
     P["notebook"] = base.piece_from(fg.notebook(), 0.9)
     P["consola"] = base.piece_from(fg.console(), 0.72)
-    P["chip_side"] = base.piece_from(fg.chip_side(), 1.15)
-    P["heatsink"] = base.piece_from(fg.heatsink(), 1.1)
-    P["fan"] = base.piece_from(fg.fan(), 1.2)
-    P["termo"] = base.piece_from(fg.thermometer(), 1.0)
+    # ilustraciones a color (ilustraciones.py, carpeta ILUS)
+    P["chip"] = base.color_piece(il.recortar(il.leer("chip.png")), ESC_PLACA)
+    P["disipador"] = base.color_piece(il.recortar(il.leer("disipador.png")), ESC_PLACA)
+    marco, aspas, off = il.ventilador_partes()
+    P["cooler"] = base.color_piece(marco, ESC_FAN)
+    P["aspas"] = base.color_piece(aspas, ESC_FAN, edge=3)
+    ASPAS_OFF[:] = [off[0] * ESC_FAN, off[1] * ESC_FAN]
+    niveles, _ = il.termo_niveles(26)
+    TERMO_SEQ[:] = []
+    for k, im in enumerate(niveles):
+        P[f"termo_{k}"] = base.color_piece(im, ESC_TERMO, edge=7, seed=4)
+        TERMO_SEQ.append(f"termo_{k}")
     P["lupa"] = base.piece_from(fg.magnifier(), 1.0)
-    P["antes"] = base.foto_piece(os.path.join(FOTOS, "antes25.jpg"), 720, seed=2)
-    P["despues"] = base.foto_piece(os.path.join(FOTOS, "pasta_nueva.jpg"), 720, seed=3)
+    P["antes"] = base.foto_piece(os.path.join(FOTOS, "antes25.jpg"), 720, seed=2, color=True)
+    P["despues"] = base.foto_piece(os.path.join(FOTOS, "pasta_nueva.jpg"), 720, seed=3, color=True)
     P["fixie"] = base.color_piece(os.environ.get("FIXIE_PNG", os.path.join(HERE, "fixie_pulgar.png")), 0.78)
     FIXIE_SEQ[:] = base.fixie_seq(FIXIE_DIR, vaivenes=5)
     BEATS = [b0(), b1(), b2(), b3(), b4(), b5(), b6(), b7()]

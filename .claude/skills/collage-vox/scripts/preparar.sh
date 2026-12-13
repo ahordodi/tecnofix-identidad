@@ -8,6 +8,7 @@ REPO="$(cd "$SKILL/../../.." && pwd)"
 mkdir -p "$DEST/fonts" "$DEST/geo"
 cp "$SKILL"/scripts/*.py "$SKILL"/scripts/guion.txt "$DEST/"
 cp "$SKILL/assets/fixie_pulgar.png" "$DEST/"
+mkdir -p "$DEST/ilus" && cp "$SKILL"/assets/ilus/*.png "$DEST/ilus/"
 for w in 400 500 700; do cp "$REPO/TECNOFIX_R05/00_Guia_y_fuentes/SpaceGrotesk-$w.ttf" "$DEST/fonts/"; done
 B=https://raw.githubusercontent.com/google/fonts/main
 [ -s "$DEST/fonts/marker.ttf" ] || curl -sfL -o "$DEST/fonts/marker.ttf" "$B/apache/permanentmarker/PermanentMarker-Regular.ttf"

@@ -42,6 +42,10 @@ modo tablero (pasta térmica antes/después, 2 beats). Copialo y adaptalo; no lo
   (`color_piece`), normalmente en el CTA, y **animado** (nunca tieso): `mapscene.fixie_seq()` arma la secuencia
   salto (P25) → pulgar arriba (P27) → vaivén del pulgar, en dos, con los cuadros de `node fixie.cjs png P25 fixie` y
   `png P27 fixie` (carpeta `fixie/` junto a los scripts o `FIXIE_DIR`). Si no están, usa `assets/fixie_pulgar.png` fijo.
+- **Fotos reales del taller a color** (`foto_piece(..., color=True)`), enteras, con borde de tijera. La trama de puntos
+  queda para recortes de archivo/diario. Los círculos de marcador sobre fotos a color van en naranja (`color=YEL`).
+- **Ilustraciones del usuario primero**: si el usuario pasa dibujos (PNG con transparencia), se usan a color con
+  `color_piece` en lugar de las figuras dibujadas en código, y se animan por partes (ver `ilustraciones.py`).
 - **Sin subtítulos quemados**: el texto lo llevan las fichas (FIG. 0X + título tipeado), las etiquetas y las letras de
   rescate. Si el usuario pide subtítulos, usar los de becario-reels encima.
 
@@ -72,6 +76,7 @@ Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de el
 | `scene.py` | `cue()`, fichas, etiquetas, recortes de diario, `foto_piece`, `color_piece`, `fixie_seq()`; piezas con `seq` (animación cuadro a cuadro) y `spin` (grados/frame, ej. ventilador) | normalmente nada |
 | `mapscene.py` | cámara + elementos de cada beat (la historia) | todo |
 | `tablero.py` | demo modo tablero: `hoja 30,70 h.png` o `video out.mp4` (variable `FOTOS`) | todo |
+| `ilustraciones.py` | prepara las ilustraciones a color de `assets/ilus/` (copias de 1024 px; se trabajan en lienzo de 2048): chip → disipador sobre la misma placa, ventilador = marco fijo + aspas que giran (`spin`), termómetro con la columna que sube en cuadros (`seq`) | agregar ilustraciones |
 | `pastascene.py` | ejemplo completo modo tablero (reel pasta térmica, 8 beats): diagrama en zoom de superficies rugosas, barrido de pasta, grietas, ventilador + termómetro, fotos reales, CTA con Fixie animado | copiar como base |
 | `render.py` | 4 procesos → ffmpeg, mezcla voz + SFX reales → `out/mapa.mp4`. `ESCENA=pastascene` renderiza otra escena | `NPROC`, `ESCENA` |
 | `sheet.py` | hoja de control: `python3 sheet.py 60,200,400 hoja.png` | nada |
