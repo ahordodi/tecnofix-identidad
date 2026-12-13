@@ -21,7 +21,7 @@ const SinPantallaCompleta: React.FC<{ children: React.ReactNode }> = ({ children
 // Fixie animado por código (herramientas/fixie_anim.py): secuencia PNG con transparencia (escala 0,8 del rig).
 // No está siempre: aparece en momentos clave (saludo, reacciones y cierre), entrando y saliendo por los bordes.
 import FIXIE_DATOS from "./datos/fixie.json";
-const FIXIE = { cuadros: FIXIE_DATOS.cuadros as number, w: 1024, h: 1290 };
+const FIXIE = { cuadros: FIXIE_DATOS.cuadros as number, w: (FIXIE_DATOS as { w?: number }).w ?? 1024, h: (FIXIE_DATOS as { h?: number }).h ?? 1290 };
 type Tramo = { desde: number; hasta: number; x: number; y: number; esc: number; lado: "abajo" | "izq" | "der" };
 const TRAMOS: Tramo[] = FIXIE_DATOS.tramos as Tramo[];
 const FixieTrack: React.FC = () => {

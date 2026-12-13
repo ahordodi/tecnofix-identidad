@@ -83,7 +83,7 @@ export const Portada: React.FC = () => {
         </div>
       )}
       {(p as { fixie?: string }).fixie && (
-        <Img src={staticFile((p as { fixie?: string }).fixie!)} style={{ position: "absolute", left: (p as { fixieX?: number }).fixieX ?? 120, top: (p as { fixieY?: number }).fixieY ?? 930, width: 1024 * ((p as { fixieEsc?: number }).fixieEsc ?? 0.72), height: 1290 * ((p as { fixieEsc?: number }).fixieEsc ?? 0.72) }} />
+        <Img src={staticFile((p as { fixie?: string }).fixie!)} style={{ position: "absolute", left: (p as { fixieX?: number }).fixieX ?? 120, top: (p as { fixieY?: number }).fixieY ?? 930, width: ((p as { fixieW?: number }).fixieW ?? 1024) * ((p as { fixieEsc?: number }).fixieEsc ?? 0.72), height: ((p as { fixieH?: number }).fixieH ?? 1290) * ((p as { fixieEsc?: number }).fixieEsc ?? 0.72) }} />
       )}
       {pose && fondoOscuro && (
         // en fondos oscuros, una luz del color de acento detrás del personaje: lo integra y no parece recortado

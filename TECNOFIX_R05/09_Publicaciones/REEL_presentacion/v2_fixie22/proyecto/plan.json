@@ -1,0 +1,181 @@
+{
+ "titulo": "Presentación de Fixie (2.2)",
+ "idioma": "es",
+ "estilo": "circuito",
+ "subtitulos": "linea",
+ "personaje": false,
+ "frases": [
+  {
+   "texto": "¿Tu *compu* anda lenta? ¿La *impresora* no imprime? ¿La *consola* suena como un avión?",
+   "emocion": "[curious]",
+   "escena": {
+    "tipo": "lista",
+    "titulo": "¿Te pasa esto?",
+    "items": [
+     {
+      "texto": "La compu anda lenta",
+      "icono": "monitor"
+     },
+     {
+      "texto": "La impresora no imprime",
+      "icono": "printer"
+     },
+     {
+      "texto": "La consola suena a avión",
+      "icono": "gamepad-2"
+     }
+    ],
+    "en": [
+     "compu",
+     "impresora",
+     "consola"
+    ]
+   }
+  },
+  {
+   "texto": "¡Tranqui! Soy *Fixie...* y este es mi taller: *TECNOFIX,* acá en Villa Ángela.",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "entrada": "semitono",
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "VILLA ÁNGELA",
+    "texto": "¡Soy *Fixie!* / mi taller: / *TECNOFIX*",
+    "en": [
+     "taller"
+    ]
+   }
+  },
+  {
+   "texto": "Revisamos PC, notebooks, consolas... ¡y *muchas cosas más!*",
+   "emocion": "[confident]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "REVISAMOS",
+    "texto": "PC, notebooks, / consolas… / *¡y más!*",
+    "imagenes": [
+     "imagenes/despues15.jpg",
+     "imagenes/joysticks.png",
+     "imagenes/impresora.jpg"
+    ],
+    "en": [
+     "notebooks"
+    ]
+   }
+  },
+  {
+   "texto": "Primero *escuchamos* qué le pasa a tu equipo. Después lo *revisamos...* y te *explicamos* qué tiene, con palabras simples.",
+   "emocion": "[confident]",
+   "escena": {
+    "tipo": "pasos",
+    "pasos": [
+     {
+      "texto": "Escuchamos qué le pasa",
+      "icono": "ear"
+     },
+     {
+      "texto": "Lo revisamos",
+      "icono": "search"
+     },
+     {
+      "texto": "Te explicamos simple",
+      "icono": "message-circle"
+     }
+    ],
+    "en": [
+     "escuchamos",
+     "revisamos",
+     "explicamos"
+    ]
+   }
+  },
+  {
+   "texto": "En esta cuenta vas a ver *consejos* para cuidar tus equipos...",
+   "emocion": "[confident]",
+   "entrada": "semitono",
+   "escena": {
+    "tipo": "titular",
+    "etiqueta": "EN ESTA CUENTA",
+    "texto": "*Consejos* / para cuidar / tus equipos",
+    "icono": "lightbulb",
+    "en": [
+     "cuidar"
+    ]
+   }
+  },
+  {
+   "texto": "y *trabajos reales* del taller, como esta *Play 3* que se apagaba por calor.",
+   "emocion": "[confident]",
+   "escena": {
+    "tipo": "propia",
+    "nombre": "AntesDespues",
+    "pantallaCompleta": true,
+    "titulo": "TRABAJOS REALES",
+    "pares": [
+     {
+      "arriba": {
+       "src": "imagenes/antes24.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "ANTES"
+      },
+      "abajo": {
+       "src": "imagenes/despues04.jpg",
+       "aspecto": 0.75,
+       "etiqueta": "DESPUÉS",
+       "tono": "despues"
+      },
+      "ampliar": true
+     }
+    ],
+    "carteles": [
+     "Se apagaba por calor"
+    ],
+    "en": [
+     "Play",
+     "apagaba",
+     "calor"
+    ]
+   },
+   "sinSubtitulos": true
+  },
+  {
+   "texto": "Seguinos... y si estás en Villa Ángela y tu equipo te está dando problemas, *escribinos* por WhatsApp.",
+   "emocion": "[excited]",
+   "sinSubtitulos": true,
+   "escena": {
+    "tipo": "cta",
+    "verbo": "Seguinos",
+    "palabra": "@tecno_fixva",
+    "texto": "¿Tu equipo falla? / Escribinos por WhatsApp",
+    "iconos": [
+     "user-plus",
+     "message-circle",
+     "map-pin",
+     "wrench",
+     "check"
+    ],
+    "en": [
+     "Seguinos",
+     "problemas",
+     "escribinos"
+    ]
+   }
+  }
+ ],
+ "portada": {
+  "etiqueta": "TECNOFIX",
+  "lineas": [
+   "¡HOLA,",
+   "*SOY FIXIE!*"
+  ],
+  "pegatina": "VILLA ÁNGELA",
+  "fixie": "fixie/0175.png",
+  "fixieW": 1080,
+  "fixieH": 1350,
+  "fixieEsc": 0.92,
+  "fixieX": 0,
+  "fixieY": 600
+ },
+ "subtitulosY": 1600
+}

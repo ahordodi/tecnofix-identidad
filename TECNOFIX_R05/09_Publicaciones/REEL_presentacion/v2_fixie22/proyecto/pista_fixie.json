@@ -1,0 +1,7 @@
+{"cuadros": 1106, "tramos": [
+ {"desde": 15,  "hasta": 140,  "x": 191, "y": 841,  "esc": 0.59, "lado": "abajo", "clips": ["P18", "P31"]},
+ {"desde": 145, "hasta": 300,  "x": 98,  "y": 895,  "esc": 0.746, "lado": "abajo", "clips": ["P02", "P11"]},
+ {"desde": 330, "hasta": 447,  "x": 234, "y": 1174, "esc": 0.517, "lado": "abajo", "clips": ["P12", "P10"]},
+ {"desde": 452, "hasta": 742,  "x": 315, "y": 1117, "esc": 0.38, "lado": "abajo", "clips": ["P09", "P03", ["P01", 32], "P30"]},
+ {"desde": 912, "hasta": 1106, "x": 132, "y": 965,  "esc": 0.69, "lado": "abajo", "clips": ["P27", ["P01", 26], "P20"]}
+]}

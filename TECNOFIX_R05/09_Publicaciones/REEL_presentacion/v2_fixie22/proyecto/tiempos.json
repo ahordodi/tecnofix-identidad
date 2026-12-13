@@ -1,0 +1,634 @@
+{
+ "voz": "voz.mp3",
+ "motor": "asr",
+ "velocidad": 1.0,
+ "id": "0e6847d7a8bf",
+ "duracion": 36.86,
+ "frases": [
+  {
+   "texto": "¿Tu compu anda lenta? ¿La impresora no imprime? ¿La consola suena como un avión?",
+   "inicio": 0.02,
+   "fin": 4.54,
+   "palabras": [
+    {
+     "w": "¿Tu",
+     "t": 0.02,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "compu",
+     "t": 0.16,
+     "clave": true,
+     "g": 0
+    },
+    {
+     "w": "anda",
+     "t": 0.56,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lenta?",
+     "t": 0.8,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "¿La",
+     "t": 1.2,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "impresora",
+     "t": 1.52,
+     "clave": true,
+     "g": 1
+    },
+    {
+     "w": "no",
+     "t": 2.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "imprime?",
+     "t": 2.16,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "¿La",
+     "t": 2.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "consola",
+     "t": 2.96,
+     "clave": true,
+     "g": 2
+    },
+    {
+     "w": "suena",
+     "t": 3.44,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "como",
+     "t": 3.84,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "un",
+     "t": 4.0,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "avión?",
+     "t": 4.16,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "¡Tranqui! Soy Fixie... y este es mi taller: TECNOFIX, acá en Villa Ángela.",
+   "inicio": 4.7,
+   "fin": 10.08,
+   "palabras": [
+    {
+     "w": "¡Tranqui!",
+     "t": 4.7,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Soy",
+     "t": 5.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Fixie...",
+     "t": 5.84,
+     "clave": true,
+     "g": 3
+    },
+    {
+     "w": "y",
+     "t": 6.56,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "este",
+     "t": 6.72,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "es",
+     "t": 6.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "mi",
+     "t": 7.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "taller:",
+     "t": 7.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "TECNOFIX,",
+     "t": 7.76,
+     "clave": true,
+     "g": 4
+    },
+    {
+     "w": "acá",
+     "t": 8.88,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "en",
+     "t": 9.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Villa",
+     "t": 9.28,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Ángela.",
+     "t": 9.68,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Revisamos PC, notebooks, consolas... ¡y muchas cosas más!",
+   "inicio": 10.24,
+   "fin": 14.45,
+   "palabras": [
+    {
+     "w": "Revisamos",
+     "t": 10.24,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "PC,",
+     "t": 10.96,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "notebooks,",
+     "t": 11.6,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "consolas...",
+     "t": 12.4,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "¡y",
+     "t": 13.12,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "muchas",
+     "t": 13.36,
+     "clave": true,
+     "g": 5
+    },
+    {
+     "w": "cosas",
+     "t": 13.76,
+     "clave": true,
+     "g": 5
+    },
+    {
+     "w": "más!",
+     "t": 14.08,
+     "clave": true,
+     "g": 5
+    }
+   ]
+  },
+  {
+   "texto": "Primero escuchamos qué le pasa a tu equipo. Después lo revisamos... y te explicamos qué tiene, con palabras simples.",
+   "inicio": 15.11,
+   "fin": 21.61,
+   "palabras": [
+    {
+     "w": "Primero",
+     "t": 15.11,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "escuchamos",
+     "t": 15.46,
+     "clave": true,
+     "g": 6
+    },
+    {
+     "w": "qué",
+     "t": 16.1,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "le",
+     "t": 16.26,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "pasa",
+     "t": 16.42,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "a",
+     "t": 16.74,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tu",
+     "t": 16.82,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "equipo.",
+     "t": 16.98,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Después",
+     "t": 17.46,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "lo",
+     "t": 17.86,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "revisamos...",
+     "t": 18.02,
+     "clave": true,
+     "g": 7
+    },
+    {
+     "w": "y",
+     "t": 18.74,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "te",
+     "t": 18.9,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "explicamos",
+     "t": 19.14,
+     "clave": true,
+     "g": 8
+    },
+    {
+     "w": "qué",
+     "t": 19.78,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tiene,",
+     "t": 20.02,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "con",
+     "t": 20.5,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "palabras",
+     "t": 20.74,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "simples.",
+     "t": 21.14,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "En esta cuenta vas a ver consejos para cuidar tus equipos...",
+   "inicio": 21.77,
+   "fin": 24.76,
+   "palabras": [
+    {
+     "w": "En",
+     "t": 21.77,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "esta",
+     "t": 21.94,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "cuenta",
+     "t": 22.1,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "vas",
+     "t": 22.5,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "a",
+     "t": 22.74,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "ver",
+     "t": 22.9,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "consejos",
+     "t": 23.06,
+     "clave": true,
+     "g": 9
+    },
+    {
+     "w": "para",
+     "t": 23.54,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "cuidar",
+     "t": 23.7,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tus",
+     "t": 24.18,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "equipos...",
+     "t": 24.34,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "y trabajos reales del taller, como esta Play 3 que se apagaba por calor.",
+   "inicio": 24.88,
+   "fin": 28.82,
+   "palabras": [
+    {
+     "w": "y",
+     "t": 24.9,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "trabajos",
+     "t": 25.06,
+     "clave": true,
+     "g": 10
+    },
+    {
+     "w": "reales",
+     "t": 25.54,
+     "clave": true,
+     "g": 10
+    },
+    {
+     "w": "del",
+     "t": 25.94,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "taller,",
+     "t": 26.18,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "como",
+     "t": 26.66,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "esta",
+     "t": 26.9,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Play",
+     "t": 27.06,
+     "clave": true,
+     "g": 11
+    },
+    {
+     "w": "3",
+     "t": 27.46,
+     "clave": true,
+     "g": 11
+    },
+    {
+     "w": "que",
+     "t": 27.7,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "se",
+     "t": 27.78,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "apagaba",
+     "t": 27.94,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "por",
+     "t": 28.42,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "calor.",
+     "t": 28.58,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  },
+  {
+   "texto": "Seguinos... y si estás en Villa Ángela y tu equipo te está dando problemas, escribinos por WhatsApp.",
+   "inicio": 30.38,
+   "fin": 35.38,
+   "palabras": [
+    {
+     "w": "Seguinos...",
+     "t": 30.38,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 31.1,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "si",
+     "t": 31.26,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "estás",
+     "t": 31.42,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "en",
+     "t": 31.58,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Villa",
+     "t": 31.74,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "Ángela",
+     "t": 32.06,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "y",
+     "t": 32.46,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "tu",
+     "t": 32.54,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "equipo",
+     "t": 32.62,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "te",
+     "t": 32.94,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "está",
+     "t": 33.1,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "dando",
+     "t": 33.34,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "problemas,",
+     "t": 33.58,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "escribinos",
+     "t": 34.14,
+     "clave": true,
+     "g": 12
+    },
+    {
+     "w": "por",
+     "t": 34.78,
+     "clave": false,
+     "g": -1
+    },
+    {
+     "w": "WhatsApp.",
+     "t": 34.94,
+     "clave": false,
+     "g": -1
+    }
+   ]
+  }
+ ]
+}

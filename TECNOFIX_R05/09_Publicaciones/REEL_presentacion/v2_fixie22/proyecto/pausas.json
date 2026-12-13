@@ -1,0 +1,1 @@
+{"pausas_agregadas_tras_frase": {"3": 0.5, "6": 1.4}, "nota": "segundos de silencio insertados en voz.wav tras alinear (frases desde 1), con herramientas/insertar_pausas.py"}
