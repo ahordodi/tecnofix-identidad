@@ -6,6 +6,8 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ## Reels y gráficos animados
 
+**[Descargar el Reel completo de la PS3 · MP4](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/main/TECNOFIX_R05/09_Publicaciones/REEL_Mapa_PS3/TECNOFIX_REEL_Mapa_PS3.mp4)** · ¿Qué une a la Play 3 y Texas? · 45,2 s · 1080 × 1920
+
 [Descargar el proyecto completo para PC · ZIP de 83 MiB](https://github.com/ahordodi/tecnofix-identidad/archive/refs/heads/reels-descarga.zip)
 
 Incluye las dos aperturas de la PS3, el Reel de Epson, las portadas, los subtítulos, seis capas MOV transparentes, el proyecto editable con Fixie F13, los textos para publicar y la planilla de resultados.
