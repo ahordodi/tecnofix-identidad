@@ -1,0 +1,8 @@
+# Paquetes de Python para hacer los reels en una PC (probado que existen para Windows con Python 3.13)
+Pillow==13.0.0
+numpy==2.5.3
+opencv-python-headless==5.1.0.95
+scipy==1.18.1
+soundfile==0.14.0
+sherpa-onnx==2.0.4
+elevenlabs==2.78.0

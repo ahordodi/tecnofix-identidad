@@ -18,6 +18,7 @@ B=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson
 for f in ne_50m_land ne_50m_admin_0_countries ne_50m_admin_0_boundary_lines_land ne_50m_admin_1_states_provinces; do
   [ -s "$DEST/geo/$f.geojson" ] || curl -sfL -o "$DEST/geo/$f.geojson" "$B/$f.geojson"
 done
-python3 -c "import numpy, cv2, PIL" 2>/dev/null || pip install --break-system-packages -q numpy opencv-python-headless Pillow
+PY=python3; python3 -c "" 2>/dev/null || PY=python   # en Windows, python3 suele ser el acceso directo de la Store
+"$PY" -c "import numpy, cv2, PIL" 2>/dev/null || "$PY" -m pip install --break-system-packages -q numpy opencv-python-headless Pillow
 command -v ffmpeg >/dev/null || echo "Falta ffmpeg"
 echo "Listo: $DEST"

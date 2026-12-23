@@ -30,3 +30,4 @@ Hablarle al usuario en español de Argentina, con voseo y sin tecnicismos. Estad
 - Voz: `python3 herramientas/generar_voz.py guion.txt voz.mp3 --voz Vihan`. Mezcla: `bash herramientas/mezclar_reel.sh video.mp4 musica.mp3 final.mp4 0.36`. Ritmo: `python3 herramientas/revisar_ritmo.py final.mp4`. Audio: skill `earshot`.
 - Ganchos, texto y análisis de Instagram: skills `ig-ganchos`, `ig-texto`, `ig-perfil`, `ig-auditoria` (`registro.csv` lleva la cuenta de lo publicado).
 - Material: `TECNOFIX_R05/11_Objetos`, `12_Texturas_y_modelos`, `13_Sonidos`. Cada reel terminado: `TECNOFIX_R05/09_Publicaciones/REEL_*/`.
+- **En una PC con Windows:** `herramientas/preparar_pc.ps1` revisa qué falta y lo instala con permiso del usuario. Ahí se usa `python` en lugar de `python3`, y los `.sh` se corren con Git Bash.
