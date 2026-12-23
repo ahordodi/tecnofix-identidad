@@ -11,7 +11,7 @@ Nunca se muestra ni se guarda en el repo.
 #>
 param(
   [switch]$Instalar,
-  [string]$Carpeta = (Join-Path $HOME 'tecnofix-identidad')
+  [string]$Carpeta = $(if ($env:TECNOFIX_REPO) { $env:TECNOFIX_REPO -replace '/', [IO.Path]::DirectorySeparatorChar } else { Join-Path $HOME 'tecnofix-identidad' })
 )
 $ErrorActionPreference = 'Continue'
 $Repo = 'https://github.com/ahordodi/tecnofix-identidad'
