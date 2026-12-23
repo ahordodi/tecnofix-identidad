@@ -72,7 +72,7 @@ if (Test-Path $NMain) {
 }
 
 [Environment]::SetEnvironmentVariable('TECNOFIX_REPO', ($Nuevo -replace '\\', '/'), 'User')
-if (Test-Path (Join-Path $NMain 'FIXIE_F13/herramientas')) { [Environment]::SetEnvironmentVariable('FIXIE_RIG', ((Join-Path $NMain 'FIXIE_F13/herramientas') -replace '\\', '/'), 'User') }
+if (Test-Path (Join-Path $Nuevo 'FIXIE_F13/herramientas')) { [Environment]::SetEnvironmentVariable('FIXIE_RIG', ((Join-Path $Nuevo 'FIXIE_F13/herramientas') -replace '\\', '/'), 'User') }
 
 Write-Host ''
 Write-Host "Listo: el proyecto esta en $Nuevo" -ForegroundColor Green

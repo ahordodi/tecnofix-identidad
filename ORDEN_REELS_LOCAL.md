@@ -19,19 +19,18 @@ Abajo de todo está el **texto para pegarle a Claude Code** (sección 6).
 
 En Windows conviene usar **WSL (Ubuntu)** o Git Bash, porque los scripts del repo están pensados para bash.
 
-### Bajar el repo y las dos ramas
+### Bajar el repo
 ```bash
 git clone https://github.com/ahordodi/tecnofix-identidad
 cd tecnofix-identidad
 git checkout ccr-80fc0d87-l8e2ht          # rama de trabajo (reels, motor, herramientas)
-git worktree add ../tecnofix-main main    # rama main: el rig de Fixie F13
 pip install -r requirements.txt           # elevenlabs, cairosvg, qrcode, numpy, pillow…
 ```
 
 ### Variables de entorno
 ```bash
 export TECNOFIX_REPO="$PWD"
-export FIXIE_RIG="$PWD/../tecnofix-main/FIXIE_F13/herramientas"
+export FIXIE_RIG="$PWD/FIXIE_F13/herramientas"
 export ELEVENLABS_API_KEY="tu_clave"      # NO se escribe en archivos ni en el repo
 ```
 
@@ -132,7 +131,7 @@ Leé primero ORDEN_REELS_LOCAL.md y TRASPASO_SESION.md de este repo, y la skill 
 Vamos a producir reels en esta PC. Antes de empezar:
 1. Verificá que tengo Node 18+, Python 3.11+, ffmpeg y las dependencias de requirements.txt; si falta algo,
    decime exactamente qué instalar (no instales nada sin avisarme).
-2. Verificá que exista el worktree ../tecnofix-main (rama main, con FIXIE_F13) y las variables
+2. Verificá que exista la carpeta FIXIE_F13 y las variables
    TECNOFIX_REPO, FIXIE_RIG y ELEVENLABS_API_KEY. Nunca escribas la clave en archivos ni la muestres.
 3. Hacé una prueba corta: renderizá 3 segundos de Fixie con fixie_render.py y una hoja de contacto
    del reel de ejemplo REEL_notebook_limpieza para confirmar que el motor funciona.

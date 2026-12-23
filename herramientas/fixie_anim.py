@@ -1,6 +1,6 @@
 """Anima a Fixie F13 por código a partir de su rig 2D (versión 1.1) y exporta una secuencia PNG con transparencia.
 
-Usa el rig del paquete FIXIE_F13 (rama main): `FIXIE_F13/herramientas/fixie_f13.py`.
+Usa el rig del paquete FIXIE_F13 de este repo: `FIXIE_F13/herramientas/fixie_f13.py`.
 El personaje no se redibuja ni se deforma: sólo se mueven sus articulaciones, ojos y manos,
 según el manual (sección 11: preparación, gesto y asentamiento; parpadeo en los cambios de expresión).
 

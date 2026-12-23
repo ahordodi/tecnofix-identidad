@@ -3,10 +3,9 @@
 ## Repo principal
 **https://github.com/ahordodi/tecnofix-identidad**
 
-- Rama de trabajo: **`ccr-80fc0d87-l8e2ht`**. Tiene todo lo de esta sesión: reels, motor con estilos nuevos, herramientas y guiones. Todavía no se unió a `main`.
-- Rama **`main`**: tiene el personaje **Fixie F13** completo (`FIXIE_F13/`, rig 1.1 y manual de animación).
-
-En la sesión nueva, trabajar sobre `ccr-80fc0d87-l8e2ht` o unirla a `main` primero.
+- Rama de trabajo: **`ccr-80fc0d87-l8e2ht`**. Desde el 23/12/2026 tiene **todo junto**: reels, herramientas y a **Fixie F13 completo** (`FIXIE_F13/`, 40 poses y 41 movimientos). La carpeta aparte `tecnofix-main` ya no hace falta.
+- Rama `main`: quedó como estaba, sin los reels ni las herramientas nuevas.
+- En otras ramas siguen los videos pesados de Fixie (`fixie-2.2-medios`) y los reels de captación (`reels-captacion`).
 
 ## Herramientas instaladas en el repo (`.claude/skills/`)
 | Herramienta | Para qué | Origen |
@@ -27,7 +26,7 @@ En la sesión nueva, trabajar sobre `ccr-80fc0d87-l8e2ht` o unirla a `main` prim
 
 ## Herramientas propias (`herramientas/`)
 - `generar_voz.py`: voz con ElevenLabs. Uso: `python3 herramientas/generar_voz.py GUION.txt SALIDA.mp3 --voz Vihan`
-- `fixie_anim.py`: anima a Fixie por código (secuencia PNG con transparencia). Usa el rig de `FIXIE_F13/herramientas` (rama `main`, variable `FIXIE_RIG`).
+- `fixie_anim.py`: anima a Fixie por código (secuencia PNG con transparencia). Usa el rig de `FIXIE_F13/herramientas`.
 - `componer_musica_reel.py`, `_b.py`, `_c.py`, `_d.py`: músicas originales. La D acepta `BPM`, transposición y orden (`b`) para sacar variantes.
 
 ## Motor de reels: estilos TECNOFIX
@@ -75,7 +74,7 @@ Lo publicado antes está en `.claude/skills/ig-auditoria/registro.csv`.
 ## Qué no está en el repo
 - **Claves de ElevenLabs y Freesound:** están guardadas en el entorno de la nube. En una PC hay que crear la propia variable `ELEVENLABS_API_KEY`.
 - **Conectores** (Metricool, Drive, Lucin): dependen de la cuenta; comprobarlos en cada sesión.
-- **Cuadros de Fixie animado:** se vuelven a generar con el personaje de la rama `main` (`node fixie.cjs png P25 fixie`; P27 para el pulgar, P21 para la caminata del reel de drift). Explicado en la skill `collage-vox`.
+- **Cuadros de Fixie animado:** se vuelven a generar desde `FIXIE_F13/12_Esqueleto_maestro` (`node fixie.cjs png P25 fixie`; P27 para el pulgar, P21 para la caminata del reel de drift). Explicado en la skill `collage-vox`.
 - **Programas:** en Windows los revisa e instala `herramientas/preparar_pc.ps1` (con `-Instalar`). No incluye `earshot`, que ocupa unos 4 GB: ver `.claude/skills/AUDIO_LEEME.md`. Los videos todavía no se probaron en Windows.
 
 ## Ideas de próximos reels

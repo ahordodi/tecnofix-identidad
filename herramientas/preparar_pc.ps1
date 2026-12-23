@@ -11,12 +11,15 @@ Nunca se muestra ni se guarda en el repo.
 #>
 param(
   [switch]$Instalar,
-  [string]$Carpeta = $(if ($env:TECNOFIX_REPO) { $env:TECNOFIX_REPO -replace '/', [IO.Path]::DirectorySeparatorChar } else { Join-Path $HOME 'tecnofix-identidad' })
+  # Si el archivo esta dentro del proyecto, usa ese proyecto, este en el disco que este.
+  [string]$Carpeta = $(if (Test-Path (Join-Path $PSScriptRoot '../TECNOFIX_R05')) { Split-Path $PSScriptRoot -Parent } elseif ($env:TECNOFIX_REPO) { $env:TECNOFIX_REPO -replace '/', [IO.Path]::DirectorySeparatorChar } else { Join-Path $HOME 'tecnofix-identidad' })
 )
 $ErrorActionPreference = 'Continue'
 $Repo = 'https://github.com/ahordodi/tecnofix-identidad'
 $Rama = 'ccr-80fc0d87-l8e2ht'
-$Main = Join-Path (Split-Path $Carpeta -Parent) 'tecnofix-main'
+$Fixie = Join-Path $Carpeta 'FIXIE_F13'
+$RutaRepo = $Carpeta -replace '\\', '/'
+$RutaRig = (Join-Path $Fixie 'herramientas') -replace '\\', '/'
 $Modelo = 'sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8'
 $Cache = Join-Path (Join-Path $HOME '.cache') 'becario-reels'
 # Python aparte con ruta corta: el paquete de ElevenLabs tiene nombres tan largos que no entra en la carpeta comun de Windows.
@@ -80,7 +83,7 @@ function Revisar {
   }
   $ramaOk = $false
   if ((Hay 'git') -and (Test-Path (Join-Path $Carpeta '.git'))) { $ramaOk = ((& git -C $Carpeta rev-parse --abbrev-ref HEAD 2>$null) -eq $Rama) }
-  $sharp = Test-Path (Join-Path $Main 'FIXIE_F13/12_Esqueleto_maestro/node_modules/sharp')
+  $sharp = Test-Path (Join-Path $Fixie '12_Esqueleto_maestro/node_modules/sharp')
   $l = @()
   $l += [pscustomobject]@{ Id = 'git';     Ok = (Hay 'git');                Que = 'Git (baja el proyecto)' }
   $l += [pscustomobject]@{ Id = 'node';    Ok = ((VersionNode) -ge 22);     Que = 'Node.js 22 o mas nuevo (videos 3D y Fixie)' }
@@ -89,13 +92,13 @@ function Revisar {
   $l += [pscustomobject]@{ Id = 'chrome';  Ok = $chrome;                    Que = 'Google Chrome' }
   $l += [pscustomobject]@{ Id = 'claude';  Ok = (Hay 'claude');             Que = 'Claude Code' }
   $l += [pscustomobject]@{ Id = 'repo';    Ok = $ramaOk;                    Que = "Proyecto TECNOFIX en $Carpeta" }
-  $l += [pscustomobject]@{ Id = 'main';    Ok = (Test-Path (Join-Path $Main 'FIXIE_F13/herramientas')); Que = "Personaje Fixie en $Main" }
+  $l += [pscustomobject]@{ Id = 'main';    Ok = (Test-Path (Join-Path $Fixie '09_Catalogo_40_poses/01_PNG/P40_reverencia.png')); Que = 'Fixie con sus 40 poses' }
   $l += [pscustomobject]@{ Id = 'sharp';   Ok = $sharp;                     Que = 'Complemento para animar a Fixie (sharp)' }
   $d = "Paquetes de Python en $Venv"; if ($faltan) { $d += " (faltan: $faltan)" }
   $l += [pscustomobject]@{ Id = 'paquetes'; Ok = (-not $faltan);            Que = $d }
   $l += [pscustomobject]@{ Id = 'modelo';  Ok = (Test-Path (Join-Path (Join-Path $Cache $Modelo) 'encoder.int8.onnx')); Que = 'Reconocedor que revisa la voz (470 MB)' }
-  $vars = (VarUsuario 'TECNOFIX_REPO') -and (VarUsuario 'FIXIE_RIG') -and (VarUsuario 'PYTHONUTF8')
-  $l += [pscustomobject]@{ Id = 'vars';    Ok = [bool]$vars;                Que = 'Rutas del proyecto en Windows' }
+  $vars = ((VarUsuario 'TECNOFIX_REPO') -eq $RutaRepo) -and ((VarUsuario 'FIXIE_RIG') -eq $RutaRig) -and (VarUsuario 'PYTHONUTF8')
+  $l += [pscustomobject]@{ Id = 'vars';    Ok = [bool]$vars;                Que = "Rutas de Windows apuntando a $Carpeta" }
   $l += [pscustomobject]@{ Id = 'clave';   Ok = [bool](VarUsuario 'ELEVENLABS_API_KEY'); Que = 'Clave de ElevenLabs (genera la voz)' }
   return $l
 }
@@ -133,14 +136,14 @@ if ($prog.Count -gt 0) {
 
 if (Hay 'git') {
   if (-not (Test-Path $Carpeta)) {
-    Write-Host 'Bajando el proyecto (unos 800 MB) ...' -ForegroundColor Cyan
+    Write-Host 'Bajando el proyecto (unos 1,1 GB) ...' -ForegroundColor Cyan
     & git clone --filter=blob:none -b $Rama $Repo $Carpeta
   } elseif (-not ($lista | Where-Object { $_.Id -eq 'repo' }).Ok) {
     Write-Host "La carpeta $Carpeta ya existe pero no esta en la rama de trabajo. No la toco: revisala con Claude." -ForegroundColor Yellow
   }
-  if ((Test-Path (Join-Path $Carpeta '.git')) -and -not (Test-Path $Main)) {
-    Write-Host 'Bajando a Fixie (unos 350 MB) ...' -ForegroundColor Cyan
-    & git -C $Carpeta worktree add $Main main
+  if ((Test-Path (Join-Path $Carpeta '.git')) -and -not (Test-Path (Join-Path $Fixie '09_Catalogo_40_poses'))) {
+    Write-Host 'Bajando a Fixie (unos 320 MB) ...' -ForegroundColor Cyan
+    & git -C $Carpeta pull --ff-only
   }
 }
 
@@ -158,7 +161,7 @@ if ($py) {
   }
 }
 
-$esq = Join-Path $Main 'FIXIE_F13/12_Esqueleto_maestro'
+$esq = Join-Path $Fixie '12_Esqueleto_maestro'
 if ((Hay 'npm.cmd') -and (Test-Path $esq) -and -not (Test-Path (Join-Path $esq 'node_modules/sharp'))) {
   Write-Host 'Instalando el complemento de Fixie ...' -ForegroundColor Cyan
   Push-Location $esq
@@ -174,8 +177,8 @@ if (-not (Test-Path (Join-Path (Join-Path $Cache $Modelo) 'encoder.int8.onnx')))
   if ($LASTEXITCODE -eq 0) { & "$env:SystemRoot\System32\tar.exe" -xjf $tar -C $Cache; if ($LASTEXITCODE -eq 0) { Remove-Item $tar } }
 }
 
-if (Test-Path $Carpeta) { PonerVar 'TECNOFIX_REPO' ($Carpeta -replace '\\', '/') }
-if (Test-Path (Join-Path $Main 'FIXIE_F13/herramientas')) { PonerVar 'FIXIE_RIG' ((Join-Path $Main 'FIXIE_F13/herramientas') -replace '\\', '/') }
+if (Test-Path $Carpeta) { PonerVar 'TECNOFIX_REPO' $RutaRepo }
+if (Test-Path (Join-Path $Fixie 'herramientas')) { PonerVar 'FIXIE_RIG' $RutaRig }
 PonerVar 'PYTHONUTF8' '1'
 
 if (-not (VarUsuario 'ELEVENLABS_API_KEY')) {
