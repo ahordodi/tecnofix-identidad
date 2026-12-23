@@ -98,3 +98,12 @@ Las frases con `"sinSubtitulos": true` no los llevan (el gancho, cuando el titul
 - `"suave"`: fundido corto con desenfoque. Más elegante.
 - `"semitono"`: puntos del color de acento que tapan la pantalla y la destapan con la escena nueva. Úsalo 1–3 veces
   por reel para marcar cambios de bloque (del gancho al desarrollo, antes del final). Más, cansa.
+
+## Casos de taller con fotos y animación técnica
+
+Para una reparación documentada, también está el módulo [Reels de captación](../../../../TECNOFIX_R05/09_Publicaciones/REELS_Captacion/README.md). Usa su propio plan de montaje en Node. Conservá los planes Remotion previos.
+
+- **Falla en uso**. Fondo tinta, síntoma reconocible desde el primer fotograma, un dato del cliente, detalle real con lupa, explicación de la causa y comparación de la pieza.
+- **Aviso frecuente**. Fondo marfil, pregunta sobre el error habitual, consecuencia visible, esquema sencillo y procedimiento del taller.
+- Usá Anton para el titular y Space Grotesk para la lectura. Enfatizá con naranja. El movimiento muestra una causa, revela un detalle o señala la acción siguiente. Mantené visible el dato que querés que te manden.
+- Para probar dos aperturas, cambiá únicamente el titular inicial. Usá la misma portada, el mismo cuerpo y el mismo cierre para aislar el cambio. Registrá a los siete días consultas pertinentes por mil cuentas alcanzadas y trabajos confirmados.
