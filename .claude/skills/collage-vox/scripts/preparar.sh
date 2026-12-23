@@ -7,6 +7,7 @@ SKILL="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(cd "$SKILL/../../.." && pwd)"
 mkdir -p "$DEST/fonts" "$DEST/geo"
 cp "$SKILL"/scripts/*.py "$SKILL"/scripts/guion.txt "$DEST/"
+mkdir -p "$DEST/diario" && cp "$SKILL"/scripts/diario/* "$DEST/diario/"
 cp "$SKILL/assets/fixie_pulgar.png" "$DEST/"
 mkdir -p "$DEST/ilus" && cp "$SKILL"/assets/ilus/*.png "$DEST/ilus/"
 for w in 400 500 700; do cp "$REPO/TECNOFIX_R05/00_Guia_y_fuentes/SpaceGrotesk-$w.ttf" "$DEST/fonts/"; done

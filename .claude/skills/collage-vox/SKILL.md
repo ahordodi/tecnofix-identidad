@@ -78,6 +78,9 @@ Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de el
 | `tablero.py` | demo modo tablero: `hoja 30,70 h.png` o `video out.mp4` (variable `FOTOS`) | todo |
 | `ilustraciones.py` | prepara las ilustraciones a color de `assets/ilus/` (copias de 1024 px; se trabajan en lienzo de 2048): chip → disipador sobre la misma placa, ventilador = marco fijo + aspas que giran (`spin`), termómetro con la columna que sube en cuadros (`seq`) | agregar ilustraciones |
 | `pastascene.py` | ejemplo completo modo tablero (reel pasta térmica, 8 beats): diagrama en zoom de superficies rugosas, barrido de pasta, grietas, ventilador + termómetro, fotos reales, CTA con Fixie animado | copiar como base |
+| `papeles.py` + `diario/` | fabrica los fondos de diario roto, cartón y pared empapelada con frases del guion (una sola vez, quedan en `papeles/`). `diario/` es código MIT de cloveric/claude-drawing-skill | `FRASES`, colores |
+| `navidadscene.py` | escenas de la consola en el mueble, aire que entra y sale, calor, distancias (reel Navidad, plano) | copiar como base |
+| `arbolscene.py` | las mismas escenas como fotos colgadas de un árbol gigante; la cámara viaja de una a otra y al final muestra todo (`portada_arbol.py` hace la portada) | copiar como base para "un solo mundo" |
 | `render.py` | 4 procesos → ffmpeg, mezcla voz + SFX reales → `out/mapa.mp4`. `ESCENA=pastascene` renderiza otra escena | `NPROC`, `ESCENA` |
 | `sheet.py` | hoja de control: `python3 sheet.py 60,200,400 hoja.png` | nada |
 
@@ -90,6 +93,8 @@ Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de el
 4. Voz aprobada: `python3 herramientas/generar_voz.py guion_voz.txt voz.mp3 --voz Vihan` (en el archivo para la voz conviene escribir
    "Play tres" e "I B M") → `alinear.py` de becario-reels (`--motor asr --cola 1.5`) → `voz.wav` + `tiempos.json` →
    `python3 timing.py tiempos.json`. Los `cue(beat, "palabra", ±frames)` se reacomodan solos; volver a revisar hojas.
+   **Antes de armar nada:** `python3 herramientas/oir_voz.py voz.mp3` y comparar con el guion, sobre todo la primera palabra
+   ("Ojo:" salió "ocho"; se arregló con `[warning] ¡Ojo...!`). Repetirlo con el video terminado.
 5. `VOZ=voz.wav python3 render.py` (tablero: `ESCENA=pastascene VOZ=voz.wav python3 render.py`), después música con `herramientas/mezclar_reel.sh` (sidechain, −14 LUFS, 48 kHz).
 6. Entrega final a crf 22-24 (el grano del papel infla el bitrate a crf 17), portada y LEEME en
    `TECNOFIX_R05/09_Publicaciones/REEL_<tema>/`.
@@ -101,6 +106,10 @@ Se pueden mezclar: un reel de mapa puede tener un beat tablero (otra lista de el
 - Mapa: GANCHO en el lugar conocido (se pinta) → SE ALEJA con arco punteado y distancia → EL HECHO con zoom y número
   → CONSECUENCIA → VUELTA A CASA (Villa Ángela) → CTA con Fixie. Sostener 1,3 s después de la última palabra.
 - Nunca un frame quieto: todo tiembla ±1,5 px cada 8 frames; las piezas entran con golpe (1,1 → 0,98 → 1,0), nunca fundido.
+
+- Un solo mundo (reglas de bangtutorial/bang-motion, MIT; ejemplo `arbolscene.py`): la cámara recorre un único lugar en vez de
+  cortar; alterna plano general y primer plano; sale rápido (4 frames) y llega suave (14), recién cuando terminó la palabra;
+  dos niveles de texto como máximo y fondo tranquilo detrás; el final se aleja y muestra todo lo recorrido.
 
 ## 7. Sonido
 

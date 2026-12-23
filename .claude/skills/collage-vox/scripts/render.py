@@ -16,7 +16,7 @@ NPROC = max(1, min(4, os.cpu_count() or 2))
 SON = os.environ.get("SONIDOS", "/home/user/tecnofix-identidad/TECNOFIX_R05/13_Sonidos/efectos")
 VOZ = os.environ.get("VOZ", os.path.join(HERE, "voz.wav"))
 # nombre del evento -> archivo de la biblioteca (CC0, ver 13_Sonidos/manifiesto.json)
-MAPA_SFX = {"slap": "papel/rolled_paper_slapping_8_fs131359.mp3", "marker": "marcador/sharpie_marker_drawing_circle_01_fs321137.mp3",
+MAPA_SFX = {"ding": "ding/soft_notifications_bell_highding_fs571512.mp3", "slap": "papel/rolled_paper_slapping_8_fs131359.mp3", "marker": "marcador/sharpie_marker_drawing_circle_01_fs321137.mp3",
             "scribble": "marcador/underlining_stroke_on_paper_fs428338.mp3", "type": "teclado/keyboard5_fs194799.mp3",
             "whoosh": "whoosh/swoosh_fs169867.mp3", "slide": "papel/paperslide_fs464302.mp3",
             "glitch": "glitch/tv_glitch_fs534695.mp3", "click": "click/mouse_click_fs256455.mp3", "pop": "pop/pop_sound_fs401542.mp3",
