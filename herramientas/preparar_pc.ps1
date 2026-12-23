@@ -19,6 +19,8 @@ $Rama = 'ccr-80fc0d87-l8e2ht'
 $Main = Join-Path (Split-Path $Carpeta -Parent) 'tecnofix-main'
 $Modelo = 'sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8'
 $Cache = Join-Path (Join-Path $HOME '.cache') 'becario-reels'
+# Python aparte con ruta corta: el paquete de ElevenLabs tiene nombres tan largos que no entra en la carpeta comun de Windows.
+$Venv = Join-Path $HOME '.tecnofix-py'
 $ModeloUrl = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$Modelo.tar.bz2"
 $EnWindows = ($env:OS -eq 'Windows_NT')
 
@@ -49,6 +51,10 @@ function BuscarPython {
   }
   return $null
 }
+function PythonReels {
+  foreach ($p in (Join-Path $Venv 'Scripts\python.exe'), (Join-Path $Venv 'bin/python')) { if (Test-Path $p) { return $p } }
+  return $null
+}
 function VersionNode {
   if (-not (Hay 'node')) { return 0 }
   $v = (& node -v 2>$null) -replace '^v', ''
@@ -65,7 +71,7 @@ function PaquetesFaltan($py) {
 
 function Revisar {
   $py = BuscarPython
-  $faltan = PaquetesFaltan $py
+  $faltan = PaquetesFaltan (PythonReels)
   $soxr = $false
   if (Hay 'ffmpeg') { $soxr = [bool]((& ffmpeg -hide_banner -version 2>$null) -match 'enable-libsoxr') }
   $chrome = $false
@@ -85,7 +91,7 @@ function Revisar {
   $l += [pscustomobject]@{ Id = 'repo';    Ok = $ramaOk;                    Que = "Proyecto TECNOFIX en $Carpeta" }
   $l += [pscustomobject]@{ Id = 'main';    Ok = (Test-Path (Join-Path $Main 'FIXIE_F13/herramientas')); Que = "Personaje Fixie en $Main" }
   $l += [pscustomobject]@{ Id = 'sharp';   Ok = $sharp;                     Que = 'Complemento para animar a Fixie (sharp)' }
-  $d = 'Paquetes de Python'; if ($faltan) { $d += " (faltan: $faltan)" }
+  $d = "Paquetes de Python en $Venv"; if ($faltan) { $d += " (faltan: $faltan)" }
   $l += [pscustomobject]@{ Id = 'paquetes'; Ok = (-not $faltan);            Que = $d }
   $l += [pscustomobject]@{ Id = 'modelo';  Ok = (Test-Path (Join-Path (Join-Path $Cache $Modelo) 'encoder.int8.onnx')); Que = 'Reconocedor que revisa la voz (470 MB)' }
   $vars = (VarUsuario 'TECNOFIX_REPO') -and (VarUsuario 'FIXIE_RIG') -and (VarUsuario 'PYTHONUTF8')
@@ -144,9 +150,11 @@ if ($py) {
   $pu = [Environment]::GetEnvironmentVariable('Path', 'User')
   if (-not (($env:Path -split ';') -contains $dir)) { [Environment]::SetEnvironmentVariable('Path', "$dir;$dir\Scripts;$pu", 'User'); RefrescarPath }
   $req = Join-Path $Carpeta 'herramientas/requisitos_pc.txt'
-  if ((PaquetesFaltan $py) -and (Test-Path $req)) {
-    Write-Host 'Instalando los paquetes de Python ...' -ForegroundColor Cyan
-    & $py -m pip install --user -r $req
+  if ((PaquetesFaltan (PythonReels)) -and (Test-Path $req)) {
+    Write-Host "Instalando los paquetes de Python en $Venv ..." -ForegroundColor Cyan
+    if (-not (PythonReels)) { & $py -m venv --system-site-packages $Venv }
+    $pv = PythonReels
+    if ($pv) { & $pv -m pip install -r $req }
   }
 }
 
