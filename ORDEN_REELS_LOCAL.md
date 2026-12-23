@@ -1,5 +1,7 @@
 # Orden: crear reels de TECNOFIX en la computadora (local)
 
+> Escrito en noviembre de 2026 para el motor `becario-reels`. Sirve para preparar la PC. Las reglas vigentes están en `CLAUDE.md` y el estado en `TRASPASO_SESION.md`.
+
 Este documento junta todo lo que veníamos haciendo en la nube para que **Claude Code en tu PC** produzca los reels.
 Abajo de todo está el **texto para pegarle a Claude Code** (sección 6).
 

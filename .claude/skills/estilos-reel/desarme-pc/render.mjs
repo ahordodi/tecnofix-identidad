@@ -1,4 +1,4 @@
-import { openPage } from '/home/user/tecnofix-identidad/.claude/skills/estilos-reel/motor/scripts/lib/chrome.mjs'; import { spawn } from 'node:child_process'; import { writeFileSync } from 'node:fs';
+import { openPage } from '../motor/scripts/lib/chrome.mjs'; import { spawn } from 'node:child_process'; import { writeFileSync } from 'node:fs';
 const [,, a, b, out] = process.argv; const t = await openPage('index.html', { size: [1080, 1920], timeout: 90000 });
 writeFileSync('sfx.json', JSON.stringify(await t.evaluate('({sfx:window.SFX,dur:Math.round(window.SHOWCASE.duration*30)})')));
 const ff = spawn('ffmpeg', ['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','15','-preset','fast','-pix_fmt','yuv420p','-threads','1',out], { stdio: ['pipe','inherit','inherit'] });

@@ -19,7 +19,8 @@ MADERA, MADERA_O = C(184, 128, 84), C(112, 74, 52)
 FONDO = [PARED, PARED, TINTA, C(239, 233, 220), NARANJA, PARED, TINTA, TINTA]
 lib.RANSOM_STYLES[:] = [("serifb", BEIGE, INK), ("anton", YEL, INK), ("serifb", PAPERW, np.array(ROJO, np.float32)), ("elite", BEIGE, INK), ("anton", INK, PAPERW)]
 TRANS = {2: "whip", 3: "whip", 4: "punch", 5: "whip", 6: "whip", 7: "punch"}
-FOTOS = os.environ.get("FOTOS", "/home/user/tecnofix-identidad/TECNOFIX_R05/09_Publicaciones/REEL_limpieza_ps3/fotos")
+from raiz import RAIZ
+FOTOS = os.environ.get("FOTOS", os.path.join(RAIZ, "TECNOFIX_R05/09_Publicaciones/REEL_limpieza_ps3/fotos"))
 FIXIE = os.environ.get("FIXIE_DIR", os.path.join(HERE, "..", "fixie"))
 GEO = {}
 

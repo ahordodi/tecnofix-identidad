@@ -6,6 +6,7 @@ DEST="${1:?carpeta de trabajo}"
 SKILL="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(cd "$SKILL/../../.." && pwd)"
 mkdir -p "$DEST/fonts" "$DEST/geo"
+(cd "$REPO" && { pwd -W 2>/dev/null || pwd; }) > "$DEST/repo.txt"   # pwd -W: ruta de Windows en Git Bash
 cp "$SKILL"/scripts/*.py "$SKILL"/scripts/guion.txt "$DEST/"
 mkdir -p "$DEST/diario" && cp "$SKILL"/scripts/diario/* "$DEST/diario/"
 cp "$SKILL/assets/fixie_pulgar.png" "$DEST/"

@@ -10,7 +10,8 @@ import ilustraciones as il
 import scene as base
 from scene import E, P, draw_el, add_sfx_for, circle, arrow, cue, STARTS, DUR
 
-FOTOS = os.environ.get("FOTOS", "/home/user/tecnofix-identidad/TECNOFIX_R05/09_Publicaciones/REEL_limpieza_ps3/fotos")
+from raiz import RAIZ
+FOTOS = os.environ.get("FOTOS", os.path.join(RAIZ, "TECNOFIX_R05/09_Publicaciones/REEL_limpieza_ps3/fotos"))
 FIXIE_DIR = os.environ.get("FIXIE_DIR", os.path.join(HERE, "fixie"))
 SFX = base.SFX
 BEATS = []

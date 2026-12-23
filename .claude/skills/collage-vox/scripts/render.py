@@ -13,7 +13,8 @@ from lib import W, H, FPS
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 SR = 48000
 NPROC = max(1, min(4, os.cpu_count() or 2))
-SON = os.environ.get("SONIDOS", "/home/user/tecnofix-identidad/TECNOFIX_R05/13_Sonidos/efectos")
+from raiz import RAIZ
+SON = os.environ.get("SONIDOS", os.path.join(RAIZ, "TECNOFIX_R05/13_Sonidos/efectos"))
 VOZ = os.environ.get("VOZ", os.path.join(HERE, "voz.wav"))
 # nombre del evento -> archivo de la biblioteca (CC0, ver 13_Sonidos/manifiesto.json)
 MAPA_SFX = {"ding": "ding/soft_notifications_bell_highding_fs571512.mp3", "slap": "papel/rolled_paper_slapping_8_fs131359.mp3", "marker": "marcador/sharpie_marker_drawing_circle_01_fs321137.mp3",

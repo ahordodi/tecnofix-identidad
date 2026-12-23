@@ -8,4 +8,5 @@ La usó el reel de limpieza de dos PC (diciembre de 2026).
 - `node hoja.mjs 0,60,300 carpeta`: cuadros sueltos para revisar.
 - `node hoja.mjs portada x`: la portada, en `portada.png`.
 - `node render.mjs desde hasta salida.mp4`: un tramo. Con cuatro tramos a la vez, unos 5 minutos en total sin placa de video.
+- `render.mjs` y `hoja.mjs` importan `../motor/`: si copiás la carpeta para trabajar, copiá también `motor/` al lado.
 - `python3 sonido.py`: voz y efectos (espera la carpeta del collage en `../vox`).

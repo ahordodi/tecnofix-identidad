@@ -50,27 +50,32 @@ Fixie entra y sale solo en momentos clave: `src/datos/fixie.json` (tramos) y `fi
 - **Mejor horario según Metricool:** 10:00, de lunes a viernes.
 - **Drive para subir videos a Metricool:** https://drive.google.com/drive/folders/1Gkgz952ZVloBZ1D7u-DT0wMUncUpEGaR
   - Desde una sesión de Claude no se pueden subir archivos de más de ~3 MB. Los originales en 1080p los sube el usuario y los comparte con "cualquier persona con el enlace".
-- **Reels de prueba de Instagram:** no disponibles todavía, porque la cuenta no llega al mínimo de seguidores.
+- **Reels de prueba de Instagram:** disponibles y en uso (en Metricool, tipo TRIAL_REEL).
 
 ## Cómo trabajamos
-1. Pasar **siempre el guion** (con etiquetas de ElevenLabs) y esperar el visto bueno antes de producir.
-2. El **problema en el primer segundo**, sin arrancar con un saludo. El primer reel tuvo 79 % de abandono en 3 s.
-3. Reels de **menos de 35 s**.
-4. Fixie **no en todos los fotogramas**: solo en 2 o 3 momentos y en el cierre.
-5. **Alternar estilos** según el tipo de reel, para que el perfil no se vea repetido.
-6. Música **distinta** en cada reel.
-7. Español de Argentina con **voseo**, y sin prometer servicios que el usuario no confirmó.
-8. Ritmo: 3 reels por semana (lunes, miércoles y viernes) y 4 historias por día.
+Las reglas vigentes están en `CLAUDE.md`, que Claude Code lee solo al abrir el repo.
 
-## Estado de las publicaciones
+## Estado al 23/12/2026
 | Reel | Estado |
 |---|---|
-| Presentación (estilo plano) | Publicado el 15/11 |
-| Notebook: 3 señales de limpieza (marfil) | Publicado el 16/11 a las 19:50 |
-| Mito: apagar con el botón (naranja) | Programado en Metricool para el miércoles 18/11 a las 10:00 |
-| Consolas v4 (circuito) | Programado en Metricool para el viernes 20/11 a las 10:00 |
+| Limpieza de dos PC, collage | Programado en Metricool: 23/12, 10:00 |
+| Limpieza de dos PC, 3D | Programado en Metricool como reel de prueba: 23/12, 18:00 |
+| Navidad, consola en el mueble | Programado en Metricool: 24/12, 10:00 |
 
-Archivos de cada reel: `TECNOFIX_R05/09_Publicaciones/REEL_*/`.
+Lo publicado antes está en `.claude/skills/ig-auditoria/registro.csv`.
+
+**Ilustraciones del usuario:** 22 en `TECNOFIX_R05/11_Objetos/ilustraciones_collage/` y 6 en la skill `collage-vox`.
+
+**Pendientes**
+1. Generar las planchas de recortes para el collage: `TECNOFIX_R05/11_Objetos/PEDIDOS_planchas_collage.md`. Primero la de manos, y revisarla antes de seguir. Después recortarlas, armar la biblioteca y mostrar una prueba. La plancha de trazos y manchas se hace con código.
+2. Usar en los próximos collages las texturas reales de `TECNOFIX_R05/12_Texturas_y_modelos/papeles_y_corchos/`, para que no se repitan los fondos dibujados.
+3. Completar en `registro.csv` los enlaces de los tres reels cuando se publiquen.
+4. Ofrecido y sin respuesta: logo listo para imprimir en bandera.
+
+## Qué no está en el repo
+- **Claves de ElevenLabs y Freesound:** están guardadas en el entorno de la nube. En una PC hay que crear la propia variable `ELEVENLABS_API_KEY`.
+- **Conectores** (Metricool, Drive, Lucin): dependen de la cuenta; comprobarlos en cada sesión.
+- **Programas:** Python, Node, ffmpeg, earshot y el modelo que reconoce la voz. Lista en `ORDEN_REELS_LOCAL.md`; para el collage hace falta además `opencv-python-headless`. En Windows no se probó todavía.
 
 ## Ideas de próximos reels
 - Se te cayó agua en la notebook: qué hacer

@@ -11,7 +11,8 @@ from lib import *
 import scene as base
 from scene import E, P, draw_el, add_sfx_for, circle, arrow
 
-FOTOS = os.environ.get("FOTOS", "/home/user/tecnofix-identidad/TECNOFIX_R05/09_Publicaciones/REEL_limpieza_ps3/fotos")
+from raiz import RAIZ
+FOTOS = os.environ.get("FOTOS", os.path.join(RAIZ, "TECNOFIX_R05/09_Publicaciones/REEL_limpieza_ps3/fotos"))
 STARTS = [0, 100]
 DUR = 200
 
