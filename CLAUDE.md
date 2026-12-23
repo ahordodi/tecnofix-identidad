@@ -34,4 +34,5 @@ Hablarle al usuario en español de Argentina, con voseo y sin tecnicismos. Estad
   - Poses animadas: `FIXIE_F13/12_Esqueleto_maestro/` (41 movimientos), `node fixie.cjs png P28 carpeta`.
   - `FIXIE_F13/04_Poses/` es la versión anterior, con 20 poses: no usarla en piezas nuevas (la usan reels viejos y el rig 2D).
 - Material: `TECNOFIX_R05/11_Objetos`, `12_Texturas_y_modelos`, `13_Sonidos`. Cada reel terminado: `TECNOFIX_R05/09_Publicaciones/REEL_*/`.
+- **Material pesado, solo en la PC:** carpeta `Extras/` (no se sube a GitHub). `Fixie_videos/` tiene los movimientos de Fixie en MOV y WebM transparentes; `Reels_captacion_editable/`, los proyectos editables. Se baja con `herramientas/bajar_todo.ps1`; en la nube está en las ramas `fixie-2.2-medios` y `reels-descarga`.
 - **En una PC con Windows:** `herramientas/preparar_pc.ps1` revisa qué falta y lo instala con permiso del usuario. Los scripts de Python se corren con `$HOME\.tecnofix-py\Scripts\python.exe` (Python aparte con ruta corta) en lugar de `python3`, y los `.sh` se corren con Git Bash.

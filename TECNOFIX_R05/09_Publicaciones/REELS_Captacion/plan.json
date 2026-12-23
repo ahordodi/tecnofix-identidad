@@ -1,0 +1,57 @@
+{
+  "marca":{"usuario":"@tecno_fixva","localidad":"Villa Ángela, Chaco","tinta":"#142C3A","naranja":"#F08A25","marfil":"#F7F4ED"},
+  "ps3":{
+    "origen":"REEL_limpieza_ps3","tema":"PS3 SLIM","claro":false,
+    "segundos":27.0,"musica":0.10,
+    "voz":[[0,3.10],[8.20,11.00],[13.70,21.80],[26.20,28.40],[33.23,35.43],[38.30,40.99],[46.59,51.84]],
+    "acentos":[0,3.1,4.55,5.9,7.9,10,11.50,14,16.2,18.4,19.85,21.1,23.26],
+    "escenas":[
+      [0,"inicio","antes12","¿SE APAGA","A LOS 20 MIN?","20 MIN DE JUEGO","Y SE APAGA"],
+      [3.1,"foto","antes15","AL ABRIRLA","ANTES","P04"],
+      [4.55,"foto","antes14","VENTILADOR","POLVO"],
+      [5.90,"aire"],
+      [10,"foto","antes26","DISIPADOR","","P05"],
+      [11.50,"foto","antes25","PASTA TÉRMICA","ANTES"],
+      [14,"video","raspado","LIMPIEZA",2.1],
+      [16.2,"foto","despues04","PASTA NUEVA","DESPUÉS"],
+      [18.4,"par","antes24","despues02","LA PLACA",1.45],
+      [21.10,"fin","despues15","LISTA PARA","VOLVER A JUGAR"],
+      [23.26,"contacto","despues15","¿TE PASA","CON TU PLAY?","Contanos cuándo se apaga."]
+    ],
+    "texto":[
+      [0,"¿Tu Play tres se apaga sola|a los veinte minutos de juego?"],
+      [3.10,"Al abrirla, encontramos"],[4.21,"*polvo* en el ventilador…"],
+      [5.90,"Ese polvo tapa|la *salida de aire*…"],[8.08,"y el calor se queda *adentro.*"],
+      [10,"Y debajo del disipador,"],[11.50,"la pasta térmica estaba"],[12.64,"*reseca y cuarteada.*"],
+      [14,"Sacamos la pasta vieja|*con cuidado…*"],[16.20,"Y le pusimos|*pasta térmica nueva.*"],
+      [18.40,"La placa, antes…"],[19.85,"y después."],[21.10,"Y lista para volver a jugar."],
+      [23.26,"Si tu Play se apaga|o *calienta de más,*"],[25.36,"escribinos."]
+    ]
+  },
+  "impresora":{
+    "origen":"REEL_almohadillas_impresoras","tema":"EPSON L3150","claro":true,
+    "segundos":21.0,"musica":0.14,
+    "voz":[[17.37,23.02],[5.10,9.55],[13.52,17.37],[23.04,29.60]],
+    "acentos":[0,1.92,3.62,5.65,7.63,9.1,10.1,11.82,13.95,15.55,17.52],
+    "escenas":[
+      [0,"inicio","viejas","¿RESETEASTE","EL CONTADOR?"],
+      [1.92,"titular","viejas","LA TINTA","SIGUE AHÍ."],
+      [3.62,"foto","bandeja","RIESGO DE GOTEO","","P31"],
+      [5.65,"tinta"],
+      [9.10,"foto","viejas","ALMOHADILLAS","ANTES"],
+      [10.10,"par","viejas","nuevas","ALMOHADILLAS",0.55],
+      [11.82,"contador","nuevas"],
+      [13.95,"foto","frente","EPSON L3150","","P27"],
+      [15.55,"foto","nuevas","RECAMBIO","DESPUÉS"],
+      [17.52,"contacto","frente","¿ALMOHADILLAS","LLENAS?","Mandanos una foto del aviso."]
+    ],
+    "texto":[
+      [0,"Si solo reseteás el contador,"],[1.92,"la tinta vieja sigue ahí…"],
+      [3.62,"y puede terminar|*goteando en tu mesa.*"],
+      [5.65,"Cada vez que limpia|el *cabezal,*"],[7.45,"descarta un poco de *tinta…*"],[9.10,"y la junta *acá.*"],
+      [10.1,"Por eso las cambiamos|por *nuevas…*"],[11.82,"y después reseteamos|*el contador.*"],
+      [13.95,"Esta L3150 ya tiene"],[15.55,"*almohadillas nuevas.*"],
+      [17.52,"Si a tu impresora|le apareció *ese aviso,*"],[19.58,"escribinos."]
+    ]
+  }
+}

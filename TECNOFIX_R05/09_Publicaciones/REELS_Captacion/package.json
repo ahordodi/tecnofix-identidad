@@ -1,0 +1,1 @@
+{"name":"tecnofix-reels","version":"1.0.0","private":true,"dependencies":{"@napi-rs/canvas":"0.1.100"},"scripts":{"render":"node render.cjs","muestra":"node render.cjs --muestra","capas":"node render.cjs --capas"}}

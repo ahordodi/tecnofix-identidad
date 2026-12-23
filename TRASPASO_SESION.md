@@ -5,7 +5,7 @@
 
 - Rama de trabajo: **`ccr-80fc0d87-l8e2ht`**. Desde el 23/12/2026 tiene **todo junto**: reels, herramientas y a **Fixie F13 completo** (`FIXIE_F13/`, 40 poses y 41 movimientos). La carpeta aparte `tecnofix-main` ya no hace falta.
 - Rama `main`: quedó como estaba, sin los reels ni las herramientas nuevas.
-- En otras ramas siguen los videos pesados de Fixie (`fixie-2.2-medios`) y los reels de captación (`reels-captacion`).
+- Reels de captación: sumados en `TECNOFIX_R05/09_Publicaciones/REELS_Captacion/`. Los videos pesados de Fixie siguen en la rama `fixie-2.2-medios` y se bajan a `Extras/` con `herramientas/bajar_todo.ps1`.
 
 ## Herramientas instaladas en el repo (`.claude/skills/`)
 | Herramienta | Para qué | Origen |
