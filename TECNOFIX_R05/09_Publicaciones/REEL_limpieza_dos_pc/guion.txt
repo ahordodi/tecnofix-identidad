@@ -1,0 +1,9 @@
+[warning] Tu compu no puede respirar... con esto adentro.
+[serious] Pelusa en los cables. Tierra en toda la placa.
+Y el disipador, la pieza que le saca el calor al procesador... [sighs] tapado.
+[conversational] Al taller nos llegaron dos así... y las dos fallaban por el calor.
+Las abrimos, les sacamos toda la mugre... y el disipador volvió a ser de metal.
+Después, la pasta térmica: afuera la vieja... y pasta nueva entre el procesador y el disipador.
+[excited] Mirá el cambio. Antes... y después. Antes... y después.
+[curious] ¿Tu compu hace ruido o se calienta? No esperes a que se apague sola.
+[friendly] Escribinos. TECNOFIX, en Villa Ángela.
