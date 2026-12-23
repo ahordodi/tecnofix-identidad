@@ -74,14 +74,14 @@ def maqueta(colores=((20, 44, 58), (46, 84, 104), (240, 138, 37), (247, 244, 237
 
 # ------------------------------------------------------------------ pizarra de corcho
 @functools.lru_cache(None)
-def corcho(seed=3):
+def corcho(seed=3, vineta=True):
     r = np.random.default_rng(seed); g = np.zeros((H, W), np.float32)
     for s, k in ((1.1, .55), (3.5, .6), (11, .35)):
         n = cv2.GaussianBlur(r.normal(0, 1, (H, W)).astype(np.float32), (0, 0), s); g += k * n / n.std()
     im = CORCHO * (1 + .06 * g[..., None])
     motas = cv2.GaussianBlur(r.normal(0, 1, (H, W)).astype(np.float32), (0, 0), 2.4); motas = (motas > 2.1 * motas.std()).astype(np.float32)
     im = im * (1 - .38 * cv2.GaussianBlur(motas, (0, 0), .8)[..., None])
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); v = ((xx - W / 2) / W) ** 2 + ((yy - H * .45) / H) ** 2
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); v = (((xx - W / 2) / W) ** 2 + ((yy - H * .45) / H) ** 2) if vineta else np.zeros((H, W), np.float32)
     return np.clip(im * (1.05 - .55 * v[..., None]), 0, 255).astype(np.float32)
 
 
