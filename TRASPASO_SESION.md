@@ -75,6 +75,7 @@ Lo publicado antes está en `.claude/skills/ig-auditoria/registro.csv`.
 ## Qué no está en el repo
 - **Claves de ElevenLabs y Freesound:** están guardadas en el entorno de la nube. En una PC hay que crear la propia variable `ELEVENLABS_API_KEY`.
 - **Conectores** (Metricool, Drive, Lucin): dependen de la cuenta; comprobarlos en cada sesión.
+- **Cuadros de Fixie animado:** se vuelven a generar con el personaje de la rama `main` (`node fixie.cjs png P25 fixie`; P27 para el pulgar, P21 para la caminata del reel de drift). Explicado en la skill `collage-vox`.
 - **Programas:** Python, Node, ffmpeg, earshot y el modelo que reconoce la voz. Lista en `ORDEN_REELS_LOCAL.md`; para el collage hace falta además `opencv-python-headless`. En Windows no se probó todavía.
 
 ## Ideas de próximos reels
