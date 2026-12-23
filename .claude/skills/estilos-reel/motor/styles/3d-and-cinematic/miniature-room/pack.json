@@ -1,0 +1,110 @@
+{
+  "id": "miniature-room",
+  "family": "3d-and-cinematic",
+  "title": "Miniature diorama",
+  "tagline": "Tilt-shift blur on a tiny model world, saturated colour, warm light, tiny people.",
+  "best": "Systems and places that benefit from \"toy world\" charm.",
+  "avoid": "Serious or realistic topics.",
+  "stack": [
+    "three.js (kit/vendor, through kit/story-3d.js)",
+    "Canvas 2D for captions and overlays (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "Three.js or Blender",
+    "tilt-shift as a post blur"
+  ],
+  "cost": "free, local",
+  "motion": "High angle, tiny camera moves. Little people and cars loop on tiny paths.",
+  "rules": [
+    "Blur above and below a narrow focus band.",
+    "Saturation +35%.",
+    "Single warm sun with long soft shadows."
+  ],
+  "pitfalls": [
+    "A tilt-shift needs a high camera angle or it looks like a mistake."
+  ],
+  "sources": [
+    "Finn notes G09"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "Somebody built this at night at the desk. Physics class with household objects.",
+    "palette": [
+      {
+        "hex": "#b98f68",
+        "use": "desk wood"
+      },
+      {
+        "hex": "#7cc04a",
+        "use": "felt grass"
+      },
+      {
+        "hex": "#e2372f",
+        "use": "tower and fins"
+      },
+      {
+        "hex": "#f7f2e6",
+        "use": "hull"
+      },
+      {
+        "hex": "#37aef2",
+        "use": "oxygen"
+      },
+      {
+        "hex": "#ffab1f",
+        "use": "fuel"
+      },
+      {
+        "hex": "#2f8f9a",
+        "use": "mug"
+      }
+    ],
+    "type": "Segoe UI Semibold, 50 px, white with a soft shadow. Values hang on real objects.",
+    "light": "Desk lamp from the left, warm, with one clear shadow per object; window fill from the right.",
+    "material": "Painted wood, felt, cotton wool, ceramic. Saturation raised by 35%, blur above and below a 25% focus band.",
+    "camera": "35 degrees from above, moves of less than 1 unit.",
+    "transition": "Fade, 0.35 s.",
+    "sound": "Lo-fi bed at 96 bpm, pops; splash and bonk for the mug.",
+    "hero": 6.9,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Felt field, road with a truck, workers of 1 cm, ruler beside the rocket",
+        "action": "Truck loops, workers shuffle",
+        "camera": "Slow tilt down"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Closer, ruler next to the open rocket",
+        "action": "The red slider climbs to 90 with the liquids",
+        "camera": "Push"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "The pad on the desk, seen from 35 degrees above, gantry on the left",
+        "action": "Cotton wool swells out of the engine",
+        "camera": "Rises 2 units"
+      },
+      {
+        "beat": "turn",
+        "shot": "The rocket hangs on fishing line above the desk",
+        "action": "It is tilted by the line, the shadow shows the bend",
+        "camera": "Pans right"
+      },
+      {
+        "beat": "staging",
+        "shot": "The mug comes into view",
+        "action": "The empty stage drops into the coffee, drops fly",
+        "camera": "Follows the fall, returns"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Desk globe on a wooden foot",
+        "action": "The upper stage runs on a wire ring round the globe",
+        "camera": "Locked"
+      }
+    ]
+  }
+}

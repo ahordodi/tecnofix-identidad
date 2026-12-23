@@ -1,0 +1,117 @@
+{
+  "id": "cutaway-xray",
+  "family": "3d-and-cinematic",
+  "title": "Cutaway / X-ray",
+  "tagline": "The hull is sliced open to show tanks and the engine, with glowing inner parts and labels.",
+  "best": "How something works inside. Machines, products, vehicles.",
+  "avoid": "Anything with no interesting interior.",
+  "stack": [
+    "three.js (kit/vendor, through kit/story-3d.js)",
+    "Canvas 2D for captions and overlays (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "Blender 5 (EEVEE, about 1.2 s per 720 x 1280 frame)",
+    "ffmpeg drawtext for the HUD",
+    "Three.js clipping planes"
+  ],
+  "cost": "free, local, GPU helps",
+  "motion": "Start in slow motion so each stage is readable, then ramp up. Push in on the head, pull out to a three-quarter view, finish on a slow orbit. A HUD list highlights the current stage from the same crank angle the render uses, and an rpm counter with a bar climbs as the camera pulls out.",
+  "rules": [
+    "Outer shell dark and metallic.",
+    "Inner parts in saturated, distinct colours.",
+    "Labels are thin lines with dots.",
+    "Build the cutaway by leaving the front wall out (a half tube) instead of a clipping plane, so there is no cut face to cap.",
+    "Make the hot part glow with a vertical gradient (white-yellow at the spark, deep orange at the piston). Keep emission strength under about 6, or the tone mapper washes it to peach.",
+    "Drive the picture and the HUD from one clock (here the crank angle), so the labels can never disagree with the image."
+  ],
+  "pitfalls": [
+    "Cap the cut face, or you see through the model.",
+    "Do not label more than 4 parts.",
+    "In a portrait frame Blender applies the lens to the long side: a 50 mm lens at 14 m shows about 5 units across. Pull back or change sensor fit.",
+    "Put a dark translucent panel behind HUD text, it will cross bright metal."
+  ],
+  "sources": [
+    "Finn Blender MCP cutaway workflow"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "One continuous look inside a working machine, from the tanks to the fire to the thing that pulls it all back.",
+    "palette": [
+      {
+        "hex": "#22262e",
+        "use": "gunmetal shell"
+      },
+      {
+        "hex": "#39b8ff",
+        "use": "oxygen"
+      },
+      {
+        "hex": "#ff9a2e",
+        "use": "fuel"
+      },
+      {
+        "hex": "#ffe9a8",
+        "use": "combustion"
+      },
+      {
+        "hex": "#c24a34",
+        "use": "fins"
+      },
+      {
+        "hex": "#0b0e14",
+        "use": "background"
+      },
+      {
+        "hex": "#dfeaf5",
+        "use": "HUD"
+      }
+    ],
+    "type": "Segoe UI 48 px captions. HUD chips of 20 px with a coloured dot, current step bright, others at 35%.",
+    "light": "Dark room, cool rim from behind left, a weak key; the liquids and the flame do most of the lighting.",
+    "material": "Brushed dark metal at roughness 0.35, liquids emissive below 1.5 so colour stays, glowing particles in the pipes.",
+    "camera": "34 degree lens, starts wide, pushes to the tanks, ends wide. A 2 % push runs under every beat.",
+    "transition": "Vertical wipe, 0.5 s.",
+    "sound": "Epic bed at 84 bpm, deep thud at ignition, low engine under the flame.",
+    "hero": 10.3,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Full rocket at the dark tower, hull open, tanks empty",
+        "action": "The inner lights switch on from the top",
+        "camera": "Slow push"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Tanks fill the frame",
+        "action": "Two liquids rise, thin lines lead to 90% of the weight, HUD marks OXYGEN then FUEL",
+        "camera": "Push to 17 units, then hold"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Pipes, pump and chamber at the lower third",
+        "action": "Dots run down both pipes, the chamber lights up, HUD marks PUMP then NOZZLE, the floor glows orange",
+        "camera": "Small shake, then rises"
+      },
+      {
+        "beat": "turn",
+        "shot": "Open rocket on a diagonal, dotted path",
+        "action": "Liquid levels sink while it flies, tilt value in the HUD",
+        "camera": "Follows, slow roll"
+      },
+      {
+        "beat": "staging",
+        "shot": "Dark space",
+        "action": "The inner joint opens (joint: open), the empty tubes of the lower stage are visible",
+        "camera": "Slow pull back"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Earth with a quarter cut out down to the core",
+        "action": "A line from the capsule to the core is marked gravity",
+        "camera": "Slow orbit of 12 degrees"
+      }
+    ]
+  }
+}

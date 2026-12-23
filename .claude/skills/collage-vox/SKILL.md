@@ -117,3 +117,24 @@ SFX reales de `TECNOFIX_R05/13_Sonidos/efectos` (variable `SONIDOS`), mapeados e
 golpe de papel (`papel/rolled_paper_slapping_8`), marcador (`marcador/sharpie_marker_drawing_circle_01`),
 subrayado (`marcador/underlining_stroke_on_paper`), tipeo (`teclado/keyboard5`), barrido (`whoosh/swoosh`),
 deslizamiento (`papel/paperslide`). Todos CC0, listados en `manifiesto.json`.
+
+## Profundidad, corcho y transiciones (`profundo.py`)
+
+Código propio. `from profundo import *` dentro de la escena; `python3 profundo.py carpeta` (en una carpeta
+preparada con `preparar.sh`) deja imágenes de prueba.
+
+| Función | Qué hace |
+|---|---|
+| `paralaje(cv, capas, x, y, zoom)` | Mueve la cámara y cada capa se corre según su profundidad |
+| `maqueta(...)` | Hojas con hueco apiladas; las piezas van entre capa y capa |
+| `atravesar(a, b, t, dur, foco)` | Transición: entra por un punto de A y sale en B por el papel roto |
+| `corcho()`, `chinche()`, `hilo()` | Pizarra con fotos clavadas y unidas |
+| `sello(texto)` | Sello de goma gastado, se pega con `mode="multiply"` |
+
+Medidas del estilo (de estudiar guías de Vox, no son ley):
+
+- De 3 a 5 capas de profundidad; la de adelante se mueve entre 1,5 y 3 veces lo que la del fondo.
+- Transición `atravesar` de 15 a 21 cuadros, una o dos por reel, no en cada corte.
+- Algo nuevo en pantalla cada 3 segundos como máximo; la misma composición no más de dos veces.
+- Entradas sin rebote. Naranja como acento, entre 2 y 6 % de la pantalla.
+- `python3 herramientas/revisar_ritmo.py video.mp4` mide el ritmo y el naranja del video terminado.

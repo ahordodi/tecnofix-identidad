@@ -1,0 +1,110 @@
+{
+  "id": "isometric-2-5d",
+  "family": "flat-and-sticker",
+  "title": "Isometric 2.5D",
+  "tagline": "A tiny world on a floating slab, 30-degree projection, no vanishing point.",
+  "best": "Systems, cities, server rooms, \"how a place works\".",
+  "avoid": "Anything with a camera move through space.",
+  "stack": [
+    "Canvas 2D (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "HyperFrames",
+    "SVG or Canvas with an iso projection helper"
+  ],
+  "cost": "free, local",
+  "motion": "Objects rise from the slab one by one. Tiny parts (cars, people) loop. The camera does not move; the world breathes.",
+  "rules": [
+    "True 30-degree projection.",
+    "Three tones per object (top, left, right).",
+    "Soft ground shadow ellipse."
+  ],
+  "pitfalls": [
+    "Do not mix perspective and isometric.",
+    "Keep one light direction."
+  ],
+  "sources": [
+    "mg-styles-15 isometric (not the lemo-opuscar version)"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "A desk toy: one floating slab whose top surface is replaced for every chapter.",
+    "palette": [
+      {
+        "hex": "#f3f1fa",
+        "use": "light faces"
+      },
+      {
+        "hex": "#b9bddb",
+        "use": "side faces"
+      },
+      {
+        "hex": "#f0524f",
+        "use": "rocket red"
+      },
+      {
+        "hex": "#4f8ef0",
+        "use": "oxygen and sea"
+      },
+      {
+        "hex": "#ffb03a",
+        "use": "fuel"
+      },
+      {
+        "hex": "#8fd6a4",
+        "use": "meadow"
+      },
+      {
+        "hex": "#4a4c78",
+        "use": "slab"
+      }
+    ],
+    "type": "Segoe UI Black, 48 px captions in an indigo pill, 64 px numbers at the upper right.",
+    "light": "Fixed key from the upper left: top face 100%, left face 86%, right face 68% of the colour.",
+    "material": "Flat planes, three tones per object, cylinders shaded in vertical bands.",
+    "camera": "Fixed isometric view. Objects rise and loop, the view never moves.",
+    "transition": "The next slab rises from below and pushes the old one up, 0.5 s.",
+    "sound": "Lo-fi bed at 104 bpm, pops for pieces that rise.",
+    "hero": 6.9,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Meadow slab, rocket on a plate, red truck, four trees",
+        "action": "Trees and truck pop up from the middle outward, truck drives a short loop",
+        "camera": "Fixed"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Warehouse floor, open rocket, ten cubes in a row",
+        "action": "Nine cubes turn blue or orange and are lifted into the tanks, one stays grey, 90%",
+        "camera": "Fixed"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Meadow with smoke spheres in two tones",
+        "action": "Spheres roll outward over the slab edge, red arrow down, blue arrow up",
+        "camera": "Fixed"
+      },
+      {
+        "beat": "turn",
+        "shot": "Half coast, half sea; the shadow of the rocket lies on the water",
+        "action": "The rocket leans and its shadow runs to the right, a red arrow lies on the ground",
+        "camera": "Fixed"
+      },
+      {
+        "beat": "staging",
+        "shot": "Sea slab, small boat",
+        "action": "The lower stage drops into the water with a ring of foam, the upper one leaves the frame top",
+        "camera": "Fixed"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Small slab with the Earth above it and one gold ring",
+        "action": "The capsule follows the ring, in front and behind",
+        "camera": "Fixed"
+      }
+    ]
+  }
+}

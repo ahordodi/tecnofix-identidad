@@ -1,0 +1,134 @@
+{
+  "id": "pixel-16bit",
+  "family": "game-and-retro",
+  "title": "16-bit pixel art",
+  "tagline": "Drawn small, snapped to a 16-colour palette with ordered dither, scaled up hard.",
+  "best": "Retro games, indie stories, anything cute.",
+  "avoid": "Fine detail or small text.",
+  "stack": [
+    "Canvas 2D (kit/story-kit.js)",
+    "bitmap type (kit/pixel-font.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "HyperFrames",
+    "Canvas + palette quantiser (pixelfx style)"
+  ],
+  "cost": "free, local",
+  "motion": "Animate at 8 to 12 fps for sprites while the camera or particles run at 30 fps. Move in whole pixels only.",
+  "rules": [
+    "One shared palette (Sweetie-16 here).",
+    "Native 144 × 256, scale by an integer.",
+    "Text is rendered in the low-res buffer too.",
+    "The HUD lives in the same low-res buffer and uses a pixel font (the vendored pixelfx font is upper-case only).",
+    "A cutaway or diagram reads best on a dark, dithered ground with 3 to 4 bright accent colours.",
+    "Sound belongs to the look: chip blips on every UI change, a pulse-wave bed, one boom on the biggest moment."
+  ],
+  "pitfalls": [
+    "Never scale by a non-integer.",
+    "Do not blur. Nearest-neighbour only.",
+    "pixelfx packs colours as ABGR integers and its alpha is dithered, not blended. Check both before debugging \"wrong\" colours.",
+    "Flat is the failure mode. Add motion on every layer (parallax, shake, particles, hit-stop), not just on the subject."
+  ],
+  "sources": [
+    "pixelfx (MIT)",
+    "mg-styles-15 pixel",
+    "its-applied-ai.com/r/styles #15 \"Pixel Art\" (pixelfx, https://github.com/patch-gg/pixelfx)"
+  ],
+  "sourceEntry": 15,
+  "authorTested": false,
+  "inferred": false,
+  "studies": [
+    "pixel-engine"
+  ],
+  "direction": {
+    "concept": "A lost 1992 launch game. Each sentence is one stage, the HUD reports the physics, and the last screen says STAGE CLEAR.",
+    "palette": [
+      {
+        "hex": "#1a1c2c",
+        "use": "darkest"
+      },
+      {
+        "hex": "#5d275d",
+        "use": "dusk"
+      },
+      {
+        "hex": "#b13e53",
+        "use": "red"
+      },
+      {
+        "hex": "#ef7d57",
+        "use": "orange"
+      },
+      {
+        "hex": "#ffcd75",
+        "use": "yellow"
+      },
+      {
+        "hex": "#a7f070",
+        "use": "HUD green"
+      },
+      {
+        "hex": "#41a6f6",
+        "use": "oxygen"
+      },
+      {
+        "hex": "#73eff7",
+        "use": "spark cyan"
+      },
+      {
+        "hex": "#f4f4f4",
+        "use": "hull"
+      },
+      {
+        "hex": "#94b0c2",
+        "use": "grey"
+      }
+    ],
+    "type": "5 x 7 bitmap font at 1 native pixel. Captions in boxes with a light border, key words yellow.",
+    "light": "Painted: warm rim from the low sun on the left of the hull, cool shadow on the right. Highlights are single pixels.",
+    "material": "Sweetie-16 palette with 4 x 4 ordered dither. 1 game pixel = 5 page pixels. Nothing is ever placed between pixels.",
+    "camera": "Side scroller. Layers move at 0.1, 0.25, 0.5, 0.8 and 1 times the speed of the ground.",
+    "transition": "The screen dissolves in 16 px blocks, 0.4 s.",
+    "sound": "Chip arpeggio at 132 bpm, coin on key values, blips for HUD changes, one boom at ignition.",
+    "hero": 10.5,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Dusk launch site: mountains, sea, red gantry, rocket with a steaming vent",
+        "action": "PRESS START blinks, lights run up the gantry",
+        "camera": "Slow scroll to the right"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Dark service screen, rocket left with open tanks, two gauges wired to it on the right",
+        "action": "Waves rise in OXYGEN and FUEL, the bar in the HUD runs to 90%",
+        "camera": "Locked"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Launch site again",
+        "action": "Four-frame smoke sprites roll out, sparks, ALT starts counting",
+        "camera": "Ground scrolls down, 2 px shake"
+      },
+      {
+        "beat": "turn",
+        "shot": "High sky with two cloud banks",
+        "action": "Rocket turns in 8 steps, speed lines, SPD rises in the HUD",
+        "camera": "Clouds scroll left at three speeds"
+      },
+      {
+        "beat": "staging",
+        "shot": "Violet nebula in dither",
+        "action": "STAGE 1 flips from EMPTY to DROPPED, the sprite tumbles, -WEIGHT pops up",
+        "camera": "Locked"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Dithered Earth with a light side, ring of dots",
+        "action": "The capsule circles, STAGE CLEAR! blinks",
+        "camera": "Locked"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "data-and-charts": {
+    "title": "Data & charts",
+    "blurb": "Numbers that move: lines, races, maps, equations, distributions."
+  },
+  "paper-and-print": {
+    "title": "Paper, print & hand",
+    "blurb": "Things that look cut, inked, chalked or drafted by a person."
+  },
+  "flat-and-sticker": {
+    "title": "Flat, sticker & explainer",
+    "blurb": "Bold shapes, cartoon logic, fast readable explainers."
+  },
+  "game-and-retro": {
+    "title": "Game & retro eras",
+    "blurb": "Pixels, polygons, plastic, tape and phosphor."
+  },
+  "3d-and-cinematic": {
+    "title": "3D & cinematic",
+    "blurb": "Lit 3D scenes: toon, product, moody, miniature, replay."
+  },
+  "ui-type-abstract": {
+    "title": "UI, type & abstract",
+    "blurb": "Interfaces, HUDs, glass, glitch, particles, logos."
+  },
+  "pixel-dot-ascii": {
+    "title": "Pixel, dot & ASCII",
+    "blurb": "Images made of tiny things: pixels, LEDs, characters, code."
+  }
+}

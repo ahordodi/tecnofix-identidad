@@ -1,0 +1,108 @@
+{
+  "id": "case-file-moody",
+  "family": "3d-and-cinematic",
+  "title": "Moody case file",
+  "tagline": "Low-key light, one hard beam, fog, a desaturated grade and evidence-board red string.",
+  "best": "Mysteries, investigations, true-crime and \"what really happened\".",
+  "avoid": "Light topics.",
+  "stack": [
+    "three.js (kit/vendor, through kit/story-3d.js)",
+    "Canvas 2D for captions and overlays (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "Blender or Three.js",
+    "HyperFrames for the overlay and grade"
+  ],
+  "cost": "free, local, GPU helps",
+  "motion": "Very slow push-in. Pinned notes drop in with a tiny bounce. Red string draws between them.",
+  "rules": [
+    "One spot light, deep shadows.",
+    "Desaturate 55% and tint towards teal.",
+    "Heavy grain and vignette.",
+    "Monospace case-file label."
+  ],
+  "pitfalls": [
+    "Under-lit is a risk on phone screens. Keep the subject at least 12% luminance.",
+    "Do not fake real case numbers."
+  ],
+  "sources": [
+    "Finn notes G03: moody case file"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "A detective who cannot sleep solves the question How does a rocket reach orbit? with photos, pins and string.",
+    "palette": [
+      {
+        "hex": "#1c1a17",
+        "use": "cork in shadow"
+      },
+      {
+        "hex": "#cfc6b0",
+        "use": "paper"
+      },
+      {
+        "hex": "#e8e6e0",
+        "use": "photo white"
+      },
+      {
+        "hex": "#c8281e",
+        "use": "string and pencil"
+      },
+      {
+        "hex": "#2f6f9f",
+        "use": "blue pins"
+      },
+      {
+        "hex": "#285a6e",
+        "use": "teal shade"
+      }
+    ],
+    "type": "Courier Prime / Courier New on typed cards, Segoe Print in red pencil. Key word red.",
+    "light": "One swinging lamp from above: a hard oval that moves 3 degrees, everything else falls to 10%. Dust in the beam.",
+    "material": "Cork board, silver-gelatin prints rendered from our own 3D rocket, index cards, tape. Desaturated to 45% and pushed toward teal; grain and vignette.",
+    "camera": "One continuous move over a 2800 x 2700 px wall, with small hand tremor. No cut in 24 seconds.",
+    "transition": "None. The camera travels along the string.",
+    "sound": "Epic bed at 66 bpm with a low drone, thuds for photos, string ticks.",
+    "hero": 22.9,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Corner one: card CASE FILE / ROCKET / status: open and a photo of the rocket at the tower",
+        "action": "The note to orbit? drops the last centimetre and bounces",
+        "camera": "Drifts in"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Corner two: x-ray photo of two tanks, card WEIGHT CHECK",
+        "action": "Nine tally marks are scratched, 90% in red pencil, string to OXYGEN and FUEL",
+        "camera": "Travels right"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Corner three: three photos in sequence",
+        "action": "The pencil draws gas down and rocket up beside them",
+        "camera": "Small jolt at ignition"
+      },
+      {
+        "beat": "turn",
+        "shot": "Corner four: graph paper FLIGHT PATH",
+        "action": "Cut-out rockets are pinned along a string that bends, sideways!",
+        "camera": "Follows the bend"
+      },
+      {
+        "beat": "staging",
+        "shot": "Corner five: a photo torn in half",
+        "action": "The halves slide apart, tag TANK 1 EMPTY, arrow lighter",
+        "camera": "Travels down"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Corner six: photo of the Earth",
+        "action": "String is pulled round ten pins into a circle, SOLVED is stamped",
+        "camera": "Slow push, holds"
+      }
+    ]
+  }
+}

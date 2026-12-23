@@ -1,0 +1,106 @@
+{
+  "id": "collage-annotated",
+  "family": "paper-and-print",
+  "title": "Annotated collage",
+  "tagline": "Vintage paper cut-outs, each moving part boxed like an object detector with its animation parameter.",
+  "best": "Showing how an animation or system is built. Meta, nerdy, shareable.",
+  "avoid": "Non-technical audiences.",
+  "stack": [
+    "Canvas 2D (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "HyperFrames",
+    "cut paper pieces as 2D rig, labels read from the animation values"
+  ],
+  "cost": "free, local",
+  "motion": "Pieces wobble or rotate; boxes follow them and the label reads the live value (for example fin[0].rotate 4.5°).",
+  "rules": [
+    "Warm vintage palette.",
+    "Red detector boxes with corner handles and black label chips.",
+    "Serif caption, one phrase at a time."
+  ],
+  "pitfalls": [
+    "The labels must match the real values, or the joke dies.",
+    "Do not box more than 5 things."
+  ],
+  "sources": [
+    "Author reference: annotated collage video (inferred method)"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "A nineteenth-century star atlas watched by a computer-vision system. Two centuries look at the same rocket and both are right.",
+    "palette": [
+      {
+        "hex": "#efdcb4",
+        "use": "chart paper"
+      },
+      {
+        "hex": "#33261c",
+        "use": "engraving ink"
+      },
+      {
+        "hex": "#b8432c",
+        "use": "hull red"
+      },
+      {
+        "hex": "#3f6f6c",
+        "use": "tank teal"
+      },
+      {
+        "hex": "#c98f35",
+        "use": "ochre"
+      },
+      {
+        "hex": "#ef2b2d",
+        "use": "detector boxes only"
+      }
+    ],
+    "type": "Georgia italic captions on card. Chips in Consolas bold 17 px, written like code: rocket.rotate 75.7.",
+    "light": "Soft top-left light, shadows of 5 px under each cut-out.",
+    "material": "Parallel engraving lines across every cut-out, denser on the right side for shade. The chart shows compass arcs and small eight-point stars.",
+    "camera": "Locked. The page is the frame; only the paper pieces and the labels move.",
+    "transition": "Page turn, 0.5 s.",
+    "sound": "Lo-fi bed at 92 bpm, a digital blip each time a box locks, against paper snaps.",
+    "hero": 14.7,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Rocket before layered hills, engraved sun with a face",
+        "action": "Boxes lock on the rocket and the sun, their values tremble with the motion",
+        "camera": "Locked"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Open rocket, 90% in red serif",
+        "action": "oxygen.fill and fuel.fill climb from 0.00 to 1.00 exactly as the liquid does",
+        "camera": "Locked"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Engraved clouds roll out of the ground line",
+        "action": "rocket.y falls while gas.y rises: the two chips show the opposite signs",
+        "camera": "Locked"
+      },
+      {
+        "beat": "turn",
+        "shot": "Star field, two small clouds",
+        "action": "rocket.rotate runs to 76 degrees, a red arrow grows with speed.x",
+        "camera": "Locked"
+      },
+      {
+        "beat": "staging",
+        "shot": "Two halves with a box each",
+        "action": "stage[0].rotate and stage[1].scale separate into two detections",
+        "camera": "Locked"
+      },
+      {
+        "beat": "orbit",
+        "shot": "Engraved Earth with a dotted ring",
+        "action": "orbit.angle counts round, earth.lon drifts, speed above",
+        "camera": "Locked"
+      }
+    ]
+  }
+}

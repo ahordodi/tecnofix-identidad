@@ -1,0 +1,107 @@
+{
+  "id": "hero-object-doc",
+  "family": "3d-and-cinematic",
+  "title": "Hero object (documentary)",
+  "tagline": "One calm object on a pale seamless background with hairline callouts and small-caps labels.",
+  "best": "Product or object explainers, museum-style.",
+  "avoid": "Fast edits.",
+  "stack": [
+    "three.js (kit/vendor, through kit/story-3d.js)",
+    "Canvas 2D for captions and overlays (kit/story-kit.js)",
+    "FFmpeg"
+  ],
+  "alternatives": [
+    "Blender or Three.js",
+    "HyperFrames for callouts"
+  ],
+  "cost": "free, local",
+  "motion": "The object turns slowly (10 to 15 degrees). Callout lines extend from the dot to the label, one per beat.",
+  "rules": [
+    "Off-white seamless floor.",
+    "Soft shadow from one key light.",
+    "1.3 px callout lines, 3 px letter spacing."
+  ],
+  "pitfalls": [
+    "Keep callouts away from the frame edge.",
+    "Do not over-label."
+  ],
+  "sources": [
+    "Finn notes G08"
+  ],
+  "authorTested": false,
+  "inferred": false,
+  "direction": {
+    "concept": "An exhibit. Nothing flies here: brass, acrylic and wire show flight the way a curator would.",
+    "palette": [
+      {
+        "hex": "#f3efe7",
+        "use": "seamless paper"
+      },
+      {
+        "hex": "#f7f4ee",
+        "use": "porcelain"
+      },
+      {
+        "hex": "#b5382a",
+        "use": "the only red"
+      },
+      {
+        "hex": "#b98a3e",
+        "use": "brass"
+      },
+      {
+        "hex": "#2f2c29",
+        "use": "dark band and text"
+      },
+      {
+        "hex": "#d79a3c",
+        "use": "amber acrylic"
+      }
+    ],
+    "type": "Georgia for numbers and captions, small caps in a sans with 3 px tracking for names, italic for the explanation.",
+    "light": "One large soft key from the upper left, long soft shadow to the right, white bounce from the floor.",
+    "material": "Porcelain with clearcoat at roughness 0.35, polished brass, frosted glass tank window, amber acrylic flame.",
+    "camera": "50 mm look: 30 degree lens, object turns 10 to 15 degrees per beat. A 2 % push runs under every beat.",
+    "transition": "Cross-fade, 0.45 s.",
+    "sound": "Lo-fi bed at 72 bpm, one chime per callout.",
+    "hero": 2.8,
+    "scenes": [
+      {
+        "beat": "pad",
+        "shot": "Model on a white plinth with a brass edge",
+        "action": "Callouts TOP STAGE - this part arrives, TANK - nearly all of it",
+        "camera": "Turns 12 degrees"
+      },
+      {
+        "beat": "tanks",
+        "shot": "Closer, the hull front is clear glass",
+        "action": "Two frosted volumes fill, OXYGEN - so it can burn, FUEL - what burns, 90% in serif",
+        "camera": "Push in"
+      },
+      {
+        "beat": "liftoff",
+        "shot": "Model raised on three brass rods",
+        "action": "The acrylic flame slides out of the nozzle, GAS - pushed down, ROCKET - pushed up",
+        "camera": "Rises with the model"
+      },
+      {
+        "beat": "turn",
+        "shot": "Two brass wires, one bent: the path",
+        "action": "The model glides along the bent wire, FIRST - straight up, THEN - sideways",
+        "camera": "Pans right"
+      },
+      {
+        "beat": "staging",
+        "shot": "Two rods, two parts",
+        "action": "The parts are moved apart by hand speed, EMPTY - left behind",
+        "camera": "Slow 2 % push"
+      },
+      {
+        "beat": "orbit",
+        "shot": "White globe with brass continents and a brass ring",
+        "action": "The small upper part travels on the ring, FALLING - and missing",
+        "camera": "Turns 10 degrees"
+      }
+    ]
+  }
+}

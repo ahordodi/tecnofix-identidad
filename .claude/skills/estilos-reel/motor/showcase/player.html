@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8"><title>reel-skills player</title>
+<!-- Plays the rocket story in one style.
+     player.html?pack=paper-and-print/cut-paper&play     live preview (serve the repo over http, or open in Chrome with --allow-file-access-from-files)
+     player.html?pack=paper-and-print/cut-paper&t=9.5    one frozen moment
+     scripts/render-story.mjs drives the same page to make the previews, storyboards and videos. -->
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas id="c" width="720" height="1280"></canvas>
+<script src="../story/rocket.js"></script>
+<script>
+  const q = new URLSearchParams(location.search); window.RS_KIT = '../kit/'; window.RS_SCALE = +(new URLSearchParams(location.search).get('scale') || 1);
+  if (/^[a-z0-9-]+\/[a-z0-9-]+$/.test(q.get('pack') || '')) window.RS_PACK = `../styles/${q.get('pack')}/story.js`;
+</script>
+<script src="../kit/pixel-font.js"></script>
+<script src="../kit/story-kit.js"></script>
+<script>
+  (async () => {
+    while (!window.__ready) await new Promise((r) => setTimeout(r, 50));
+    if (window.__error) { const p = document.createElement('pre'); p.style = 'color:#f66;font:16px monospace;white-space:pre-wrap;padding:20px'; p.textContent = window.__error; document.body.replaceChildren(p); return; }
+    if (q.has('t')) return window.renderAt(+q.get('t')); if (!q.has('play')) return;
+    Object.assign(document.getElementById('c').style, { height: '100vh', margin: '0 auto' }); const t0 = performance.now();
+    (function tick() { window.renderAt(((performance.now() - t0) / 1000) % window.SHOWCASE.duration); requestAnimationFrame(tick); })();
+  })();
+</script>
