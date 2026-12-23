@@ -57,7 +57,7 @@ Las reglas vigentes están en `CLAUDE.md`, que Claude Code lee solo al abrir el 
 ## Estado al 23/12/2026
 | Reel | Estado |
 |---|---|
-| Limpieza de dos PC, collage | Programado en Metricool: 23/12, 10:00 |
+| Limpieza de dos PC, collage | Publicado el 23/12: https://www.instagram.com/reel/DhSsPNkh3cG/ |
 | Limpieza de dos PC, 3D | Programado en Metricool como reel de prueba: 23/12, 18:00 |
 | Navidad, consola en el mueble | Programado en Metricool: 24/12, 10:00 |
 
