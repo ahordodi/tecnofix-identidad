@@ -12,8 +12,9 @@ Los dos: 42,8 s, 1080×1920, 30 fps, 48 kHz. Vox −14,1 LUFS, pico −1,6 dBTP.
 ## Cómo se hizo
 
 - **Voz:** Vihan (ElevenLabs). Dice "tu compu" porque "tu PC" sonaba "tu peces". Se agregaron 0,8 y 0,6 s de silencio después de cada "después". Se controla con `herramientas/oir_voz.py`.
-- **Vox:** skill `collage-vox`, `ESCENA=corchoscene VOZ=voz.wav python3 render.py`. Portada: `portada_corcho.py`. Música: *Outside the Box* (fs790954, CC0).
+- **Vox:** skill `collage-vox`, `ESCENA=corchoscene VOZ=voz.wav python3 render.py`.. Música: *Outside the Box* (fs790954, CC0).
 - **3D:** skill `estilos-reel`, carpeta `desarme-pc`. Música: *Melodic Synths* (fs330830, CC0).
+- **Portadas:** las imágenes de base las generó el usuario con IA, sin letras. Encima van el título en Space Grotesk y, en la del corcho, las fotos reales enteras. `portada_corcho.py` y `hoja.mjs portada` hacen las portadas alternativas, dibujadas con código.
 - **Fotos y videos:** del usuario. En `fotos/` están los pares de antes y después en 3:4; los dos videos de las torres no están en el repo.
 
 ## Texto, versión Vox
