@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixie en video · TECNOFIX</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142c3a;--orange:#f08a25;--paper:#f7f4ed}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header{background:var(--ink);color:white;padding:17px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px}b{color:var(--orange)}
+main{display:grid;grid-template-columns:1fr 340px;max-width:1180px;margin:24px auto;gap:24px;padding:0 20px}
+section{min-width:0}#stage{background:#dce4e7;border-radius:18px;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;height:clamp(420px,76vh,900px);overflow:hidden}
+canvas{display:block;min-width:0;min-height:0;max-width:100%;max-height:100%;height:auto;touch-action:none;cursor:move}
+fieldset{padding:22px;border:none;border-radius:18px;background:white;margin:0;min-width:0}
+h1{font-size:26px;margin:0}label{display:block;font-size:14px;font-weight:650;margin:16px 0 7px}
+input,button,select,a{font:inherit;color:inherit;max-width:100%;accent-color:var(--ink)}
+button,select,input[type=number],a{padding:10px 12px;background:white;border:1px solid #b5c5cd;border-radius:9px;text-align:center;cursor:pointer}
+a{text-decoration:none;display:block;margin:12px 0;background:var(--ink);color:white}
+input[type=range],select{width:100%}input[type=file]{font-size:13px}
+.row{display:flex;align-items:center;gap:9px;margin-top:14px}.row>*{min-width:0;flex:1}output{float:right}
+#clock{white-space:nowrap;font-size:13px;flex:none}#play{flex:none;min-width:90px}
+#save{background:var(--orange);font-weight:700;width:100%;border:none;margin-top:18px}
+p{font-size:14px;color:#435c67;margin:12px 0 0}#status{font-weight:600;color:var(--ink)}
+[hidden]{display:none!important}button:disabled{opacity:.5;cursor:default}
+@media(max-width:800px){main{grid-template-columns:1fr;margin:12px auto;padding:0 12px;gap:12px}#stage{height:48svh}header{font-size:13px;padding:12px}fieldset{padding:16px}h1{font-size:22px}}
+</style>
+<header><strong>TECNOFIX <b>/</b> FIXIE F13</strong><span>Video · 1.4</span></header>
+<main><section><div id="stage"><canvas width="720" height="1280"></canvas></div>
+<div class="row"><button id="play">Pausar</button><input id="time" type="range" aria-label="Tiempo del video" min="0" max="5" step=".01" value="0"><span id="clock"></span></div>
+<p>Al cargar un video, arrastrá a Fixie sobre la imagen para ubicarlo. La composición se procesa en este dispositivo.</p></section>
+<section><fieldset id="controls">
+<h1>Fixie en tu video</h1>
+<label for="file">Video original</label><input type="file" id="file" accept="video/*">
+<label for="action">Animación</label><select id="action"></select>
+<label for="size">Altura del cuadro <output id="percent"></output></label><input id="size" type="range" min="10" max="90" value="40">
+<div class="row"><button id="left">Izquierda</button><button id="right">Derecha</button></div>
+<label for="start">Aparece en el segundo</label><input type="number" min="0" step=".1" id="start" value="0">
+<label><input id="loop" type="checkbox" checked> Repetir hasta el final</label>
+<p id="note"></p>
+<div class="row"><button id="append" disabled>+ Sumar gesto</button><button id="clear" hidden>Vaciar lista</button></div>
+<div id="queue"></div>
+<p id="help" hidden>La lista se reproduce una vez, en orden, desde el segundo indicado. Cambiá la selección y tocá «Sumar gesto» para añadir otro.</p>
+<button id="save" disabled>Exportar video</button></fieldset>
+<p id="status" role="status">Elegí un video para comenzar.</p><a id="result" hidden>Descargar resultado</a>
+<p>Para exportar, mantené la pestaña activa hasta que termine la reproducción. Máximo 1080p en horizontal o 1920 px de alto en vertical. Usá Chrome o Edge actualizado en la PC.</p>
+</section></main>
+<div hidden>__SVG__</div><video hidden playsinline preload="auto"></video>
+<script>__LIB__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),v=document.querySelector('video');
+const data=FixieStickers.prepare(FIXIE_DATA),actions=FixieStickers.actions(data,FIXIE_ACTIONS);
+const rig=new FixieStickers.StickerController(document.querySelector('svg'),data,actions);
+for(const a of Object.values(actions))$('action').add(new Option(a.id+' · '+a.name,a.id));
+$('action').value='D02';
+let ready=false,recording=false,playing=true,initial=performance.now(),paused=0,fx=0,fy=.93,src,exported,drag,ac,sound,source,rec;
+const queue=[];
+function timeline(){
+ const box=$('queue');box.replaceChildren();
+ $('help').hidden=$('clear').hidden=!queue.length;
+ $('loop').disabled=!!queue.length;
+ if(queue.length)$('loop').checked=false;
+ let t=Number($('start').value);
+ for(const [i,id] of queue.entries()){
+  const item=document.createElement('div'),label=document.createElement('span'),del=document.createElement('button');
+  item.className='row';item.style.fontSize='13px';
+  label.textContent=t.toFixed(1)+' s · '+actions[id].name;label.style.flex='auto';
+  if(t>=v.duration)label.style.color='#a93816';
+  del.textContent='Quitar';del.style.flex='none';del.style.padding='4px 7px';
+  del.onclick=()=>{queue.splice(i,1);timeline()};
+  item.append(label,del);box.append(item);t+=actions[id].seconds
+ }
+ $('note').textContent=queue.length?'Duración de la secuencia '+(t-Number($('start').value)).toFixed(1)+' s.'+(t>v.duration+.001?' El final se recorta al terminar el video.':''):active().note+' Un ciclo dura '+active().seconds.toLocaleString('es-AR')+' s.';
+}
+$('append').onclick=()=>{queue.push(active().id);timeline()};
+$('clear').onclick=()=>{queue.length=0;timeline()};
+$('start').oninput=timeline;
+let img=null,prev='',pending=false;
+const clamp=x=>Math.max(0,Math.min(1,x)),active=()=>actions[$('action').value];
+function size(){
+ const h=Math.min(cv.height*Number($('size').value)/100,cv.width*1.25);
+ return {w:h*.8,h,x:fx*(cv.width-h*.8),y:fy*(cv.height-h)};
+}
+function raster(key,id,t){
+ if(pending||prev===key)return;
+ pending=true;
+ rig.renderAt(id,t);
+ const pic=new Image();
+ pic.onload=()=>{img=pic;prev=key;pending=false};
+ pic.onerror=()=>{pending=false;$('status').textContent='No se pudo mostrar la pose.'};
+ pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(rig.getSVG());
+}
+function paint(now){
+ let a=active();const duration=ready?v.duration:a.seconds;
+ const t=ready?v.currentTime:playing?((now-initial)/1000)%duration:paused;
+ let age=t-(ready?Number($('start').value):0);
+ if(ready&&queue.length)for(const [i,id] of queue.entries()){
+  a=actions[id];if(age<a.seconds||i===queue.length-1)break;
+  age-=a.seconds;
+ }
+ if(ready&&v.readyState>=2)ctx.drawImage(v,0,0,cv.width,cv.height);
+ else{ctx.fillStyle='#f7f4ed';ctx.fillRect(0,0,cv.width,cv.height);ctx.fillStyle='#f08a25';ctx.fillRect(0,cv.height*.82,cv.width,cv.height*.18)}
+ const frame=age<0?0:Math.floor((age%a.seconds)*30);
+ raster(a.id+'-'+frame,a.id,frame/30);
+ if(img&&age>=0&&(!ready||$('loop').checked||age<a.seconds)){
+  const {w,h,x,y}=size();
+  if(ready)ctx.drawImage(img,x,y,w,h);
+  else ctx.drawImage(img,0,cv.height*.5-cv.width*.625,cv.width,cv.width*1.25);
+ }
+ $('time').max=duration;$('time').value=t;
+ $('clock').textContent=t.toFixed(1)+' / '+duration.toFixed(1)+' s';
+ $('play').textContent=(ready?!v.paused:playing)?'Pausar':'Ver';
+ requestAnimationFrame(paint)
+}
+function option(){
+ if(!ready){img=null;prev=""}
+ timeline();
+ $('percent').textContent=$('size').value+' %';
+ initial=performance.now();paused=0;
+}
+$('action').onchange=option;$('size').oninput=()=>$('percent').textContent=$('size').value+' %';
+$('left').onclick=()=>fx=0;$('right').onclick=()=>fx=1;
+cv.onpointerdown=e=>{
+ if(recording||!ready)return;
+ const b=cv.getBoundingClientRect(),s=size();
+ drag=[e.clientX,e.clientY,fx,fy,cv.width/b.width,cv.height/b.height,s.w,s.h];
+ cv.setPointerCapture(e.pointerId);
+};
+cv.onpointermove=e=>{
+ if(!drag||recording)return;
+ const [x,y,X,Y,k,l,w,h]=drag;
+ fx=clamp(X+(e.clientX-x)*k/Math.max(1,cv.width-w));fy=clamp(Y+(e.clientY-y)*l/Math.max(1,cv.height-h));
+};
+cv.onlostpointercapture=()=>drag=null;
+$('play').onclick=()=>{
+ if(ready){if(v.paused)v.play();else v.pause();return}
+ paused=Number($('time').value);initial=performance.now()-1000*paused;playing=!playing
+};
+$('time').oninput=()=>{if(ready)v.currentTime=+$('time').value;else{playing=false;paused=+$('time').value}};
+$('file').onchange=()=>{
+ const f=$('file').files[0];if(!f)return;
+ v.pause();ready=false;queue.length=0;$('append').disabled=true;timeline();$('save').disabled=true;$('result').hidden=true;
+ if(src)URL.revokeObjectURL(src);
+ src=URL.createObjectURL(f);v.src=src;v.load();
+};
+v.onloadeddata=()=>{
+ if(!Number.isFinite(v.duration)||!v.videoWidth)return;
+ const scale=Math.min(1,1920/Math.max(v.videoWidth,v.videoHeight),1080/Math.min(v.videoWidth,v.videoHeight));
+ cv.width=Math.max(2,Math.round(v.videoWidth*scale/2)*2);cv.height=Math.max(2,Math.round(v.videoHeight*scale/2)*2);
+ $('start').max=v.duration;$('start').value=0;
+ ready=true;$('append').disabled=false;$('save').disabled=!window.MediaRecorder||!cv.captureStream;
+ $('status').textContent=$('save').disabled?'Este navegador solo permite previsualizar.':cv.width+' × '+cv.height+' px · Listo para componer.';
+};
+v.onerror=()=>{$('status').textContent='El navegador no admite ese archivo. Probá con otro MP4 o WebM.'};
+function lock(flag){
+ recording=flag;for(const id of ['controls','time','play'])$(id).disabled=flag
+}
+$('save').onclick=async()=>{
+ if(!ready||recording)return;
+ if(+$('start').value>=v.duration||+$('start').value<0){$('status').textContent='Elegí un inicio dentro del video.';return}
+ lock(true);$('result').hidden=true;
+ let stream;
+ try{
+  v.pause();
+  if(!ac){
+   ac=new AudioContext();source=ac.createMediaElementSource(v);sound=ac.createMediaStreamDestination();
+   source.connect(sound);source.connect(ac.destination)
+  }
+  await ac.resume();
+  if(v.currentTime!==0)await new Promise(resolve=>{v.addEventListener('seeked',resolve,{once:true});v.currentTime=0});
+  await new Promise(resolve=>setTimeout(resolve,140));
+  stream=cv.captureStream(30);stream.addTrack(sound.stream.getAudioTracks()[0].clone());
+  const mimeType=['video/mp4;codecs=avc1.420028,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus'].find(x=>MediaRecorder.isTypeSupported(x));
+  if(!mimeType)throw Error('No hay un codificador compatible.');
+  const chunks=[];rec=new MediaRecorder(stream,{mimeType,videoBitsPerSecond:8500000});
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());lock(false);
+   if(!chunks.length||!v.ended){$('status').textContent='Grabación incompleta. Reintentá en otra pestaña activa.';return}
+   if(exported)URL.revokeObjectURL(exported);
+   exported=URL.createObjectURL(new Blob(chunks,{type:mimeType}));
+   const link=$('result');link.href=exported;
+   const ext=mimeType.includes('mp4')?'mp4':'webm';
+   link.download='Tecnofix_'+(queue.length?'Fixie':active().id)+'.'+ext;link.textContent='Descargar '+ext.toUpperCase();link.hidden=false;
+   $('status').textContent='Video terminado. Revisá la reproducción antes de publicarlo.';
+  };
+  v.onended=()=>{if(rec.state==='recording')rec.stop()};
+  $('status').textContent='Exportando en tiempo real…';rec.start();await v.play()
+ }catch(e){if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());lock(false);$('status').textContent='No se pudo exportar. '+e.message}
+};
+option();requestAnimationFrame(paint);
+</script></html>

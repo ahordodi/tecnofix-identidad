@@ -4,9 +4,62 @@ Identidad visual definitiva **R05 con dos ojos verticales redondeados**, archivo
 
 ![Perfil de TECNOFIX](TECNOFIX_R05/02_Perfiles/TECNOFIX_R05_avatar_instagram_azul_320px.png)
 
+## Reels y gráficos animados
+
+**[Descargar el Reel completo de la PS3 · MP4](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/main/TECNOFIX_R05/09_Publicaciones/REEL_Mapa_PS3/TECNOFIX_REEL_Mapa_PS3.mp4)** · ¿Qué une a la Play 3 y Texas? · 45,2 s · 1080 × 1920
+
+[Descargar el proyecto completo para PC · ZIP de 83 MiB](https://github.com/ahordodi/tecnofix-identidad/archive/refs/heads/reels-descarga.zip)
+
+Incluye las dos aperturas de la PS3, el Reel de Epson, las portadas, los subtítulos, seis capas MOV transparentes, el proyecto editable con Fixie F13, los textos para publicar y la planilla de resultados.
+
+[Ver los videos y las portadas](https://github.com/ahordodi/tecnofix-identidad/tree/reels-captacion/TECNOFIX_R05/09_Publicaciones/REELS_Captacion/Entrega) · [Guía en PDF](https://github.com/ahordodi/tecnofix-identidad/blob/reels-captacion/TECNOFIX_R05/09_Publicaciones/REELS_Captacion/Entrega/Guia-Reels.pdf) · [Código e instrucciones](https://github.com/ahordodi/tecnofix-identidad/tree/reels-captacion/TECNOFIX_R05/09_Publicaciones/REELS_Captacion)
+
+## Fixie F13 · Estudio de animación 2.2
+
+**[Descargá el proyecto de Fixie para tu PC](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_22_codigo.zip)**. Descomprimí el ZIP y abrí `ABRIR_FIXIE.html` en Chrome o Edge. El visor funciona sin conexión e incluye el corto *Alerta en el taller*, 41 movimientos, cuatro ejemplos y la opción de seguir cada mano cuadro por cuadro.
+
+| Para qué | Archivos |
+| --- | --- |
+| Ver el corto de 30 segundos | [MP4](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_taller.mp4) |
+| Superponer a Fixie sobre otro video | [MOV transparente en ZIP](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_taller_MOV.zip) · [WebM transparente](https://github.com/ahordodi/tecnofix-identidad/raw/refs/heads/fixie-2.2-medios/Corto/Fixie_taller.webm) |
+| Descargar movimientos individuales | [MOV](https://github.com/ahordodi/tecnofix-identidad/tree/fixie-2.2-medios/MOV) · [WebM](https://github.com/ahordodi/tecnofix-identidad/tree/fixie-2.2-medios/WebM) |
+| Programar animaciones | [Esqueleto y código](FIXIE_F13/12_Esqueleto_maestro/) · [Guía ilustrada](FIXIE_F13/12_Esqueleto_maestro/corto/Guia_Fixie.pdf) · [Instrucciones para otra IA](FIXIE_F13/12_Esqueleto_maestro/PARA_OTRA_IA.md) |
+
+[Descargar todos los videos y el proyecto de Fixie en un ZIP](https://github.com/ahordodi/tecnofix-identidad/archive/refs/heads/fixie-2.2-medios.zip). Los videos están en la rama `fixie-2.2-medios` para mantener liviana la descarga de la rama principal.
+
+## Fixie · Versiones anteriores
+
+**[Fixie en video · v1.4](FIXIE_F13/11_Fixie_en_video/README.md)** incluye 24 animaciones en GIF y WebM con transparencia, 28 poses vectoriales y un [editor local para agregar a Fixie a tus videos](FIXIE_F13/11_Fixie_en_video/FIXIE_EN_VIDEO.html). Descargá el HTML para usarlo sin conexión.
+
+[Catálogo animado](FIXIE_F13/11_Fixie_en_video/CATALOGO_24.mp4) · [Estudio de poses](FIXIE_F13/ABRIR_FIXIE.html) · [Versión 1.3](FIXIE_F13/10_Rig_Dinamico/README.md)
+
+![Comparación del movimiento de Fixie F13](FIXIE_F13/10_Rig_Dinamico/COMPARACION_RIG_F13.gif)
+
+**Nuevo: [catálogo de 40 poses ilustradas](FIXIE_F13/09_Catalogo_40_poses/README.md)** a partir de las cuatro láminas de referencia: comunicación, dirección, movimiento y taller.
+
+- [Ver las cuatro páginas en PDF](FIXIE_F13/09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_40_poses.pdf).
+- [Descargar una pose en PNG transparente](FIXIE_F13/09_Catalogo_40_poses/01_PNG).
+- Para explorar y buscar poses sin conexión, abrí **`FIXIE_F13/09_Catalogo_40_poses/VER_CATALOGO.html`** después de descargar el repositorio.
+
+![Fixie F13 · Catálogo de poses P01 a P10](FIXIE_F13/09_Catalogo_40_poses/02_Catalogo/FIXIE_F13_Catalogo_P01_P10.png)
+
+El modelo elegido para el personaje es **F13 · Robusto**. Su desarrollo está en [FIXIE_F13](FIXIE_F13/README.md): manual, vistas, 12 expresiones, 20 poses, maestro SVG, 23 piezas separadas y ocho ciclos de animación con versiones transparentes.
+
+Las 40 poses nuevas son ilustraciones PNG completas. El rig original tiene 20 poses y la versión 1.4 amplía el conjunto a 28.
+
+- [Guía para animar por código](FIXIE_F13/08_Animacion_por_codigo/README.md): JavaScript, Python, editor JSON y ejemplos ejecutables.
+- [Manual de personaje PDF](FIXIE_F13/MANUAL_FIXIE_F13.pdf) y [Markdown editable](FIXIE_F13/MANUAL_FIXIE_F13.md).
+- Para probar ojos, poses y movimiento en tu PC, abrí **`FIXIE_F13/ABRIR_FIXIE.html`** después de descargar el proyecto. Funciona sin conexión.
+- [Animaciones MP4, WebM y secuencias PNG](FIXIE_F13/06_Animacion).
+- [Poses ilustradas de Fixie](FIXIE_F13/04_Poses/FIXIE_F13_poses_ilustradas.png).
+
+El kit incluye un rig frontal 2D; las vistas ilustradas acompañan el desarrollo de otros ángulos y de un futuro modelo 3D.
+
+La ampliación dinámica conserva los veinte presets originales y agrega las acciones D01–D10, con apoyos por IK y su propia [guía de movimiento](FIXIE_F13/10_Rig_Dinamico/GUIA_RIG_DINAMICO.md).
+
 ## Abrir el proyecto en tu PC
 
-1. Iniciá sesión en GitHub con la cuenta que tiene acceso a este repositorio.
+1. Abrí este repositorio en GitHub.
 2. Arriba de esta página, elegí **Code → Download ZIP**.
 3. Descomprimí el archivo completo.
 4. Dentro de `TECNOFIX_R05`, abrí:

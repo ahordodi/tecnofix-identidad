@@ -7,3 +7,7 @@
 *.png binary
 *.pdf binary
 *.ttf binary
+*.mp4 binary
+*.webm binary
+*.zip binary
+*.json text eol=lf

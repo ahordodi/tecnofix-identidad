@@ -1,0 +1,10 @@
+{
+ "version":2,"base":"P04","nombre":"Mirá arriba","segundos":2.8,"bucle":false,
+ "claves":[
+  {"t":0,"escala":0.87,"x":-58},
+  {"t":0.22,"ojos":"E04","miradaY":-0.5,"cabeza":-5},
+  {"t":0.5,"ojos":"E03","cabeza":3},
+  {"t":0.76,"ojos":"base","miradaY":0},
+  {"t":1,"cabeza":0}
+ ]
+}

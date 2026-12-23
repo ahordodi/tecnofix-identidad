@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "browser": "Chromium",
+  "transport": "HTTP local",
+  "external_requests": [],
+  "file_protocol_tested": false,
+  "desktop_width": 1440,
+  "mobile_width": 390,
+  "horizontal_overflow": false,
+  "checks": [
+    "40 tarjetas",
+    "búsqueda con acentos",
+    "búsqueda por código",
+    "selección y descarga PNG",
+    "filtro de categoría",
+    "fondo de vista previa",
+    "API de selección",
+    "recarga con archivos locales y sin solicitudes externas"
+  ],
+  "javascript_errors": []
+}

@@ -1,0 +1,14 @@
+{
+ "version":2,"nombre":"Levanta la bota y saluda","base":"libre","segundos":3.2,"bucle":true,
+ "claves":[
+  {"t":0},
+  {"t":0.16,"peso":-58,"flexion":29,"subirPieL":0,"cabeza":-3,"manoL":"half","hombroL":43,"codoL":16},
+  {"t":0.32,"peso":-78,"flexion":15,"subirPieL":78,"pieXL":35,"puntaL":8,"hombroL":65,"codoL":91,"munecaL":20,"manoL":"open","ojos":"E03","torso":-4},
+  {"t":0.42,"munecaL":42},
+  {"t":0.52,"munecaL":11},
+  {"t":0.63,"munecaL":34,"hombroL":65,"codoL":91,"peso":-75,"subirPieL":77,"flexion":15,"torso":-4},
+  {"t":0.76,"subirPieL":0,"pieXL":0,"puntaL":0,"peso":-48,"flexion":37,"manoL":"half","ojos":"base","hombroL":48,"codoL":23,"munecaL":0},
+  {"t":0.86,"manoL":"relaxed","torso":0},
+  {"t":1,"peso":0,"flexion":8,"cabeza":0,"hombroL":26,"codoL":-16}
+ ]
+}

@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fixie F13 v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "nombre",
+    "base",
+    "segundos",
+    "bucle",
+    "claves"
+  ],
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "nombre": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90,
+      "pattern": "\\S"
+    },
+    "base": {
+      "enum": [
+        "libre",
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "P24",
+        "P25",
+        "P26",
+        "P27",
+        "P28",
+        "P29",
+        "P30",
+        "P31",
+        "P32",
+        "P33",
+        "P34",
+        "P35",
+        "P36",
+        "P37",
+        "P38",
+        "P39",
+        "P40",
+        "P41"
+      ]
+    },
+    "segundos": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 30
+    },
+    "bucle": {
+      "type": "boolean"
+    },
+    "curva": {
+      "enum": [
+        "lineal",
+        "suave"
+      ]
+    },
+    "claves": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 240
+    }
+  },
+  "if": {
+    "properties": {
+      "base": {
+        "const": "libre"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "claves": {
+        "items": {
+          "type": "object",
+          "required": [
+            "t"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "t": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "x": {
+              "type": "number",
+              "minimum": -590,
+              "maximum": 590,
+              "default": 0
+            },
+            "y": {
+              "type": "number",
+              "minimum": -700,
+              "maximum": 700,
+              "default": 0
+            },
+            "escala": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 1.25,
+              "default": 1
+            },
+            "inclinacion": {
+              "type": "number",
+              "minimum": -30,
+              "maximum": 30,
+              "default": 0
+            },
+            "cabeza": {
+              "type": "number",
+              "minimum": -25,
+              "maximum": 25,
+              "default": 0
+            },
+            "giro": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "default": 0
+            },
+            "asentir": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "default": 0
+            },
+            "miradaX": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2,
+              "default": 0
+            },
+            "miradaY": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "default": 0
+            },
+            "parpadeo": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0
+            },
+            "ojos": {
+              "enum": [
+                "base",
+                "E01",
+                "E02",
+                "E03",
+                "E04",
+                "E05",
+                "E06",
+                "E07",
+                "E08",
+                "E09",
+                "E10",
+                "E11",
+                "E12"
+              ]
+            },
+            "peso": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100,
+              "default": 0
+            },
+            "flexion": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 170,
+              "default": 8
+            },
+            "torso": {
+              "type": "number",
+              "minimum": -18,
+              "maximum": 18,
+              "default": 0
+            },
+            "hombroR": {
+              "type": "number",
+              "minimum": -75,
+              "maximum": 115,
+              "default": 26
+            },
+            "codoR": {
+              "type": "number",
+              "minimum": -155,
+              "maximum": 155,
+              "default": -16
+            },
+            "munecaR": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100,
+              "default": 0
+            },
+            "elevarR": {
+              "type": "number",
+              "minimum": -20,
+              "maximum": 35,
+              "default": 0
+            },
+            "manoR": {
+              "enum": [
+                "relaxed",
+                "half",
+                "fist",
+                "open",
+                "offer",
+                "touch",
+                "think",
+                "thumb",
+                "point",
+                "wrench",
+                "driver"
+              ]
+            },
+            "pieXR": {
+              "type": "number",
+              "minimum": -135,
+              "maximum": 135,
+              "default": 0
+            },
+            "subirPieR": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 210,
+              "default": 0
+            },
+            "puntaR": {
+              "type": "number",
+              "minimum": -35,
+              "maximum": 35,
+              "default": 0
+            },
+            "hombroL": {
+              "type": "number",
+              "minimum": -75,
+              "maximum": 115,
+              "default": 26
+            },
+            "codoL": {
+              "type": "number",
+              "minimum": -155,
+              "maximum": 155,
+              "default": -16
+            },
+            "munecaL": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100,
+              "default": 0
+            },
+            "elevarL": {
+              "type": "number",
+              "minimum": -20,
+              "maximum": 35,
+              "default": 0
+            },
+            "manoL": {
+              "enum": [
+                "relaxed",
+                "half",
+                "fist",
+                "open",
+                "offer",
+                "touch",
+                "think",
+                "thumb",
+                "point",
+                "wrench",
+                "driver"
+              ]
+            },
+            "pieXL": {
+              "type": "number",
+              "minimum": -135,
+              "maximum": 135,
+              "default": 0
+            },
+            "subirPieL": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 210,
+              "default": 0
+            },
+            "puntaL": {
+              "type": "number",
+              "minimum": -35,
+              "maximum": 35,
+              "default": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "claves": {
+        "items": {
+          "type": "object",
+          "required": [
+            "t"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "t": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "x": {
+              "type": "number",
+              "minimum": -590,
+              "maximum": 590,
+              "default": 0
+            },
+            "y": {
+              "type": "number",
+              "minimum": -700,
+              "maximum": 700,
+              "default": 0
+            },
+            "escala": {
+              "type": "number",
+              "minimum": 0.25,
+              "maximum": 1.25,
+              "default": 1
+            },
+            "inclinacion": {
+              "type": "number",
+              "minimum": -30,
+              "maximum": 30,
+              "default": 0
+            },
+            "cabeza": {
+              "type": "number",
+              "minimum": -25,
+              "maximum": 25,
+              "default": 0
+            },
+            "giro": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "default": 0
+            },
+            "asentir": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "default": 0
+            },
+            "miradaX": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2,
+              "default": 0
+            },
+            "miradaY": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1,
+              "default": 0
+            },
+            "parpadeo": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "default": 0
+            },
+            "ojos": {
+              "enum": [
+                "base",
+                "E01",
+                "E02",
+                "E03",
+                "E04",
+                "E05",
+                "E06",
+                "E07",
+                "E08",
+                "E09",
+                "E10",
+                "E11",
+                "E12"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

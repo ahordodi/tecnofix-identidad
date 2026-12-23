@@ -1,0 +1,207 @@
+{
+  "P01": {
+    "nombre": "Neutral",
+    "accion": "D01",
+    "cuadros": 132
+  },
+  "P02": {
+    "nombre": "Saludo",
+    "accion": "D02",
+    "cuadros": 78
+  },
+  "P03": {
+    "nombre": "Explica",
+    "accion": "D03",
+    "cuadros": 96
+  },
+  "P04": {
+    "nombre": "Señala",
+    "accion": "D11",
+    "cuadros": 84
+  },
+  "P05": {
+    "nombre": "Piensa",
+    "accion": "D05",
+    "cuadros": 108
+  },
+  "P06": {
+    "nombre": "Celebra",
+    "accion": "D04",
+    "cuadros": 72
+  },
+  "P07": {
+    "nombre": "Preocupado",
+    "accion": "D15",
+    "cuadros": 90
+  },
+  "P08": {
+    "nombre": "Reposo",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P09": {
+    "nombre": "Escucha",
+    "accion": "D00",
+    "cuadros": 90
+  },
+  "P10": {
+    "nombre": "Asiente",
+    "accion": "D07",
+    "cuadros": 60
+  },
+  "P11": {
+    "nombre": "Presenta a la izquierda",
+    "accion": "D00",
+    "cuadros": 96
+  },
+  "P12": {
+    "nombre": "Presenta con ambas manos",
+    "accion": "D06",
+    "cuadros": 90
+  },
+  "P13": {
+    "nombre": "Señala a la izquierda",
+    "accion": "D12",
+    "cuadros": 84
+  },
+  "P14": {
+    "nombre": "Señala abajo",
+    "accion": "D13",
+    "cuadros": 78
+  },
+  "P15": {
+    "nombre": "Mira hacia arriba",
+    "accion": "D21",
+    "cuadros": 78
+  },
+  "P16": {
+    "nombre": "Acompaña",
+    "accion": "D16",
+    "cuadros": 96
+  },
+  "P17": {
+    "nombre": "Listo para trabajar",
+    "accion": "D17",
+    "cuadros": 78
+  },
+  "P18": {
+    "nombre": "Pregunta",
+    "accion": "D00",
+    "cuadros": 84
+  },
+  "P19": {
+    "nombre": "Mira a la derecha",
+    "accion": "D22",
+    "cuadros": 72
+  },
+  "P20": {
+    "nombre": "Despedida",
+    "accion": "D08",
+    "cuadros": 102
+  },
+  "P21": {
+    "nombre": "Camina con pie izquierdo",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P22": {
+    "nombre": "Camina con pie derecho",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P23": {
+    "nombre": "Paso corto",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P24": {
+    "nombre": "Corre",
+    "accion": "D00",
+    "cuadros": 60
+  },
+  "P25": {
+    "nombre": "Salta",
+    "accion": "D10",
+    "cuadros": 66
+  },
+  "P26": {
+    "nombre": "Aterriza",
+    "accion": "D00",
+    "cuadros": 72
+  },
+  "P27": {
+    "nombre": "Pulgar arriba",
+    "accion": "D14",
+    "cuadros": 66
+  },
+  "P28": {
+    "nombre": "Llave inglesa",
+    "accion": "D00",
+    "cuadros": 90
+  },
+  "P29": {
+    "nombre": "Destornillador",
+    "accion": "D24",
+    "cuadros": 84
+  },
+  "P30": {
+    "nombre": "Idea",
+    "accion": "D18",
+    "cuadros": 72
+  },
+  "P31": {
+    "nombre": "Sorpresa",
+    "accion": "D19",
+    "cuadros": 60
+  },
+  "P32": {
+    "nombre": "Revisa la tablet",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P33": {
+    "nombre": "Inspecciona",
+    "accion": "D00",
+    "cuadros": 102
+  },
+  "P34": {
+    "nombre": "Cansado",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P35": {
+    "nombre": "Disculpa",
+    "accion": "D00",
+    "cuadros": 90
+  },
+  "P36": {
+    "nombre": "¡Arreglado!",
+    "accion": "D23",
+    "cuadros": 72
+  },
+  "P37": {
+    "nombre": "En la computadora",
+    "accion": "D00",
+    "cuadros": 120
+  },
+  "P38": {
+    "nombre": "Carga el equipo",
+    "accion": "D00",
+    "cuadros": 108
+  },
+  "P39": {
+    "nombre": "Conecta el cable",
+    "accion": "D00",
+    "cuadros": 102
+  },
+  "P40": {
+    "nombre": "Reverencia",
+    "accion": "D20",
+    "cuadros": 84
+  },
+  "P41": {
+    "nombre": "Pasos en el lugar",
+    "accion": "D09",
+    "cuadros": 72
+  }
+}

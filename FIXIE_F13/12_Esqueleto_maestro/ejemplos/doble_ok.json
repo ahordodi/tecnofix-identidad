@@ -1,0 +1,18 @@
+{
+  "version": 2, "nombre": "¡Todo listo!", "base": "libre", "segundos": 3, "bucle": true,
+  "claves": [
+    {"t":0},
+    {"t":0.10,"flexion":36,"asentir":0.55,"hombroR":33,"hombroL":33,"codoR":0,"codoL":0,"parpadeo":0},
+    {"t":0.13,"parpadeo":1,"manoR":"fist","manoL":"fist"},
+    {"t":0.17,"parpadeo":0,"ojos":"E03","hombroR":52,"hombroL":52,"codoR":30,"codoL":30,"munecaR":0,"munecaL":0},
+    {"t":0.30,"flexion":5,"asentir":-0.4,"hombroR":43,"hombroL":43,"codoR":109,"codoL":109,"munecaR":25,"munecaL":25,"elevarL":14,"elevarR":14,"manoR":"thumb","manoL":"thumb"},
+    {"t":0.40,"hombroR":38,"hombroL":38,"codoR":105,"codoL":105,"munecaR":35,"munecaL":35,"elevarL":4,"elevarR":4,"asentir":0.55,"flexion":17},
+    {"t":0.53,"cabeza":-5,"asentir":-0.21,"flexion":10,"elevarR":15,"elevarL":15},
+    {"t":0.68,"hombroR":38,"hombroL":38,"codoR":105,"codoL":105,"munecaR":35,"munecaL":35,"elevarR":7,"elevarL":7},
+    {"t":0.74,"manoR":"fist","manoL":"fist","ojos":"base","parpadeo":0},
+    {"t":0.79,"hombroR":52,"hombroL":52,"codoR":30,"codoL":30,"munecaR":0,"munecaL":0,"parpadeo":1},
+    {"t":0.83,"parpadeo":0,"cabeza":0,"asentir":0,"flexion":19},
+    {"t":0.88,"manoR":"relaxed","manoL":"relaxed"},
+    {"t":1,"hombroR":26,"hombroL":26,"codoR":-16,"codoL":-16,"flexion":8,"elevarL":0,"elevarR":0}
+  ]
+}

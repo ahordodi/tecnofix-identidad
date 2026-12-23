@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "ancho": 1420,
+  "centroY": -36,
+  "cabeza": {"altura": 486, "giroX": 44, "asentirY": 24, "escala": 1},
+  "manos": {"escala": 1},
+  "brazos": {"hombroX": 216, "hombroY": -218, "brazo": 167, "antebrazo": 185},
+  "piernas": {"caderaX": 105, "caderaY": 71, "muslo": [-24,180], "tibia": [-12,235], "pieX": 141, "pieY": 486},
+  "marcha": {"caderaX": 41, "caderaY": 76, "profundidad": 12, "pieX": 32, "pieY": 495, "hombroR": -201, "hombroL": 180, "hombroY": -213, "anchoBota": 0.955},
+  "paleta": {"linea":"#080A10","marfil":"#FFFAEF","luz":"#FFFFFF","sombra":"#B1C5D6","metal":"#778EA8","tinta":"#152C40","visor":"#29465F","naranja":"#FF8B15","naranjaOscuro":"#D04C10","brillo":"#FFCE58"}
+}
